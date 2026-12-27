@@ -1,0 +1,1201 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-hsrp-vpn-ospf-001",
+  "revision": 1,
+  "topology": {
+    "devices": [
+      {
+        "id": "device-isp",
+        "name": "ISP",
+        "label": "ISP",
+        "type": "router",
+        "vendor": "Cisco",
+        "hardwareModel": "2911",
+        "packetTracerModel": "2911",
+        "role": "isp-router",
+        "description": "Internet provider; has no private routes.",
+        "interfaces": [
+          {
+            "id": "if-isp-gi0-0",
+            "name": "GigabitEthernet0/0",
+            "label": "Gi0/0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Link to HQ-EDGE",
+            "addressing": {
+              "ipv4": {
+                "address": "203.0.113.2",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-wan-hq"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-001"
+            }
+          },
+          {
+            "id": "if-isp-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Link to BR-R1",
+            "addressing": {
+              "ipv4": {
+                "address": "198.51.100.2",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-wan-br"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-002"
+            }
+          },
+          {
+            "id": "if-isp-gi0-2",
+            "name": "GigabitEthernet0/2",
+            "label": "Gi0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Link to OUT-SRV",
+            "addressing": {
+              "ipv4": {
+                "address": "192.0.2.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-outside"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-010"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-hq-edge",
+        "name": "HQ-EDGE",
+        "label": "HQ-EDGE",
+        "type": "router",
+        "vendor": "Cisco",
+        "hardwareModel": "2911",
+        "packetTracerModel": "2911",
+        "role": "edge-router",
+        "description": "HQ edge: VPN, NAT, OSPF.",
+        "interfaces": [
+          {
+            "id": "if-hq-edge-gi0-2",
+            "name": "GigabitEthernet0/2",
+            "label": "Gi0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Link to ISP",
+            "addressing": {
+              "ipv4": {
+                "address": "203.0.113.1",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-wan-hq"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-001"
+            }
+          },
+          {
+            "id": "if-hq-edge-gi0-0",
+            "name": "GigabitEthernet0/0",
+            "label": "Gi0/0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Link to CORE1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.0.1.1",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-003"
+            }
+          },
+          {
+            "id": "if-hq-edge-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Link to CORE2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.0.2.1",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-2"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-004"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [
+            {
+              "id": "rt-hq-edge-default",
+              "name": "default-to-isp",
+              "destination": "0.0.0.0",
+              "subnetMask": "0.0.0.0",
+              "prefixLength": 0,
+              "nextHop": "203.0.113.2",
+              "exitInterfaceId": "if-hq-edge-gi0-2",
+              "description": "Default route to ISP."
+            }
+          ],
+          "mode": "ospf"
+        }
+      },
+      {
+        "id": "device-core1",
+        "name": "CORE1",
+        "label": "CORE1",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "3650-24PS",
+        "packetTracerModel": "3650-24PS",
+        "role": "core-distribution",
+        "description": "HSRP gateway and OSPF router.",
+        "interfaces": [
+          {
+            "id": "if-core1-gi1-0-1",
+            "name": "GigabitEthernet1/0/1",
+            "label": "Gi1/0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Link to HQ-EDGE",
+            "addressing": {
+              "ipv4": {
+                "address": "10.0.1.2",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-1"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-003"
+            }
+          },
+          {
+            "id": "if-core1-gi1-0-2",
+            "name": "GigabitEthernet1/0/2",
+            "label": "Gi1/0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Link to CORE2",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-10"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-005"
+            }
+          },
+          {
+            "id": "if-core1-gi1-0-3",
+            "name": "GigabitEthernet1/0/3",
+            "label": "Gi1/0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Link to HQ-ASW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-10"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-006"
+            }
+          },
+          {
+            "id": "if-core1-vlan10",
+            "name": "Vlan10",
+            "label": "Vlan10",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "HQ users SVI (HSRP VIP 192.168.10.1)",
+            "vlanId": "vlan-10",
+            "addressing": {
+              "ipv4": {
+                "address": "192.168.10.2",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-users"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-users",
+              "isDefaultGateway": true
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "mode": "ospf",
+          "staticRoutes": []
+        }
+      },
+      {
+        "id": "device-core2",
+        "name": "CORE2",
+        "label": "CORE2",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "3650-24PS",
+        "packetTracerModel": "3650-24PS",
+        "role": "core-distribution",
+        "description": "HSRP gateway and OSPF router.",
+        "interfaces": [
+          {
+            "id": "if-core2-gi1-0-1",
+            "name": "GigabitEthernet1/0/1",
+            "label": "Gi1/0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Link to HQ-EDGE",
+            "addressing": {
+              "ipv4": {
+                "address": "10.0.2.2",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-2"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-004"
+            }
+          },
+          {
+            "id": "if-core2-gi1-0-2",
+            "name": "GigabitEthernet1/0/2",
+            "label": "Gi1/0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Link to CORE1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-10"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-005"
+            }
+          },
+          {
+            "id": "if-core2-gi1-0-3",
+            "name": "GigabitEthernet1/0/3",
+            "label": "Gi1/0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Link to HQ-ASW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-10"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-007"
+            }
+          },
+          {
+            "id": "if-core2-vlan10",
+            "name": "Vlan10",
+            "label": "Vlan10",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "HQ users SVI (HSRP VIP 192.168.10.1)",
+            "vlanId": "vlan-10",
+            "addressing": {
+              "ipv4": {
+                "address": "192.168.10.3",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-users"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-users",
+              "isDefaultGateway": true
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "mode": "ospf",
+          "staticRoutes": []
+        }
+      },
+      {
+        "id": "device-hq-asw",
+        "name": "HQ-ASW",
+        "label": "HQ-ASW",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "HQ access switch.",
+        "interfaces": [
+          {
+            "id": "if-hq-asw-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Link to CORE1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-10"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-006"
+            }
+          },
+          {
+            "id": "if-hq-asw-gi0-2",
+            "name": "GigabitEthernet0/2",
+            "label": "Gi0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Link to CORE2",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-10"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-007"
+            }
+          },
+          {
+            "id": "if-hq-asw-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Link to PC1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-10"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-008"
+            }
+          },
+          {
+            "id": "if-hq-asw-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Link to PC2",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-10"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-009"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-br-r1",
+        "name": "BR-R1",
+        "label": "BR-R1",
+        "type": "router",
+        "vendor": "Cisco",
+        "hardwareModel": "2911",
+        "packetTracerModel": "2911",
+        "role": "branch-router",
+        "description": "Branch VPN gateway.",
+        "interfaces": [
+          {
+            "id": "if-br-r1-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Link to ISP",
+            "addressing": {
+              "ipv4": {
+                "address": "198.51.100.1",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-wan-br"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-002"
+            }
+          },
+          {
+            "id": "if-br-r1-gi0-0",
+            "name": "GigabitEthernet0/0",
+            "label": "Gi0/0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Branch LAN gateway",
+            "addressing": {
+              "ipv4": {
+                "address": "192.168.50.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-branch"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-branch",
+              "isDefaultGateway": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-011"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [
+            {
+              "id": "rt-br-r1-default",
+              "name": "default-to-isp",
+              "destination": "0.0.0.0",
+              "subnetMask": "0.0.0.0",
+              "prefixLength": 0,
+              "nextHop": "198.51.100.2",
+              "exitInterfaceId": "if-br-r1-gi0-1",
+              "description": "Default route to ISP."
+            }
+          ]
+        }
+      },
+      {
+        "id": "device-br-sw",
+        "name": "BR-SW",
+        "label": "BR-SW",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Branch access switch.",
+        "interfaces": [
+          {
+            "id": "if-br-sw-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Link to BR-R1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-50"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-011"
+            }
+          },
+          {
+            "id": "if-br-sw-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Link to BR-PC1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-50"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-012"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-pc1",
+        "name": "PC1",
+        "label": "PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Test PC.",
+        "interfaces": [
+          {
+            "id": "if-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to HQ-ASW",
+            "addressing": {
+              "ipv4": {
+                "address": "192.168.10.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-users",
+                "defaultGateway": "192.168.10.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-008"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "192.168.10.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "192.168.10.1"
+          }
+        }
+      },
+      {
+        "id": "device-pc2",
+        "name": "PC2",
+        "label": "PC2",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Test PC.",
+        "interfaces": [
+          {
+            "id": "if-pc2-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to HQ-ASW",
+            "addressing": {
+              "ipv4": {
+                "address": "192.168.10.12",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-users",
+                "defaultGateway": "192.168.10.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-009"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "192.168.10.12",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "192.168.10.1"
+          }
+        }
+      },
+      {
+        "id": "device-br-pc1",
+        "name": "BR-PC1",
+        "label": "BR-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Test PC.",
+        "interfaces": [
+          {
+            "id": "if-br-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to BR-SW",
+            "addressing": {
+              "ipv4": {
+                "address": "192.168.50.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-branch",
+                "defaultGateway": "192.168.50.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-012"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "192.168.50.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "192.168.50.1"
+          }
+        }
+      },
+      {
+        "id": "device-out-srv",
+        "name": "OUT-SRV",
+        "label": "OUT-SRV",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "server",
+        "description": "Outside Internet server (HTTP, DNS).",
+        "interfaces": [
+          {
+            "id": "if-out-srv-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ISP",
+            "addressing": {
+              "ipv4": {
+                "address": "192.0.2.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-outside",
+                "defaultGateway": "192.0.2.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-010"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "192.0.2.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "192.0.2.1"
+          }
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "LINK-001",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "HQ-EDGE Gi0/2 <-> ISP Gi0/0",
+        "endpoints": [
+          {
+            "deviceId": "device-hq-edge",
+            "interfaceId": "if-hq-edge-gi0-2"
+          },
+          {
+            "deviceId": "device-isp",
+            "interfaceId": "if-isp-gi0-0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-002",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "BR-R1 Gi0/1 <-> ISP Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-br-r1",
+            "interfaceId": "if-br-r1-gi0-1"
+          },
+          {
+            "deviceId": "device-isp",
+            "interfaceId": "if-isp-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-003",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "HQ-EDGE Gi0/0 <-> CORE1 Gi1/0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-hq-edge",
+            "interfaceId": "if-hq-edge-gi0-0"
+          },
+          {
+            "deviceId": "device-core1",
+            "interfaceId": "if-core1-gi1-0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-004",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "HQ-EDGE Gi0/1 <-> CORE2 Gi1/0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-hq-edge",
+            "interfaceId": "if-hq-edge-gi0-1"
+          },
+          {
+            "deviceId": "device-core2",
+            "interfaceId": "if-core2-gi1-0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-005",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE1 Gi1/0/2 <-> CORE2 Gi1/0/2",
+        "endpoints": [
+          {
+            "deviceId": "device-core1",
+            "interfaceId": "if-core1-gi1-0-2"
+          },
+          {
+            "deviceId": "device-core2",
+            "interfaceId": "if-core2-gi1-0-2"
+          }
+        ]
+      },
+      {
+        "id": "LINK-006",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE1 Gi1/0/3 <-> HQ-ASW Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-core1",
+            "interfaceId": "if-core1-gi1-0-3"
+          },
+          {
+            "deviceId": "device-hq-asw",
+            "interfaceId": "if-hq-asw-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-007",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE2 Gi1/0/3 <-> HQ-ASW Gi0/2",
+        "endpoints": [
+          {
+            "deviceId": "device-core2",
+            "interfaceId": "if-core2-gi1-0-3"
+          },
+          {
+            "deviceId": "device-hq-asw",
+            "interfaceId": "if-hq-asw-gi0-2"
+          }
+        ]
+      },
+      {
+        "id": "LINK-008",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "HQ-ASW Fa0/1 <-> PC1 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-hq-asw",
+            "interfaceId": "if-hq-asw-fa0-1"
+          },
+          {
+            "deviceId": "device-pc1",
+            "interfaceId": "if-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-009",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "HQ-ASW Fa0/2 <-> PC2 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-hq-asw",
+            "interfaceId": "if-hq-asw-fa0-2"
+          },
+          {
+            "deviceId": "device-pc2",
+            "interfaceId": "if-pc2-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-010",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "ISP Gi0/2 <-> OUT-SRV Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-isp",
+            "interfaceId": "if-isp-gi0-2"
+          },
+          {
+            "deviceId": "device-out-srv",
+            "interfaceId": "if-out-srv-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-011",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "BR-R1 Gi0/0 <-> BR-SW Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-br-r1",
+            "interfaceId": "if-br-r1-gi0-0"
+          },
+          {
+            "deviceId": "device-br-sw",
+            "interfaceId": "if-br-sw-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-012",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "BR-SW Fa0/1 <-> BR-PC1 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-br-sw",
+            "interfaceId": "if-br-sw-fa0-1"
+          },
+          {
+            "deviceId": "device-br-pc1",
+            "interfaceId": "if-br-pc1-fa0"
+          }
+        ]
+      }
+    ],
+    "networks": [
+      {
+        "id": "net-wan-hq",
+        "name": "WAN-HQ",
+        "purpose": "HQ-EDGE to ISP",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "203.0.113.0",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "203.0.113.0/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-wan-br",
+        "name": "WAN-BR",
+        "purpose": "BR-R1 to ISP",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "198.51.100.0",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "198.51.100.0/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-1",
+        "name": "P2P-1",
+        "purpose": "HQ-EDGE to CORE1",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.0.1.0",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.0.1.0/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-2",
+        "name": "P2P-2",
+        "purpose": "HQ-EDGE to CORE2",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.0.2.0",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.0.2.0/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-outside",
+        "name": "OUTSIDE",
+        "purpose": "Outside server network",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "192.0.2.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "192.0.2.0/24"
+        },
+        "gatewayDeviceId": "device-isp",
+        "gatewayInterfaceId": "if-isp-gi0-2"
+      },
+      {
+        "id": "net-users",
+        "name": "USERS",
+        "purpose": "HQ users; HSRP VIP 192.168.10.1",
+        "vlanId": "vlan-10",
+        "subnet": {
+          "ipv4": "192.168.10.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "192.168.10.0/24"
+        },
+        "gatewayDeviceId": "device-core1",
+        "gatewayInterfaceId": "if-core1-vlan10"
+      },
+      {
+        "id": "net-branch",
+        "name": "BRANCH",
+        "purpose": "Branch users",
+        "vlanId": "vlan-50",
+        "subnet": {
+          "ipv4": "192.168.50.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "192.168.50.0/24"
+        },
+        "gatewayDeviceId": "device-br-r1",
+        "gatewayInterfaceId": "if-br-r1-gi0-0"
+      }
+    ],
+    "vlans": [
+      {
+        "id": "vlan-10",
+        "vlanId": 10,
+        "name": "USERS",
+        "purpose": "HQ users",
+        "subnetId": "net-users"
+      },
+      {
+        "id": "vlan-50",
+        "vlanId": 50,
+        "name": "BRANCH",
+        "purpose": "Branch users",
+        "subnetId": "net-branch"
+      }
+    ],
+    "routingIntent": {
+      "interVlanRouting": {
+        "enabled": false,
+        "performedByDeviceId": "device-core1",
+        "method": "svi",
+        "description": "One VLAN per site, so no inter-VLAN routing is needed."
+      },
+      "defaultRoutes": [
+        {
+          "deviceId": "device-hq-edge",
+          "destination": "0.0.0.0/0",
+          "nextHop": "203.0.113.2",
+          "description": "To ISP."
+        },
+        {
+          "deviceId": "device-br-r1",
+          "destination": "0.0.0.0/0",
+          "nextHop": "198.51.100.2",
+          "description": "To ISP."
+        }
+      ],
+      "staticRoutes": [
+        {
+          "deviceId": "device-hq-edge",
+          "destination": "0.0.0.0/0",
+          "nextHop": "203.0.113.2",
+          "description": "Static default."
+        },
+        {
+          "deviceId": "device-br-r1",
+          "destination": "0.0.0.0/0",
+          "nextHop": "198.51.100.2",
+          "description": "Static default."
+        }
+      ],
+      "notes": [
+        "HSRP group 10, VIP 192.168.10.1, CORE1 active.",
+        "OSPF area 0 on HQ-EDGE, CORE1, CORE2.",
+        "IPsec VPN HQ-EDGE <-> BR-R1 for 192.168.10.0/24 and 192.168.50.0/24."
+      ]
+    }
+  }
+}

@@ -1,0 +1,572 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-hospital-network-001",
+  "artifacts": [
+    {
+      "id": "artifact-cli-device-isp-r1",
+      "type": "cli-config",
+      "name": "ISP-R1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ISP-R1 (1941).",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-isp-r1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-isp-r1]"
+      }
+    },
+    {
+      "id": "artifact-cli-device-edge-r1",
+      "type": "cli-config",
+      "name": "EDGE-R1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for EDGE-R1 (2911).",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-edge-r1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-edge-r1]"
+      }
+    },
+    {
+      "id": "artifact-cli-device-core-sw1",
+      "type": "cli-config",
+      "name": "CORE-SW1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for CORE-SW1 (Catalyst 3560-24PS).",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-core-sw1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-core-sw1]"
+      }
+    },
+    {
+      "id": "artifact-cli-device-access-wing-a",
+      "type": "cli-config",
+      "name": "ACCESS-WING-A Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ACCESS-WING-A (Catalyst 2960-24TT).",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-access-wing-a"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-access-wing-a]"
+      }
+    },
+    {
+      "id": "artifact-cli-device-access-wing-b",
+      "type": "cli-config",
+      "name": "ACCESS-WING-B Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ACCESS-WING-B (Catalyst 2960-24TT).",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-access-wing-b"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-access-wing-b]"
+      }
+    },
+    {
+      "id": "artifact-cli-device-access-servers",
+      "type": "cli-config",
+      "name": "ACCESS-SERVERS Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ACCESS-SERVERS (Catalyst 2960-24TT).",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-access-servers"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-access-servers]"
+      }
+    },
+    {
+      "id": "artifact-cli-device-access-dmz",
+      "type": "cli-config",
+      "name": "ACCESS-DMZ Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ACCESS-DMZ (Catalyst 2960-24TT).",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-access-dmz"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-access-dmz]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-staff-pc1",
+      "type": "endpoint-config",
+      "name": "STAFF-PC1 Endpoint Configuration",
+      "description": "Desktop IP configuration for STAFF-PC1 (PC-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-staff-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-staff-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-nurse-pc1",
+      "type": "endpoint-config",
+      "name": "NURSE-PC1 Endpoint Configuration",
+      "description": "Desktop IP configuration for NURSE-PC1 (PC-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-nurse-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-nurse-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-phone-ns1",
+      "type": "endpoint-config",
+      "name": "PHONE-NS1 Endpoint Configuration",
+      "description": "Desktop IP configuration for PHONE-NS1 (7960).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-phone-ns1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-phone-ns1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-wap-staff",
+      "type": "endpoint-config",
+      "name": "WAP-STAFF Endpoint Configuration",
+      "description": "Desktop IP configuration for WAP-STAFF (WAP-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-wap-staff"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-wap-staff]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-admin-pc1",
+      "type": "endpoint-config",
+      "name": "ADMIN-PC1 Endpoint Configuration",
+      "description": "Desktop IP configuration for ADMIN-PC1 (PC-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-admin-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-admin-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-wap-patient",
+      "type": "endpoint-config",
+      "name": "WAP-PATIENT Endpoint Configuration",
+      "description": "Desktop IP configuration for WAP-PATIENT (WAP-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-wap-patient"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-wap-patient]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-mgmt-pc1",
+      "type": "endpoint-config",
+      "name": "MGMT-PC1 Endpoint Configuration",
+      "description": "Desktop IP configuration for MGMT-PC1 (PC-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-mgmt-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-mgmt-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-monitor-icu1",
+      "type": "endpoint-config",
+      "name": "MONITOR-ICU1 Endpoint Configuration",
+      "description": "Desktop IP configuration for MONITOR-ICU1 (PC-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-monitor-icu1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-monitor-icu1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-infusion-icu1",
+      "type": "endpoint-config",
+      "name": "INFUSION-ICU1 Endpoint Configuration",
+      "description": "Desktop IP configuration for INFUSION-ICU1 (PC-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-infusion-icu1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-infusion-icu1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-rad-pc1",
+      "type": "endpoint-config",
+      "name": "RAD-PC1 Endpoint Configuration",
+      "description": "Desktop IP configuration for RAD-PC1 (PC-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-rad-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-rad-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-wap-clinic",
+      "type": "endpoint-config",
+      "name": "WAP-CLINIC Endpoint Configuration",
+      "description": "Desktop IP configuration for WAP-CLINIC (WAP-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-wap-clinic"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-wap-clinic]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-phone-er1",
+      "type": "endpoint-config",
+      "name": "PHONE-ER1 Endpoint Configuration",
+      "description": "Desktop IP configuration for PHONE-ER1 (7960).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-phone-er1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-phone-er1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-cam-lobby",
+      "type": "endpoint-config",
+      "name": "CAM-LOBBY Endpoint Configuration",
+      "description": "Desktop IP configuration for CAM-LOBBY (Webcam-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-cam-lobby"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-cam-lobby]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-patient-pc1",
+      "type": "endpoint-config",
+      "name": "PATIENT-PC1 Endpoint Configuration",
+      "description": "Desktop IP configuration for PATIENT-PC1 (PC-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-patient-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-patient-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-ehr-app",
+      "type": "endpoint-config",
+      "name": "EHR-APP Endpoint Configuration",
+      "description": "Desktop IP configuration for EHR-APP (Server-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-ehr-app"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-ehr-app]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-sql-db",
+      "type": "endpoint-config",
+      "name": "SQL-DB Endpoint Configuration",
+      "description": "Desktop IP configuration for SQL-DB (Server-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-sql-db"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-sql-db]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-pacs-srv",
+      "type": "endpoint-config",
+      "name": "PACS-SRV Endpoint Configuration",
+      "description": "Desktop IP configuration for PACS-SRV (Server-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-pacs-srv"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-pacs-srv]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-backup-srv",
+      "type": "endpoint-config",
+      "name": "BACKUP-SRV Endpoint Configuration",
+      "description": "Desktop IP configuration for BACKUP-SRV (Server-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-backup-srv"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-backup-srv]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-nvr-sec",
+      "type": "endpoint-config",
+      "name": "NVR-SEC Endpoint Configuration",
+      "description": "Desktop IP configuration for NVR-SEC (Server-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-nvr-sec"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-nvr-sec]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-web-dmz",
+      "type": "endpoint-config",
+      "name": "WEB-DMZ Endpoint Configuration",
+      "description": "Desktop IP configuration for WEB-DMZ (Server-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-web-dmz"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-web-dmz]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-device-vpn-dmz",
+      "type": "endpoint-config",
+      "name": "VPN-DMZ Endpoint Configuration",
+      "description": "Desktop IP configuration for VPN-DMZ (Server-PT).",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-vpn-dmz"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-vpn-dmz]"
+      }
+    },
+    {
+      "id": "artifact-report-validation",
+      "type": "validation-report",
+      "name": "Topology & Configuration Validation Report",
+      "description": "Automated validation of the hospital network datamodel: hardware models, real interfaces, links and cables, VLANs, IP/subnet/gateway assignments, static routes, NAT, IOS configs, endpoint configs, and layout references.",
+      "format": "markdown",
+      "status": "pass",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-isp-r1",
+        "device-edge-r1",
+        "device-core-sw1",
+        "device-access-wing-a",
+        "device-access-wing-b",
+        "device-access-servers",
+        "device-access-dmz",
+        "device-staff-pc1",
+        "device-nurse-pc1",
+        "device-phone-ns1",
+        "device-wap-staff",
+        "device-admin-pc1",
+        "device-wap-patient",
+        "device-mgmt-pc1",
+        "device-monitor-icu1",
+        "device-infusion-icu1",
+        "device-rad-pc1",
+        "device-wap-clinic",
+        "device-phone-er1",
+        "device-cam-lobby",
+        "device-patient-pc1",
+        "device-ehr-app",
+        "device-sql-db",
+        "device-pacs-srv",
+        "device-backup-srv",
+        "device-nvr-sec",
+        "device-web-dmz",
+        "device-vpn-dmz"
+      ],
+      "source": {
+        "kind": "inline",
+        "ref": "validation-summary"
+      },
+      "summary": "All checks passed: 28 devices, 27 links, 8 VLANs, 7 Cisco IOS configs, 21 endpoint configs, consistent SVIs, trunks, access ports, static routes, NAT overload, and patient Wi-Fi isolation ACL."
+    },
+    {
+      "id": "artifact-doc-architecture",
+      "type": "architecture-summary",
+      "name": "Hospital Network Architecture Summary",
+      "description": "Human-readable summary of the hospital network design intent and traffic flow.",
+      "format": "markdown",
+      "status": "reference",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-isp-r1",
+        "device-edge-r1",
+        "device-core-sw1",
+        "device-access-wing-a",
+        "device-access-wing-b",
+        "device-access-servers",
+        "device-access-dmz",
+        "device-staff-pc1",
+        "device-nurse-pc1",
+        "device-phone-ns1",
+        "device-wap-staff",
+        "device-admin-pc1",
+        "device-wap-patient",
+        "device-mgmt-pc1",
+        "device-monitor-icu1",
+        "device-infusion-icu1",
+        "device-rad-pc1",
+        "device-wap-clinic",
+        "device-phone-er1",
+        "device-cam-lobby",
+        "device-patient-pc1",
+        "device-ehr-app",
+        "device-sql-db",
+        "device-pacs-srv",
+        "device-backup-srv",
+        "device-nvr-sec",
+        "device-web-dmz",
+        "device-vpn-dmz"
+      ],
+      "source": {
+        "kind": "inline",
+        "ref": "architecture-summary"
+      },
+      "summary": "ISP-R1 -> EDGE-R1 (2911, NAT + static routes) -> CORE-SW1 (3560-24PS, 8 SVIs with ip routing) -> four 2960-24TT access switches with VLAN-restricted 802.1Q trunks -> 21 endpoints across STAFF (10), MEDICAL (20), PATIENT_WIFI (30), VOICE (40), SERVERS (50), DMZ (60), SECURITY (70), and MGMT (99)."
+    }
+  ]
+}

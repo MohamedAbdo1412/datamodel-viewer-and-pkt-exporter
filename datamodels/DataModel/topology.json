@@ -1,0 +1,3001 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-hospital-network-001",
+  "revision": 3,
+  "topology": {
+    "devices": [
+      {
+        "id": "device-isp-r1",
+        "name": "ISP-R1",
+        "label": "ISP-R1",
+        "type": "router",
+        "vendor": "Cisco",
+        "hardwareModel": "1941",
+        "packetTracerModel": "1941",
+        "role": "isp-router",
+        "description": "Cisco 1941 ISP handoff router providing the public transit link to EDGE-R1.",
+        "interfaces": [
+          {
+            "id": "if-device-isp-r1-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Public /30 handoff to EDGE-R1 GigabitEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "203.0.113.1",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-transit-isp"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-001"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [
+            {
+              "id": "rt-isp-hospital",
+              "name": "hospital-summary",
+              "destination": "172.16.0.0",
+              "subnetMask": "255.255.0.0",
+              "prefixLength": 16,
+              "nextHop": "203.0.113.2",
+              "exitInterfaceId": "if-device-isp-r1-gi0-1",
+              "description": "Summary route back to the hospital internal networks."
+            }
+          ]
+        }
+      },
+      {
+        "id": "device-edge-r1",
+        "name": "EDGE-R1",
+        "label": "EDGE-R1",
+        "type": "router",
+        "vendor": "Cisco",
+        "hardwareModel": "2911",
+        "packetTracerModel": "2911",
+        "role": "edge-router",
+        "description": "Cisco 2911 hospital edge router performing NAT overload and static routing for all internal VLANs.",
+        "interfaces": [
+          {
+            "id": "if-device-edge-r1-gi0-0",
+            "name": "GigabitEthernet0/0",
+            "label": "Gi0/0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed /30 uplink to CORE-SW1 GigabitEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.10.0.1",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-transit-core"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-002"
+            }
+          },
+          {
+            "id": "if-device-edge-r1-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Public /30 handoff to ISP-R1 GigabitEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "203.0.113.2",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-transit-isp"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-001"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [
+            {
+              "id": "rt-edge-vlan10",
+              "name": "route-to-staff",
+              "destination": "172.16.10.0",
+              "subnetMask": "255.255.255.0",
+              "prefixLength": 24,
+              "nextHop": "10.10.0.2",
+              "exitInterfaceId": "if-device-edge-r1-gi0-0",
+              "description": "Static route to VLAN 10 (STAFF) via CORE-SW1."
+            },
+            {
+              "id": "rt-edge-vlan20",
+              "name": "route-to-medical",
+              "destination": "172.16.20.0",
+              "subnetMask": "255.255.255.0",
+              "prefixLength": 24,
+              "nextHop": "10.10.0.2",
+              "exitInterfaceId": "if-device-edge-r1-gi0-0",
+              "description": "Static route to VLAN 20 (MEDICAL) via CORE-SW1."
+            },
+            {
+              "id": "rt-edge-vlan30",
+              "name": "route-to-patient_wifi",
+              "destination": "172.16.30.0",
+              "subnetMask": "255.255.255.0",
+              "prefixLength": 24,
+              "nextHop": "10.10.0.2",
+              "exitInterfaceId": "if-device-edge-r1-gi0-0",
+              "description": "Static route to VLAN 30 (PATIENT_WIFI) via CORE-SW1."
+            },
+            {
+              "id": "rt-edge-vlan40",
+              "name": "route-to-voice",
+              "destination": "172.16.40.0",
+              "subnetMask": "255.255.255.0",
+              "prefixLength": 24,
+              "nextHop": "10.10.0.2",
+              "exitInterfaceId": "if-device-edge-r1-gi0-0",
+              "description": "Static route to VLAN 40 (VOICE) via CORE-SW1."
+            },
+            {
+              "id": "rt-edge-vlan50",
+              "name": "route-to-servers",
+              "destination": "172.16.50.0",
+              "subnetMask": "255.255.255.0",
+              "prefixLength": 24,
+              "nextHop": "10.10.0.2",
+              "exitInterfaceId": "if-device-edge-r1-gi0-0",
+              "description": "Static route to VLAN 50 (SERVERS) via CORE-SW1."
+            },
+            {
+              "id": "rt-edge-vlan60",
+              "name": "route-to-dmz",
+              "destination": "172.16.60.0",
+              "subnetMask": "255.255.255.0",
+              "prefixLength": 24,
+              "nextHop": "10.10.0.2",
+              "exitInterfaceId": "if-device-edge-r1-gi0-0",
+              "description": "Static route to VLAN 60 (DMZ) via CORE-SW1."
+            },
+            {
+              "id": "rt-edge-vlan70",
+              "name": "route-to-security",
+              "destination": "172.16.70.0",
+              "subnetMask": "255.255.255.0",
+              "prefixLength": 24,
+              "nextHop": "10.10.0.2",
+              "exitInterfaceId": "if-device-edge-r1-gi0-0",
+              "description": "Static route to VLAN 70 (SECURITY) via CORE-SW1."
+            },
+            {
+              "id": "rt-edge-vlan99",
+              "name": "route-to-mgmt",
+              "destination": "172.16.99.0",
+              "subnetMask": "255.255.255.0",
+              "prefixLength": 24,
+              "nextHop": "10.10.0.2",
+              "exitInterfaceId": "if-device-edge-r1-gi0-0",
+              "description": "Static route to VLAN 99 (MGMT) via CORE-SW1."
+            },
+            {
+              "id": "rt-edge-default",
+              "name": "default-to-isp",
+              "destination": "0.0.0.0",
+              "subnetMask": "0.0.0.0",
+              "prefixLength": 0,
+              "nextHop": "203.0.113.1",
+              "exitInterfaceId": "if-device-edge-r1-gi0-1",
+              "description": "Default route to ISP-R1."
+            }
+          ]
+        },
+        "nat": {
+          "insideInterfaces": [
+            "GigabitEthernet0/0"
+          ],
+          "outsideInterfaces": [
+            "GigabitEthernet0/1"
+          ],
+          "acl": "access-list 10 permit 172.16.0.0 0.0.255.255",
+          "translation": "ip nat inside source list 10 interface GigabitEthernet0/1 overload"
+        }
+      },
+      {
+        "id": "device-core-sw1",
+        "name": "CORE-SW1",
+        "label": "CORE-SW1",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "Catalyst 3560-24PS",
+        "packetTracerModel": "3560-24PS",
+        "role": "core-distribution",
+        "description": "Cisco Catalyst 3560-24PS multilayer core switch performing inter-VLAN routing via eight SVIs and trunking to all access switches.",
+        "interfaces": [
+          {
+            "id": "if-device-core-sw1-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed uplink to EDGE-R1 GigabitEthernet0/0",
+            "switchport": {
+              "enabled": false
+            },
+            "addressing": {
+              "ipv4": {
+                "address": "10.10.0.2",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-transit-core"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-002"
+            }
+          },
+          {
+            "id": "if-device-core-sw1-gi0-2",
+            "name": "GigabitEthernet0/2",
+            "label": "Gi0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "802.1Q trunk to ACCESS-WING-A GigabitEthernet0/1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-10",
+                "vlan-30",
+                "vlan-40",
+                "vlan-99"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-003"
+            }
+          },
+          {
+            "id": "if-device-core-sw1-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "802.1Q trunk to ACCESS-WING-B GigabitEthernet0/1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-20",
+                "vlan-30",
+                "vlan-40",
+                "vlan-70",
+                "vlan-99"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-004"
+            }
+          },
+          {
+            "id": "if-device-core-sw1-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "802.1Q trunk to ACCESS-SERVERS GigabitEthernet0/1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-50",
+                "vlan-70",
+                "vlan-99"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-005"
+            }
+          },
+          {
+            "id": "if-device-core-sw1-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "802.1Q trunk to ACCESS-DMZ GigabitEthernet0/1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-60",
+                "vlan-99"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-006"
+            }
+          },
+          {
+            "id": "if-core-vlan10",
+            "name": "Vlan10",
+            "label": "Vlan10",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SVI default gateway for VLAN 10 (STAFF)",
+            "vlanId": "vlan-10",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.10.0",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-staff"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-staff",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-core-vlan20",
+            "name": "Vlan20",
+            "label": "Vlan20",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SVI default gateway for VLAN 20 (MEDICAL)",
+            "vlanId": "vlan-20",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.20.0",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-medical"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-medical",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-core-vlan30",
+            "name": "Vlan30",
+            "label": "Vlan30",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SVI default gateway for VLAN 30 (PATIENT_WIFI)",
+            "vlanId": "vlan-30",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.30.0",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-patient-wifi"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-patient-wifi",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-core-vlan40",
+            "name": "Vlan40",
+            "label": "Vlan40",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SVI default gateway for VLAN 40 (VOICE)",
+            "vlanId": "vlan-40",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.40.0",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-voice"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-voice",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-core-vlan50",
+            "name": "Vlan50",
+            "label": "Vlan50",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SVI default gateway for VLAN 50 (SERVERS)",
+            "vlanId": "vlan-50",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.50.0",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-servers"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-servers",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-core-vlan60",
+            "name": "Vlan60",
+            "label": "Vlan60",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SVI default gateway for VLAN 60 (DMZ)",
+            "vlanId": "vlan-60",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.60.0",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-dmz"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-dmz",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-core-vlan70",
+            "name": "Vlan70",
+            "label": "Vlan70",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SVI default gateway for VLAN 70 (SECURITY)",
+            "vlanId": "vlan-70",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.70.0",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-security"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-security",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-core-vlan99",
+            "name": "Vlan99",
+            "label": "Vlan99",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SVI default gateway for VLAN 99 (MGMT)",
+            "vlanId": "vlan-99",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.99.0",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-mgmt"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-mgmt",
+              "isDefaultGateway": true
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "mode": "inter-vlan-svi",
+          "staticRoutes": [
+            {
+              "id": "rt-core-default",
+              "name": "default-to-edge",
+              "destination": "0.0.0.0",
+              "subnetMask": "0.0.0.0",
+              "prefixLength": 0,
+              "nextHop": "10.10.0.1",
+              "exitInterfaceId": "if-core-gi0-1",
+              "description": "Default route from CORE-SW1 toward EDGE-R1."
+            }
+          ]
+        },
+        "accessLists": [
+          {
+            "id": "acl-patient-wifi",
+            "name": "PATIENT-WIFI-ACL",
+            "type": "extended",
+            "appliedToInterfaceId": "if-core-vlan30",
+            "direction": "in",
+            "description": "Isolate guest/patient wireless from clinical, server, and management VLANs.",
+            "entries": [
+              {
+                "action": "deny",
+                "protocol": "ip",
+                "source": "172.16.30.0 0.0.0.255",
+                "destination": "172.16.20.0 0.0.0.255",
+                "description": "Block patient Wi-Fi from clinical systems (VLAN 20)"
+              },
+              {
+                "action": "deny",
+                "protocol": "ip",
+                "source": "172.16.30.0 0.0.0.255",
+                "destination": "172.16.50.0 0.0.0.255",
+                "description": "Block patient Wi-Fi from server room (VLAN 50)"
+              },
+              {
+                "action": "deny",
+                "protocol": "ip",
+                "source": "172.16.30.0 0.0.0.255",
+                "destination": "172.16.99.0 0.0.0.255",
+                "description": "Block patient Wi-Fi from network management (VLAN 99)"
+              },
+              {
+                "action": "permit",
+                "protocol": "ip",
+                "source": "any",
+                "destination": "any",
+                "description": "Permit remaining traffic"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "device-access-wing-a",
+        "name": "ACCESS-WING-A",
+        "label": "ACCESS-WING-A",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "Catalyst 2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Layer 2 access switch for Outpatient Wing A (staff, voice, patient Wi-Fi, and management).",
+        "interfaces": [
+          {
+            "id": "if-device-access-wing-a-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "802.1Q trunk uplink to CORE-SW1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-10",
+                "vlan-30",
+                "vlan-40",
+                "vlan-99"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-003"
+            }
+          },
+          {
+            "id": "if-device-access-wing-a-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to STAFF-PC1 FastEthernet0 (VLAN 10 STAFF)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-10"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-007"
+            }
+          },
+          {
+            "id": "if-device-access-wing-a-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to NURSE-PC1 FastEthernet0 (VLAN 10 STAFF)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-10"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-008"
+            }
+          },
+          {
+            "id": "if-device-access-wing-a-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to PHONE-NS1 FastEthernet0 (VLAN 40 VOICE)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-40"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-009"
+            }
+          },
+          {
+            "id": "if-device-access-wing-a-fa0-4",
+            "name": "FastEthernet0/4",
+            "label": "Fa0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to WAP-STAFF FastEthernet0 (VLAN 10 STAFF)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-10"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-010"
+            }
+          },
+          {
+            "id": "if-device-access-wing-a-fa0-5",
+            "name": "FastEthernet0/5",
+            "label": "Fa0/5",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ADMIN-PC1 FastEthernet0 (VLAN 10 STAFF)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-10"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-011"
+            }
+          },
+          {
+            "id": "if-device-access-wing-a-fa0-6",
+            "name": "FastEthernet0/6",
+            "label": "Fa0/6",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to WAP-PATIENT FastEthernet0 (VLAN 30 PATIENT_WIFI)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-30"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-012"
+            }
+          },
+          {
+            "id": "if-device-access-wing-a-fa0-7",
+            "name": "FastEthernet0/7",
+            "label": "Fa0/7",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to MGMT-PC1 FastEthernet0 (VLAN 99 MGMT)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-99"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-013"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-access-wing-b",
+        "name": "ACCESS-WING-B",
+        "label": "ACCESS-WING-B",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "Catalyst 2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Layer 2 access switch for ICU / Emergency Wing B (medical devices, clinical Wi-Fi, voice, security, and patient Wi-Fi).",
+        "interfaces": [
+          {
+            "id": "if-device-access-wing-b-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "802.1Q trunk uplink to CORE-SW1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-20",
+                "vlan-30",
+                "vlan-40",
+                "vlan-70",
+                "vlan-99"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-004"
+            }
+          },
+          {
+            "id": "if-device-access-wing-b-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to MONITOR-ICU1 FastEthernet0 (VLAN 20 MEDICAL)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-20"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-014"
+            }
+          },
+          {
+            "id": "if-device-access-wing-b-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to INFUSION-ICU1 FastEthernet0 (VLAN 20 MEDICAL)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-20"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-015"
+            }
+          },
+          {
+            "id": "if-device-access-wing-b-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to RAD-PC1 FastEthernet0 (VLAN 20 MEDICAL)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-20"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-016"
+            }
+          },
+          {
+            "id": "if-device-access-wing-b-fa0-4",
+            "name": "FastEthernet0/4",
+            "label": "Fa0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to WAP-CLINIC FastEthernet0 (VLAN 20 MEDICAL)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-20"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-017"
+            }
+          },
+          {
+            "id": "if-device-access-wing-b-fa0-5",
+            "name": "FastEthernet0/5",
+            "label": "Fa0/5",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to PHONE-ER1 FastEthernet0 (VLAN 40 VOICE)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-40"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-018"
+            }
+          },
+          {
+            "id": "if-device-access-wing-b-fa0-6",
+            "name": "FastEthernet0/6",
+            "label": "Fa0/6",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to CAM-LOBBY FastEthernet0 (VLAN 70 SECURITY)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-70"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-019"
+            }
+          },
+          {
+            "id": "if-device-access-wing-b-fa0-7",
+            "name": "FastEthernet0/7",
+            "label": "Fa0/7",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to PATIENT-PC1 FastEthernet0 (VLAN 30 PATIENT_WIFI)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-30"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-020"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-access-servers",
+        "name": "ACCESS-SERVERS",
+        "label": "ACCESS-SERVERS",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "Catalyst 2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Layer 2 access switch for the hospital server room (EHR, SQL, PACS, backup, and NVR).",
+        "interfaces": [
+          {
+            "id": "if-device-access-servers-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "802.1Q trunk uplink to CORE-SW1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-50",
+                "vlan-70",
+                "vlan-99"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-005"
+            }
+          },
+          {
+            "id": "if-device-access-servers-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to EHR-APP FastEthernet0 (VLAN 50 SERVERS)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-50"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-021"
+            }
+          },
+          {
+            "id": "if-device-access-servers-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to SQL-DB FastEthernet0 (VLAN 50 SERVERS)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-50"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-022"
+            }
+          },
+          {
+            "id": "if-device-access-servers-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to PACS-SRV FastEthernet0 (VLAN 50 SERVERS)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-50"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-023"
+            }
+          },
+          {
+            "id": "if-device-access-servers-fa0-4",
+            "name": "FastEthernet0/4",
+            "label": "Fa0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to BACKUP-SRV FastEthernet0 (VLAN 50 SERVERS)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-50"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-024"
+            }
+          },
+          {
+            "id": "if-device-access-servers-fa0-5",
+            "name": "FastEthernet0/5",
+            "label": "Fa0/5",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to NVR-SEC FastEthernet0 (VLAN 70 SECURITY)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-70"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-025"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-access-dmz",
+        "name": "ACCESS-DMZ",
+        "label": "ACCESS-DMZ",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "Catalyst 2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Layer 2 access switch for the isolated DMZ (public web and VPN gateway).",
+        "interfaces": [
+          {
+            "id": "if-device-access-dmz-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "802.1Q trunk uplink to CORE-SW1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-60",
+                "vlan-99"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-006"
+            }
+          },
+          {
+            "id": "if-device-access-dmz-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to WEB-DMZ FastEthernet0 (VLAN 60 DMZ)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-60"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-026"
+            }
+          },
+          {
+            "id": "if-device-access-dmz-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to VPN-DMZ FastEthernet0 (VLAN 60 DMZ)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-60"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-027"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-staff-pc1",
+        "name": "STAFF-PC1",
+        "label": "STAFF-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Outpatient reception workstation in VLAN 10 (STAFF).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.10.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.10.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-staff-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-A FastEthernet0/1 (VLAN 10 STAFF)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.10.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-staff",
+                "defaultGateway": "172.16.10.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-007"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-nurse-pc1",
+        "name": "NURSE-PC1",
+        "label": "NURSE-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Nurse station workstation in VLAN 10 (STAFF).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.10.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.10.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-nurse-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-A FastEthernet0/2 (VLAN 10 STAFF)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.10.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-staff",
+                "defaultGateway": "172.16.10.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-008"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-phone-ns1",
+        "name": "PHONE-NS1",
+        "label": "PHONE-NS1",
+        "type": "voip-phone",
+        "vendor": "Cisco",
+        "hardwareModel": "7960",
+        "packetTracerModel": "7960",
+        "role": "voip-phone",
+        "description": "Cisco IP phone at the nurse station in VLAN 40 (VOICE).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.40.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.40.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-phone-ns1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-A FastEthernet0/3 (VLAN 40 VOICE)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.40.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-voice",
+                "defaultGateway": "172.16.40.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-009"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-wap-staff",
+        "name": "WAP-STAFF",
+        "label": "WAP-STAFF",
+        "type": "wireless-ap",
+        "vendor": "Generic",
+        "hardwareModel": "WAP-PT",
+        "packetTracerModel": "AccessPoint-PT",
+        "role": "wireless-ap",
+        "description": "Staff wireless access point in VLAN 10 (STAFF).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.10.20",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.10.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-wap-staff-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-A FastEthernet0/4 (VLAN 10 STAFF)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.10.20",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-staff",
+                "defaultGateway": "172.16.10.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-010"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-admin-pc1",
+        "name": "ADMIN-PC1",
+        "label": "ADMIN-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Hospital administration workstation in VLAN 10 (STAFF).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.10.12",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.10.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-admin-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-A FastEthernet0/5 (VLAN 10 STAFF)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.10.12",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-staff",
+                "defaultGateway": "172.16.10.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-011"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-wap-patient",
+        "name": "WAP-PATIENT",
+        "label": "WAP-PATIENT",
+        "type": "wireless-ap",
+        "vendor": "Generic",
+        "hardwareModel": "WAP-PT",
+        "packetTracerModel": "AccessPoint-PT",
+        "role": "wireless-ap",
+        "description": "Patient/visitor wireless access point in VLAN 30 (PATIENT_WIFI).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.30.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.30.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-wap-patient-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-A FastEthernet0/6 (VLAN 30 PATIENT_WIFI)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.30.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-patient-wifi",
+                "defaultGateway": "172.16.30.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-012"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-mgmt-pc1",
+        "name": "MGMT-PC1",
+        "label": "MGMT-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "network-management",
+        "description": "Network operations workstation in VLAN 99 (MGMT).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.99.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.99.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-mgmt-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-A FastEthernet0/7 (VLAN 99 MGMT)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.99.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-mgmt",
+                "defaultGateway": "172.16.99.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-013"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-monitor-icu1",
+        "name": "MONITOR-ICU1",
+        "label": "MONITOR-ICU1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "patient-monitor",
+        "description": "Bedside patient-monitoring terminal in VLAN 20 (MEDICAL).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.20.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.20.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-monitor-icu1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-B FastEthernet0/1 (VLAN 20 MEDICAL)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.20.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-medical",
+                "defaultGateway": "172.16.20.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-014"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-infusion-icu1",
+        "name": "INFUSION-ICU1",
+        "label": "INFUSION-ICU1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "infusion-pump-terminal",
+        "description": "ICU infusion-pump management terminal in VLAN 20 (MEDICAL).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.20.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.20.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-infusion-icu1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-B FastEthernet0/2 (VLAN 20 MEDICAL)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.20.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-medical",
+                "defaultGateway": "172.16.20.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-015"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-rad-pc1",
+        "name": "RAD-PC1",
+        "label": "RAD-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "radiology-workstation",
+        "description": "Radiology review workstation in VLAN 20 (MEDICAL).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.20.12",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.20.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-rad-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-B FastEthernet0/3 (VLAN 20 MEDICAL)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.20.12",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-medical",
+                "defaultGateway": "172.16.20.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-016"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-wap-clinic",
+        "name": "WAP-CLINIC",
+        "label": "WAP-CLINIC",
+        "type": "wireless-ap",
+        "vendor": "Generic",
+        "hardwareModel": "WAP-PT",
+        "packetTracerModel": "AccessPoint-PT",
+        "role": "wireless-ap",
+        "description": "Clinical wireless access point in VLAN 20 (MEDICAL).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.20.20",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.20.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-wap-clinic-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-B FastEthernet0/4 (VLAN 20 MEDICAL)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.20.20",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-medical",
+                "defaultGateway": "172.16.20.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-017"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-phone-er1",
+        "name": "PHONE-ER1",
+        "label": "PHONE-ER1",
+        "type": "voip-phone",
+        "vendor": "Cisco",
+        "hardwareModel": "7960",
+        "packetTracerModel": "7960",
+        "role": "voip-phone",
+        "description": "Emergency-room Cisco IP phone in VLAN 40 (VOICE).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.40.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.40.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-phone-er1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-B FastEthernet0/5 (VLAN 40 VOICE)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.40.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-voice",
+                "defaultGateway": "172.16.40.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-018"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-cam-lobby",
+        "name": "CAM-LOBBY",
+        "label": "CAM-LOBBY",
+        "type": "security-camera",
+        "vendor": "Generic",
+        "hardwareModel": "Webcam-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "security-camera",
+        "description": "Main lobby surveillance camera in VLAN 70 (SECURITY).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.70.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.70.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-cam-lobby-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-B FastEthernet0/6 (VLAN 70 SECURITY)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.70.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-security",
+                "defaultGateway": "172.16.70.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-019"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-patient-pc1",
+        "name": "PATIENT-PC1",
+        "label": "PATIENT-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "patient-wifi-client",
+        "description": "Patient-room wireless client in VLAN 30 (PATIENT_WIFI).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.30.20",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.30.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-patient-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-WING-B FastEthernet0/7 (VLAN 30 PATIENT_WIFI)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.30.20",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-patient-wifi",
+                "defaultGateway": "172.16.30.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-020"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-ehr-app",
+        "name": "EHR-APP",
+        "label": "EHR-APP",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "ehr-application-server",
+        "description": "Electronic Health Records application server in VLAN 50 (SERVERS).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.50.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.50.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-ehr-app-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-SERVERS FastEthernet0/1 (VLAN 50 SERVERS)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.50.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-servers",
+                "defaultGateway": "172.16.50.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-021"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-sql-db",
+        "name": "SQL-DB",
+        "label": "SQL-DB",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "database-server",
+        "description": "SQL clinical database server in VLAN 50 (SERVERS).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.50.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.50.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-sql-db-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-SERVERS FastEthernet0/2 (VLAN 50 SERVERS)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.50.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-servers",
+                "defaultGateway": "172.16.50.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-022"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-pacs-srv",
+        "name": "PACS-SRV",
+        "label": "PACS-SRV",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "pacs-imaging-server",
+        "description": "PACS medical imaging server in VLAN 50 (SERVERS).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.50.12",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.50.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-pacs-srv-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-SERVERS FastEthernet0/3 (VLAN 50 SERVERS)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.50.12",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-servers",
+                "defaultGateway": "172.16.50.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-023"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-backup-srv",
+        "name": "BACKUP-SRV",
+        "label": "BACKUP-SRV",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "backup-server",
+        "description": "Off-hours clinical backup server in VLAN 50 (SERVERS).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.50.13",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.50.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-backup-srv-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-SERVERS FastEthernet0/4 (VLAN 50 SERVERS)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.50.13",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-servers",
+                "defaultGateway": "172.16.50.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-024"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-nvr-sec",
+        "name": "NVR-SEC",
+        "label": "NVR-SEC",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "security-nvr",
+        "description": "CCTV network video recorder in VLAN 70 (SECURITY).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.70.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.70.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-nvr-sec-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-SERVERS FastEthernet0/5 (VLAN 70 SECURITY)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.70.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-security",
+                "defaultGateway": "172.16.70.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-025"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-web-dmz",
+        "name": "WEB-DMZ",
+        "label": "WEB-DMZ",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "dmz-web-server",
+        "description": "Public hospital portal web server in VLAN 60 (DMZ).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.60.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.60.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-web-dmz-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-DMZ FastEthernet0/1 (VLAN 60 DMZ)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.60.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-dmz",
+                "defaultGateway": "172.16.60.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-026"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-vpn-dmz",
+        "name": "VPN-DMZ",
+        "label": "VPN-DMZ",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "dmz-vpn-server",
+        "description": "Remote-access VPN gateway in VLAN 60 (DMZ).",
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "172.16.60.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "172.16.60.1"
+          }
+        },
+        "interfaces": [
+          {
+            "id": "if-device-vpn-dmz-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ACCESS-DMZ FastEthernet0/2 (VLAN 60 DMZ)",
+            "addressing": {
+              "ipv4": {
+                "address": "172.16.60.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-dmz",
+                "defaultGateway": "172.16.60.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-027"
+            }
+          }
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "LINK-001",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "ISP-R1 Gi0/1 <-> EDGE-R1 Gi0/1",
+        "purpose": "Public /30 handoff from ISP-R1 to EDGE-R1",
+        "endpoints": [
+          {
+            "deviceId": "device-isp-r1",
+            "interfaceId": "if-device-isp-r1-gi0-1"
+          },
+          {
+            "deviceId": "device-edge-r1",
+            "interfaceId": "if-device-edge-r1-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-002",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "EDGE-R1 Gi0/0 <-> CORE-SW1 Gi0/1",
+        "purpose": "Routed /30 uplink from EDGE-R1 to CORE-SW1",
+        "endpoints": [
+          {
+            "deviceId": "device-edge-r1",
+            "interfaceId": "if-device-edge-r1-gi0-0"
+          },
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-device-core-sw1-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-003",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Gi0/2 <-> ACCESS-WING-A Gi0/1",
+        "purpose": "802.1Q trunk from CORE-SW1 to ACCESS-WING-A",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-device-core-sw1-gi0-2"
+          },
+          {
+            "deviceId": "device-access-wing-a",
+            "interfaceId": "if-device-access-wing-a-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-004",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Fa0/1 <-> ACCESS-WING-B Gi0/1",
+        "purpose": "802.1Q trunk from CORE-SW1 to ACCESS-WING-B",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-device-core-sw1-fa0-1"
+          },
+          {
+            "deviceId": "device-access-wing-b",
+            "interfaceId": "if-device-access-wing-b-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-005",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Fa0/2 <-> ACCESS-SERVERS Gi0/1",
+        "purpose": "802.1Q trunk from CORE-SW1 to ACCESS-SERVERS",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-device-core-sw1-fa0-2"
+          },
+          {
+            "deviceId": "device-access-servers",
+            "interfaceId": "if-device-access-servers-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-006",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Fa0/3 <-> ACCESS-DMZ Gi0/1",
+        "purpose": "802.1Q trunk from CORE-SW1 to ACCESS-DMZ",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-device-core-sw1-fa0-3"
+          },
+          {
+            "deviceId": "device-access-dmz",
+            "interfaceId": "if-device-access-dmz-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-007",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-A Fa0/1 <-> STAFF-PC1 Fa0",
+        "purpose": "Access link for STAFF-PC1 (VLAN 10)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-a",
+            "interfaceId": "if-device-access-wing-a-fa0-1"
+          },
+          {
+            "deviceId": "device-staff-pc1",
+            "interfaceId": "if-device-staff-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-008",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-A Fa0/2 <-> NURSE-PC1 Fa0",
+        "purpose": "Access link for NURSE-PC1 (VLAN 10)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-a",
+            "interfaceId": "if-device-access-wing-a-fa0-2"
+          },
+          {
+            "deviceId": "device-nurse-pc1",
+            "interfaceId": "if-device-nurse-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-009",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-A Fa0/3 <-> PHONE-NS1 Fa0",
+        "purpose": "Access link for PHONE-NS1 (VLAN 40)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-a",
+            "interfaceId": "if-device-access-wing-a-fa0-3"
+          },
+          {
+            "deviceId": "device-phone-ns1",
+            "interfaceId": "if-device-phone-ns1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-010",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-A Fa0/4 <-> WAP-STAFF Fa0",
+        "purpose": "Access link for WAP-STAFF (VLAN 10)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-a",
+            "interfaceId": "if-device-access-wing-a-fa0-4"
+          },
+          {
+            "deviceId": "device-wap-staff",
+            "interfaceId": "if-device-wap-staff-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-011",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-A Fa0/5 <-> ADMIN-PC1 Fa0",
+        "purpose": "Access link for ADMIN-PC1 (VLAN 10)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-a",
+            "interfaceId": "if-device-access-wing-a-fa0-5"
+          },
+          {
+            "deviceId": "device-admin-pc1",
+            "interfaceId": "if-device-admin-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-012",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-A Fa0/6 <-> WAP-PATIENT Fa0",
+        "purpose": "Access link for WAP-PATIENT (VLAN 30)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-a",
+            "interfaceId": "if-device-access-wing-a-fa0-6"
+          },
+          {
+            "deviceId": "device-wap-patient",
+            "interfaceId": "if-device-wap-patient-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-013",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-A Fa0/7 <-> MGMT-PC1 Fa0",
+        "purpose": "Access link for MGMT-PC1 (VLAN 99)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-a",
+            "interfaceId": "if-device-access-wing-a-fa0-7"
+          },
+          {
+            "deviceId": "device-mgmt-pc1",
+            "interfaceId": "if-device-mgmt-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-014",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-B Fa0/1 <-> MONITOR-ICU1 Fa0",
+        "purpose": "Access link for MONITOR-ICU1 (VLAN 20)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-b",
+            "interfaceId": "if-device-access-wing-b-fa0-1"
+          },
+          {
+            "deviceId": "device-monitor-icu1",
+            "interfaceId": "if-device-monitor-icu1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-015",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-B Fa0/2 <-> INFUSION-ICU1 Fa0",
+        "purpose": "Access link for INFUSION-ICU1 (VLAN 20)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-b",
+            "interfaceId": "if-device-access-wing-b-fa0-2"
+          },
+          {
+            "deviceId": "device-infusion-icu1",
+            "interfaceId": "if-device-infusion-icu1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-016",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-B Fa0/3 <-> RAD-PC1 Fa0",
+        "purpose": "Access link for RAD-PC1 (VLAN 20)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-b",
+            "interfaceId": "if-device-access-wing-b-fa0-3"
+          },
+          {
+            "deviceId": "device-rad-pc1",
+            "interfaceId": "if-device-rad-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-017",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-B Fa0/4 <-> WAP-CLINIC Fa0",
+        "purpose": "Access link for WAP-CLINIC (VLAN 20)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-b",
+            "interfaceId": "if-device-access-wing-b-fa0-4"
+          },
+          {
+            "deviceId": "device-wap-clinic",
+            "interfaceId": "if-device-wap-clinic-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-018",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-B Fa0/5 <-> PHONE-ER1 Fa0",
+        "purpose": "Access link for PHONE-ER1 (VLAN 40)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-b",
+            "interfaceId": "if-device-access-wing-b-fa0-5"
+          },
+          {
+            "deviceId": "device-phone-er1",
+            "interfaceId": "if-device-phone-er1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-019",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-B Fa0/6 <-> CAM-LOBBY Fa0",
+        "purpose": "Access link for CAM-LOBBY (VLAN 70)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-b",
+            "interfaceId": "if-device-access-wing-b-fa0-6"
+          },
+          {
+            "deviceId": "device-cam-lobby",
+            "interfaceId": "if-device-cam-lobby-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-020",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-WING-B Fa0/7 <-> PATIENT-PC1 Fa0",
+        "purpose": "Access link for PATIENT-PC1 (VLAN 30)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-wing-b",
+            "interfaceId": "if-device-access-wing-b-fa0-7"
+          },
+          {
+            "deviceId": "device-patient-pc1",
+            "interfaceId": "if-device-patient-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-021",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-SERVERS Fa0/1 <-> EHR-APP Fa0",
+        "purpose": "Access link for EHR-APP (VLAN 50)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-servers",
+            "interfaceId": "if-device-access-servers-fa0-1"
+          },
+          {
+            "deviceId": "device-ehr-app",
+            "interfaceId": "if-device-ehr-app-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-022",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-SERVERS Fa0/2 <-> SQL-DB Fa0",
+        "purpose": "Access link for SQL-DB (VLAN 50)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-servers",
+            "interfaceId": "if-device-access-servers-fa0-2"
+          },
+          {
+            "deviceId": "device-sql-db",
+            "interfaceId": "if-device-sql-db-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-023",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-SERVERS Fa0/3 <-> PACS-SRV Fa0",
+        "purpose": "Access link for PACS-SRV (VLAN 50)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-servers",
+            "interfaceId": "if-device-access-servers-fa0-3"
+          },
+          {
+            "deviceId": "device-pacs-srv",
+            "interfaceId": "if-device-pacs-srv-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-024",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-SERVERS Fa0/4 <-> BACKUP-SRV Fa0",
+        "purpose": "Access link for BACKUP-SRV (VLAN 50)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-servers",
+            "interfaceId": "if-device-access-servers-fa0-4"
+          },
+          {
+            "deviceId": "device-backup-srv",
+            "interfaceId": "if-device-backup-srv-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-025",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-SERVERS Fa0/5 <-> NVR-SEC Fa0",
+        "purpose": "Access link for NVR-SEC (VLAN 70)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-servers",
+            "interfaceId": "if-device-access-servers-fa0-5"
+          },
+          {
+            "deviceId": "device-nvr-sec",
+            "interfaceId": "if-device-nvr-sec-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-026",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-DMZ Fa0/1 <-> WEB-DMZ Fa0",
+        "purpose": "Access link for WEB-DMZ (VLAN 60)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-dmz",
+            "interfaceId": "if-device-access-dmz-fa0-1"
+          },
+          {
+            "deviceId": "device-web-dmz",
+            "interfaceId": "if-device-web-dmz-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-027",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ACCESS-DMZ Fa0/2 <-> VPN-DMZ Fa0",
+        "purpose": "Access link for VPN-DMZ (VLAN 60)",
+        "endpoints": [
+          {
+            "deviceId": "device-access-dmz",
+            "interfaceId": "if-device-access-dmz-fa0-2"
+          },
+          {
+            "deviceId": "device-vpn-dmz",
+            "interfaceId": "if-device-vpn-dmz-fa0"
+          }
+        ]
+      }
+    ],
+    "networks": [
+      {
+        "id": "net-staff",
+        "name": "STAFF",
+        "purpose": "Hospital staff and administration workstations",
+        "vlanId": "vlan-10",
+        "subnet": {
+          "ipv4": "172.16.10.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "172.16.10.0/24"
+        },
+        "gatewayDeviceId": "device-core-sw1",
+        "gatewayInterfaceId": "if-core-vlan10"
+      },
+      {
+        "id": "net-medical",
+        "name": "MEDICAL",
+        "purpose": "Clinical systems, bedside monitors, infusion terminals, and radiology",
+        "vlanId": "vlan-20",
+        "subnet": {
+          "ipv4": "172.16.20.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "172.16.20.0/24"
+        },
+        "gatewayDeviceId": "device-core-sw1",
+        "gatewayInterfaceId": "if-core-vlan20"
+      },
+      {
+        "id": "net-patient-wifi",
+        "name": "PATIENT_WIFI",
+        "purpose": "Patient and visitor wireless access",
+        "vlanId": "vlan-30",
+        "subnet": {
+          "ipv4": "172.16.30.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "172.16.30.0/24"
+        },
+        "gatewayDeviceId": "device-core-sw1",
+        "gatewayInterfaceId": "if-core-vlan30"
+      },
+      {
+        "id": "net-voice",
+        "name": "VOICE",
+        "purpose": "Cisco IP telephony / voice endpoints",
+        "vlanId": "vlan-40",
+        "subnet": {
+          "ipv4": "172.16.40.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "172.16.40.0/24"
+        },
+        "gatewayDeviceId": "device-core-sw1",
+        "gatewayInterfaceId": "if-core-vlan40"
+      },
+      {
+        "id": "net-servers",
+        "name": "SERVERS",
+        "purpose": "EHR, SQL database, PACS imaging, and backup servers",
+        "vlanId": "vlan-50",
+        "subnet": {
+          "ipv4": "172.16.50.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "172.16.50.0/24"
+        },
+        "gatewayDeviceId": "device-core-sw1",
+        "gatewayInterfaceId": "if-core-vlan50"
+      },
+      {
+        "id": "net-dmz",
+        "name": "DMZ",
+        "purpose": "Public-facing web and VPN gateway servers",
+        "vlanId": "vlan-60",
+        "subnet": {
+          "ipv4": "172.16.60.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "172.16.60.0/24"
+        },
+        "gatewayDeviceId": "device-core-sw1",
+        "gatewayInterfaceId": "if-core-vlan60"
+      },
+      {
+        "id": "net-security",
+        "name": "SECURITY",
+        "purpose": "CCTV cameras, NVR, and badge-access systems",
+        "vlanId": "vlan-70",
+        "subnet": {
+          "ipv4": "172.16.70.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "172.16.70.0/24"
+        },
+        "gatewayDeviceId": "device-core-sw1",
+        "gatewayInterfaceId": "if-core-vlan70"
+      },
+      {
+        "id": "net-mgmt",
+        "name": "MGMT",
+        "purpose": "Network management workstations and future switch management",
+        "vlanId": "vlan-99",
+        "subnet": {
+          "ipv4": "172.16.99.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "172.16.99.0/24"
+        },
+        "gatewayDeviceId": "device-core-sw1",
+        "gatewayInterfaceId": "if-core-vlan99"
+      },
+      {
+        "id": "net-transit-core",
+        "name": "CORE-UPLINK",
+        "purpose": "Point-to-point routed link between EDGE-R1 and CORE-SW1",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.10.0.0",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.10.0.0/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-transit-isp",
+        "name": "ISP-HANDOFF",
+        "purpose": "Point-to-point public handoff between EDGE-R1 and ISP-R1",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "203.0.113.0",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "203.0.113.0/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      }
+    ],
+    "vlans": [
+      {
+        "id": "vlan-10",
+        "vlanId": 10,
+        "name": "STAFF",
+        "purpose": "Hospital staff and administration workstations",
+        "subnetId": "net-staff"
+      },
+      {
+        "id": "vlan-20",
+        "vlanId": 20,
+        "name": "MEDICAL",
+        "purpose": "Clinical systems, bedside monitors, infusion terminals, and radiology",
+        "subnetId": "net-medical"
+      },
+      {
+        "id": "vlan-30",
+        "vlanId": 30,
+        "name": "PATIENT_WIFI",
+        "purpose": "Patient and visitor wireless access",
+        "subnetId": "net-patient-wifi"
+      },
+      {
+        "id": "vlan-40",
+        "vlanId": 40,
+        "name": "VOICE",
+        "purpose": "Cisco IP telephony / voice endpoints",
+        "subnetId": "net-voice"
+      },
+      {
+        "id": "vlan-50",
+        "vlanId": 50,
+        "name": "SERVERS",
+        "purpose": "EHR, SQL database, PACS imaging, and backup servers",
+        "subnetId": "net-servers"
+      },
+      {
+        "id": "vlan-60",
+        "vlanId": 60,
+        "name": "DMZ",
+        "purpose": "Public-facing web and VPN gateway servers",
+        "subnetId": "net-dmz"
+      },
+      {
+        "id": "vlan-70",
+        "vlanId": 70,
+        "name": "SECURITY",
+        "purpose": "CCTV cameras, NVR, and badge-access systems",
+        "subnetId": "net-security"
+      },
+      {
+        "id": "vlan-99",
+        "vlanId": 99,
+        "name": "MGMT",
+        "purpose": "Network management workstations and future switch management",
+        "subnetId": "net-mgmt"
+      }
+    ],
+    "routingIntent": {
+      "interVlanRouting": {
+        "enabled": true,
+        "performedByDeviceId": "device-core-sw1",
+        "method": "svi",
+        "description": "CORE-SW1 (Catalyst 3560-24PS) performs inter-VLAN routing for all eight hospital VLANs via SVIs with 'ip routing' enabled."
+      },
+      "defaultRoutes": [
+        {
+          "deviceId": "device-core-sw1",
+          "destination": "0.0.0.0/0",
+          "nextHop": "10.10.0.1",
+          "description": "CORE-SW1 forwards unknown traffic to EDGE-R1."
+        },
+        {
+          "deviceId": "device-edge-r1",
+          "destination": "0.0.0.0/0",
+          "nextHop": "203.0.113.1",
+          "description": "EDGE-R1 forwards internet-bound traffic to ISP-R1."
+        }
+      ],
+      "staticRoutes": [
+        {
+          "deviceId": "device-edge-r1",
+          "destination": "172.16.10.0/24",
+          "nextHop": "10.10.0.2",
+          "description": "EDGE-R1 route to VLAN 10 (STAFF) via CORE-SW1."
+        },
+        {
+          "deviceId": "device-edge-r1",
+          "destination": "172.16.20.0/24",
+          "nextHop": "10.10.0.2",
+          "description": "EDGE-R1 route to VLAN 20 (MEDICAL) via CORE-SW1."
+        },
+        {
+          "deviceId": "device-edge-r1",
+          "destination": "172.16.30.0/24",
+          "nextHop": "10.10.0.2",
+          "description": "EDGE-R1 route to VLAN 30 (PATIENT_WIFI) via CORE-SW1."
+        },
+        {
+          "deviceId": "device-edge-r1",
+          "destination": "172.16.40.0/24",
+          "nextHop": "10.10.0.2",
+          "description": "EDGE-R1 route to VLAN 40 (VOICE) via CORE-SW1."
+        },
+        {
+          "deviceId": "device-edge-r1",
+          "destination": "172.16.50.0/24",
+          "nextHop": "10.10.0.2",
+          "description": "EDGE-R1 route to VLAN 50 (SERVERS) via CORE-SW1."
+        },
+        {
+          "deviceId": "device-edge-r1",
+          "destination": "172.16.60.0/24",
+          "nextHop": "10.10.0.2",
+          "description": "EDGE-R1 route to VLAN 60 (DMZ) via CORE-SW1."
+        },
+        {
+          "deviceId": "device-edge-r1",
+          "destination": "172.16.70.0/24",
+          "nextHop": "10.10.0.2",
+          "description": "EDGE-R1 route to VLAN 70 (SECURITY) via CORE-SW1."
+        },
+        {
+          "deviceId": "device-edge-r1",
+          "destination": "172.16.99.0/24",
+          "nextHop": "10.10.0.2",
+          "description": "EDGE-R1 route to VLAN 99 (MGMT) via CORE-SW1."
+        },
+        {
+          "deviceId": "device-isp-r1",
+          "destination": "172.16.0.0/16",
+          "nextHop": "203.0.113.2",
+          "description": "ISP summary route to hospital networks."
+        }
+      ],
+      "notes": [
+        "No router-on-a-stick. Inter-VLAN routing is centralized on CORE-SW1 using SVIs.",
+        "Access switches are Layer 2 only; each trunk carries only the VLANs required by its connected endpoints (plus VLAN 99 MGMT).",
+        "Clinical (VLAN 20), staff (VLAN 10), patient Wi-Fi (VLAN 30), voice (VLAN 40), servers (VLAN 50), DMZ (VLAN 60), security (VLAN 70), and management (VLAN 99) are logically separated.",
+        "EDGE-R1 applies NAT overload (ACL 10) for 172.16.0.0/16 toward the ISP handoff.",
+        "CORE-SW1 applies extended ACL PATIENT-WIFI-ACL inbound on Vlan30 to isolate patient/visitor Wi-Fi from clinical, server, and management VLANs."
+      ],
+      "securityPolicies": [
+        {
+          "id": "pol-patient-wifi-isolation",
+          "deviceId": "device-core-sw1",
+          "name": "PATIENT-WIFI-ACL",
+          "direction": "in",
+          "interfaceId": "if-core-vlan30",
+          "description": "Deny VLAN 30 access to VLANs 20, 50, and 99; permit remaining traffic."
+        },
+        {
+          "id": "pol-edge-nat",
+          "deviceId": "device-edge-r1",
+          "name": "NAT-ACL-10",
+          "description": "NAT overload for 172.16.0.0/16 on GigabitEthernet0/1 (outside)."
+        }
+      ]
+    }
+  }
+}

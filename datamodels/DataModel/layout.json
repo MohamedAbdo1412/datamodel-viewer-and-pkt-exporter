@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-hospital-network-001",
+  "topologyRef": {
+    "file": "topology.json",
+    "revision": 3
+  },
+  "canvas": {
+    "unit": "px",
+    "width": 1600,
+    "height": 980,
+    "viewport": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "grid": {
+      "enabled": true,
+      "size": 20
+    }
+  },
+  "nodes": [
+    {
+      "deviceId": "device-isp-r1",
+      "position": {
+        "x": 800,
+        "y": 60
+      },
+      "label": "ISP-R1",
+      "modelLabel": "1941",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-edge-r1",
+      "position": {
+        "x": 800,
+        "y": 180
+      },
+      "label": "EDGE-R1",
+      "modelLabel": "2911",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-core-sw1",
+      "position": {
+        "x": 800,
+        "y": 340
+      },
+      "label": "CORE-SW1",
+      "modelLabel": "Catalyst 3560-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-access-wing-a",
+      "position": {
+        "x": 180,
+        "y": 520
+      },
+      "label": "ACCESS-WING-A",
+      "modelLabel": "Catalyst 2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-access-wing-b",
+      "position": {
+        "x": 540,
+        "y": 520
+      },
+      "label": "ACCESS-WING-B",
+      "modelLabel": "Catalyst 2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-access-servers",
+      "position": {
+        "x": 1060,
+        "y": 520
+      },
+      "label": "ACCESS-SERVERS",
+      "modelLabel": "Catalyst 2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-access-dmz",
+      "position": {
+        "x": 1420,
+        "y": 520
+      },
+      "label": "ACCESS-DMZ",
+      "modelLabel": "Catalyst 2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-staff-pc1",
+      "position": {
+        "x": 40,
+        "y": 700
+      },
+      "label": "STAFF-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-nurse-pc1",
+      "position": {
+        "x": 170,
+        "y": 700
+      },
+      "label": "NURSE-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-phone-ns1",
+      "position": {
+        "x": 300,
+        "y": 700
+      },
+      "label": "PHONE-NS1",
+      "modelLabel": "7960",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-wap-staff",
+      "position": {
+        "x": 40,
+        "y": 850
+      },
+      "label": "WAP-STAFF",
+      "modelLabel": "WAP-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-admin-pc1",
+      "position": {
+        "x": 170,
+        "y": 850
+      },
+      "label": "ADMIN-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-wap-patient",
+      "position": {
+        "x": 300,
+        "y": 850
+      },
+      "label": "WAP-PATIENT",
+      "modelLabel": "WAP-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-mgmt-pc1",
+      "position": {
+        "x": 430,
+        "y": 850
+      },
+      "label": "MGMT-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-monitor-icu1",
+      "position": {
+        "x": 430,
+        "y": 700
+      },
+      "label": "MONITOR-ICU1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-infusion-icu1",
+      "position": {
+        "x": 560,
+        "y": 700
+      },
+      "label": "INFUSION-ICU1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-rad-pc1",
+      "position": {
+        "x": 690,
+        "y": 700
+      },
+      "label": "RAD-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-wap-clinic",
+      "position": {
+        "x": 430,
+        "y": 850
+      },
+      "label": "WAP-CLINIC",
+      "modelLabel": "WAP-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-phone-er1",
+      "position": {
+        "x": 560,
+        "y": 850
+      },
+      "label": "PHONE-ER1",
+      "modelLabel": "7960",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-cam-lobby",
+      "position": {
+        "x": 690,
+        "y": 850
+      },
+      "label": "CAM-LOBBY",
+      "modelLabel": "Webcam-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-patient-pc1",
+      "position": {
+        "x": 820,
+        "y": 850
+      },
+      "label": "PATIENT-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-ehr-app",
+      "position": {
+        "x": 950,
+        "y": 700
+      },
+      "label": "EHR-APP",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-sql-db",
+      "position": {
+        "x": 1080,
+        "y": 700
+      },
+      "label": "SQL-DB",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-pacs-srv",
+      "position": {
+        "x": 1210,
+        "y": 700
+      },
+      "label": "PACS-SRV",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-backup-srv",
+      "position": {
+        "x": 950,
+        "y": 850
+      },
+      "label": "BACKUP-SRV",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-nvr-sec",
+      "position": {
+        "x": 1080,
+        "y": 850
+      },
+      "label": "NVR-SEC",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-web-dmz",
+      "position": {
+        "x": 1360,
+        "y": 700
+      },
+      "label": "WEB-DMZ",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-vpn-dmz",
+      "position": {
+        "x": 1490,
+        "y": 700
+      },
+      "label": "VPN-DMZ",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "grp-edge",
+      "name": "Edge / ISP",
+      "deviceIds": [
+        "device-isp-r1",
+        "device-edge-r1"
+      ]
+    },
+    {
+      "id": "grp-core",
+      "name": "Core",
+      "deviceIds": [
+        "device-core-sw1"
+      ]
+    },
+    {
+      "id": "grp-access",
+      "name": "Access Layer",
+      "deviceIds": [
+        "device-access-wing-a",
+        "device-access-wing-b",
+        "device-access-servers",
+        "device-access-dmz"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6126 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-university-campus-network-001",
+  "revision": 1,
+  "topology": {
+    "devices": [
+      {
+        "id": "device-isp-rtr",
+        "name": "ISP-RTR",
+        "label": "ISP-RTR",
+        "type": "router",
+        "vendor": "Cisco",
+        "hardwareModel": "2911",
+        "packetTracerModel": "2911",
+        "role": "isp-router",
+        "description": "Simulated Internet service provider.",
+        "interfaces": [
+          {
+            "id": "if-isp-rtr-gi0-0",
+            "name": "GigabitEthernet0/0",
+            "label": "Gi0/0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "To EDGE-R1",
+            "addressing": {
+              "ipv4": {
+                "address": "203.0.113.1",
+                "subnetMask": "255.255.255.248",
+                "prefixLength": 29,
+                "subnetId": "net-isp"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-001"
+            }
+          },
+          {
+            "id": "if-isp-rtr-loopback0",
+            "name": "Loopback0",
+            "label": "Lo0",
+            "kind": "loopback",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Simulated Internet destination",
+            "addressing": {
+              "ipv4": {
+                "address": "198.51.100.1",
+                "subnetMask": "255.255.255.255",
+                "prefixLength": 32,
+                "subnetId": "net-internet"
+              }
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": []
+        }
+      },
+      {
+        "id": "device-edge-r1",
+        "name": "EDGE-R1",
+        "label": "EDGE-R1",
+        "type": "router",
+        "vendor": "Cisco",
+        "hardwareModel": "2911",
+        "packetTracerModel": "2911",
+        "role": "edge-router",
+        "description": "Campus edge: NAT, default route, OSPF default origination.",
+        "interfaces": [
+          {
+            "id": "if-edge-r1-gi0-2",
+            "name": "GigabitEthernet0/2",
+            "label": "Gi0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Outside link to ISP",
+            "addressing": {
+              "ipv4": {
+                "address": "203.0.113.2",
+                "subnetMask": "255.255.255.248",
+                "prefixLength": 29,
+                "subnetId": "net-isp"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-001"
+            }
+          },
+          {
+            "id": "if-edge-r1-gi0-0",
+            "name": "GigabitEthernet0/0",
+            "label": "Gi0/0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.1",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-01"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-002"
+            }
+          },
+          {
+            "id": "if-edge-r1-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.5",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-02"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-003"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [
+            {
+              "id": "rt-edge-default",
+              "name": "default-to-isp",
+              "destination": "0.0.0.0",
+              "subnetMask": "0.0.0.0",
+              "prefixLength": 0,
+              "nextHop": "203.0.113.1",
+              "exitInterfaceId": "if-edge-r1-gi0-2",
+              "description": "Default route to the ISP."
+            }
+          ],
+          "mode": "ospf"
+        }
+      },
+      {
+        "id": "device-core-sw1",
+        "name": "CORE-SW1",
+        "label": "CORE-SW1",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "3650-24PS",
+        "packetTracerModel": "3650-24PS",
+        "role": "core",
+        "description": "Redundant campus core (OSPF area 0).",
+        "interfaces": [
+          {
+            "id": "if-core-sw1-gi1-0-1",
+            "name": "GigabitEthernet1/0/1",
+            "label": "Gi1/0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to EDGE-R1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.2",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-01"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-002"
+            }
+          },
+          {
+            "id": "if-core-sw1-gi1-0-2",
+            "name": "GigabitEthernet1/0/2",
+            "label": "Gi1/0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.9",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-03"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-004"
+            }
+          },
+          {
+            "id": "if-core-sw1-gi1-0-3",
+            "name": "GigabitEthernet1/0/3",
+            "label": "Gi1/0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to ADM-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.13",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-04"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-005"
+            }
+          },
+          {
+            "id": "if-core-sw1-gi1-0-4",
+            "name": "GigabitEthernet1/0/4",
+            "label": "Gi1/0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to ENG-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.21",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-06"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-015"
+            }
+          },
+          {
+            "id": "if-core-sw1-gi1-0-5",
+            "name": "GigabitEthernet1/0/5",
+            "label": "Gi1/0/5",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to SCI-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.29",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-08"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-024"
+            }
+          },
+          {
+            "id": "if-core-sw1-gi1-0-6",
+            "name": "GigabitEthernet1/0/6",
+            "label": "Gi1/0/6",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to LIB-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.37",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-10"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-033"
+            }
+          },
+          {
+            "id": "if-core-sw1-gi1-0-7",
+            "name": "GigabitEthernet1/0/7",
+            "label": "Gi1/0/7",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to DORM-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.45",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-12"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-043"
+            }
+          },
+          {
+            "id": "if-core-sw1-gi1-0-8",
+            "name": "GigabitEthernet1/0/8",
+            "label": "Gi1/0/8",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to DC-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.53",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-14"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-052"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [],
+          "mode": "ospf"
+        }
+      },
+      {
+        "id": "device-core-sw2",
+        "name": "CORE-SW2",
+        "label": "CORE-SW2",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "3650-24PS",
+        "packetTracerModel": "3650-24PS",
+        "role": "core",
+        "description": "Redundant campus core (OSPF area 0).",
+        "interfaces": [
+          {
+            "id": "if-core-sw2-gi1-0-1",
+            "name": "GigabitEthernet1/0/1",
+            "label": "Gi1/0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to EDGE-R1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.6",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-02"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-003"
+            }
+          },
+          {
+            "id": "if-core-sw2-gi1-0-2",
+            "name": "GigabitEthernet1/0/2",
+            "label": "Gi1/0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.10",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-03"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-004"
+            }
+          },
+          {
+            "id": "if-core-sw2-gi1-0-3",
+            "name": "GigabitEthernet1/0/3",
+            "label": "Gi1/0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to ADM-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.17",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-05"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-006"
+            }
+          },
+          {
+            "id": "if-core-sw2-gi1-0-4",
+            "name": "GigabitEthernet1/0/4",
+            "label": "Gi1/0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to ENG-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.25",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-07"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-016"
+            }
+          },
+          {
+            "id": "if-core-sw2-gi1-0-5",
+            "name": "GigabitEthernet1/0/5",
+            "label": "Gi1/0/5",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to SCI-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.33",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-09"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-025"
+            }
+          },
+          {
+            "id": "if-core-sw2-gi1-0-6",
+            "name": "GigabitEthernet1/0/6",
+            "label": "Gi1/0/6",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to LIB-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.41",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-11"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-034"
+            }
+          },
+          {
+            "id": "if-core-sw2-gi1-0-7",
+            "name": "GigabitEthernet1/0/7",
+            "label": "Gi1/0/7",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to DORM-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.49",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-13"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-044"
+            }
+          },
+          {
+            "id": "if-core-sw2-gi1-0-8",
+            "name": "GigabitEthernet1/0/8",
+            "label": "Gi1/0/8",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to DC-DSW",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.57",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-15"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-053"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [],
+          "mode": "ospf"
+        }
+      },
+      {
+        "id": "device-adm-dsw",
+        "name": "ADM-DSW",
+        "label": "ADM-DSW",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "3650-24PS",
+        "packetTracerModel": "3650-24PS",
+        "role": "distribution",
+        "description": "Administration distribution switch: SVIs and OSPF.",
+        "interfaces": [
+          {
+            "id": "if-adm-dsw-gi1-0-1",
+            "name": "GigabitEthernet1/0/1",
+            "label": "Gi1/0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.14",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-04"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-005"
+            }
+          },
+          {
+            "id": "if-adm-dsw-gi1-0-2",
+            "name": "GigabitEthernet1/0/2",
+            "label": "Gi1/0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.18",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-05"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-006"
+            }
+          },
+          {
+            "id": "if-adm-dsw-vlan10",
+            "name": "Vlan10",
+            "label": "Vlan10",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "STAFF-GATEWAY",
+            "vlanId": "vlan-10",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.10.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan10"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan10",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-adm-dsw-vlan11",
+            "name": "Vlan11",
+            "label": "Vlan11",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "FINANCE-GATEWAY",
+            "vlanId": "vlan-11",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.11.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan11"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan11",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-adm-dsw-vlan12",
+            "name": "Vlan12",
+            "label": "Vlan12",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "ADM-WIFI-GATEWAY",
+            "vlanId": "vlan-12",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.12.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan12"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan12",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-adm-dsw-vlan19",
+            "name": "Vlan19",
+            "label": "Vlan19",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "ADM-MGMT-GATEWAY",
+            "vlanId": "vlan-19",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.19.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan19"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan19",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-adm-dsw-gi1-0-3",
+            "name": "GigabitEthernet1/0/3",
+            "label": "Gi1/0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to ADM-ASW1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-10",
+                "vlan-12",
+                "vlan-19"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-007"
+            }
+          },
+          {
+            "id": "if-adm-dsw-gi1-0-4",
+            "name": "GigabitEthernet1/0/4",
+            "label": "Gi1/0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to ADM-ASW2",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-11",
+                "vlan-19"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-011"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [],
+          "mode": "ospf"
+        }
+      },
+      {
+        "id": "device-adm-asw1",
+        "name": "ADM-ASW1",
+        "label": "ADM-ASW1",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Administration access switch 1.",
+        "interfaces": [
+          {
+            "id": "if-adm-asw1-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to ADM-DSW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-10",
+                "vlan-12",
+                "vlan-19"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-007"
+            }
+          },
+          {
+            "id": "if-adm-asw1-vlan19",
+            "name": "Vlan19",
+            "label": "Vlan19",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Management SVI",
+            "vlanId": "vlan-19",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.19.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan19",
+                "defaultGateway": "10.1.19.1"
+              }
+            }
+          },
+          {
+            "id": "if-adm-asw1-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ADM-PC1 (VLAN 10)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-10"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-008"
+            }
+          },
+          {
+            "id": "if-adm-asw1-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ADM-PC2 (VLAN 10)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-10"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-009"
+            }
+          },
+          {
+            "id": "if-adm-asw1-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ADM-AP1 (VLAN 12)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-12"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-010"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-adm-pc1",
+        "name": "ADM-PC1",
+        "label": "ADM-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Administration pc on VLAN 10.",
+        "interfaces": [
+          {
+            "id": "if-adm-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ADM-ASW1 FastEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.10.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan10",
+                "defaultGateway": "10.1.10.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-008"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.1.10.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.1.10.1"
+          }
+        }
+      },
+      {
+        "id": "device-adm-pc2",
+        "name": "ADM-PC2",
+        "label": "ADM-PC2",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Administration pc on VLAN 10.",
+        "interfaces": [
+          {
+            "id": "if-adm-pc2-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ADM-ASW1 FastEthernet0/2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.10.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan10",
+                "defaultGateway": "10.1.10.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-009"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.1.10.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.1.10.1"
+          }
+        }
+      },
+      {
+        "id": "device-adm-ap1",
+        "name": "ADM-AP1",
+        "label": "ADM-AP1",
+        "type": "access-point",
+        "vendor": "Generic",
+        "hardwareModel": "AccessPoint-PT",
+        "packetTracerModel": "AccessPoint-PT",
+        "role": "wireless",
+        "description": "Administration access-point on VLAN 12.",
+        "interfaces": [
+          {
+            "id": "if-adm-ap1-port0",
+            "name": "Port 0",
+            "label": "Port 0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Wired uplink to ADM-ASW1 FastEthernet0/3",
+            "connectedTo": {
+              "connectionId": "LINK-010"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-adm-asw2",
+        "name": "ADM-ASW2",
+        "label": "ADM-ASW2",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Administration access switch 2.",
+        "interfaces": [
+          {
+            "id": "if-adm-asw2-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to ADM-DSW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-11",
+                "vlan-19"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-011"
+            }
+          },
+          {
+            "id": "if-adm-asw2-vlan19",
+            "name": "Vlan19",
+            "label": "Vlan19",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Management SVI",
+            "vlanId": "vlan-19",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.19.12",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan19",
+                "defaultGateway": "10.1.19.1"
+              }
+            }
+          },
+          {
+            "id": "if-adm-asw2-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ADM-PC3 (VLAN 11)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-11"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-012"
+            }
+          },
+          {
+            "id": "if-adm-asw2-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ADM-PC4 (VLAN 11)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-11"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-013"
+            }
+          },
+          {
+            "id": "if-adm-asw2-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ADM-PRN1 (VLAN 11)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-11"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-014"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-adm-pc3",
+        "name": "ADM-PC3",
+        "label": "ADM-PC3",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Administration pc on VLAN 11.",
+        "interfaces": [
+          {
+            "id": "if-adm-pc3-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ADM-ASW2 FastEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.11.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan11",
+                "defaultGateway": "10.1.11.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-012"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.1.11.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.1.11.1"
+          }
+        }
+      },
+      {
+        "id": "device-adm-pc4",
+        "name": "ADM-PC4",
+        "label": "ADM-PC4",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Administration pc on VLAN 11.",
+        "interfaces": [
+          {
+            "id": "if-adm-pc4-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ADM-ASW2 FastEthernet0/2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.11.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan11",
+                "defaultGateway": "10.1.11.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-013"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.1.11.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.1.11.1"
+          }
+        }
+      },
+      {
+        "id": "device-adm-prn1",
+        "name": "ADM-PRN1",
+        "label": "ADM-PRN1",
+        "type": "printer",
+        "vendor": "Generic",
+        "hardwareModel": "Printer-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Administration printer on VLAN 11.",
+        "interfaces": [
+          {
+            "id": "if-adm-prn1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ADM-ASW2 FastEthernet0/3",
+            "addressing": {
+              "ipv4": {
+                "address": "10.1.11.50",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan11",
+                "defaultGateway": "10.1.11.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-014"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.1.11.50",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.1.11.1"
+          }
+        }
+      },
+      {
+        "id": "device-eng-dsw",
+        "name": "ENG-DSW",
+        "label": "ENG-DSW",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "3650-24PS",
+        "packetTracerModel": "3650-24PS",
+        "role": "distribution",
+        "description": "Engineering distribution switch: SVIs and OSPF.",
+        "interfaces": [
+          {
+            "id": "if-eng-dsw-gi1-0-1",
+            "name": "GigabitEthernet1/0/1",
+            "label": "Gi1/0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.22",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-06"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-015"
+            }
+          },
+          {
+            "id": "if-eng-dsw-gi1-0-2",
+            "name": "GigabitEthernet1/0/2",
+            "label": "Gi1/0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.26",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-07"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-016"
+            }
+          },
+          {
+            "id": "if-eng-dsw-vlan20",
+            "name": "Vlan20",
+            "label": "Vlan20",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "ENG-LAB-GATEWAY",
+            "vlanId": "vlan-20",
+            "addressing": {
+              "ipv4": {
+                "address": "10.2.20.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan20"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan20",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-eng-dsw-vlan21",
+            "name": "Vlan21",
+            "label": "Vlan21",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "ENG-FAC-GATEWAY",
+            "vlanId": "vlan-21",
+            "addressing": {
+              "ipv4": {
+                "address": "10.2.21.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan21"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan21",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-eng-dsw-vlan22",
+            "name": "Vlan22",
+            "label": "Vlan22",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "ENG-WIFI-GATEWAY",
+            "vlanId": "vlan-22",
+            "addressing": {
+              "ipv4": {
+                "address": "10.2.22.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan22"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan22",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-eng-dsw-vlan29",
+            "name": "Vlan29",
+            "label": "Vlan29",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "ENG-MGMT-GATEWAY",
+            "vlanId": "vlan-29",
+            "addressing": {
+              "ipv4": {
+                "address": "10.2.29.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan29"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan29",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-eng-dsw-gi1-0-3",
+            "name": "GigabitEthernet1/0/3",
+            "label": "Gi1/0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to ENG-ASW1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-20",
+                "vlan-22",
+                "vlan-29"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-017"
+            }
+          },
+          {
+            "id": "if-eng-dsw-gi1-0-4",
+            "name": "GigabitEthernet1/0/4",
+            "label": "Gi1/0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to ENG-ASW2",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-21",
+                "vlan-29"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-021"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [],
+          "mode": "ospf"
+        }
+      },
+      {
+        "id": "device-eng-asw1",
+        "name": "ENG-ASW1",
+        "label": "ENG-ASW1",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Engineering access switch 1.",
+        "interfaces": [
+          {
+            "id": "if-eng-asw1-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to ENG-DSW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-20",
+                "vlan-22",
+                "vlan-29"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-017"
+            }
+          },
+          {
+            "id": "if-eng-asw1-vlan29",
+            "name": "Vlan29",
+            "label": "Vlan29",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Management SVI",
+            "vlanId": "vlan-29",
+            "addressing": {
+              "ipv4": {
+                "address": "10.2.29.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan29",
+                "defaultGateway": "10.2.29.1"
+              }
+            }
+          },
+          {
+            "id": "if-eng-asw1-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ENG-PC1 (VLAN 20)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-20"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-018"
+            }
+          },
+          {
+            "id": "if-eng-asw1-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ENG-PC2 (VLAN 20)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-20"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-019"
+            }
+          },
+          {
+            "id": "if-eng-asw1-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ENG-AP1 (VLAN 22)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-22"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-020"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-eng-pc1",
+        "name": "ENG-PC1",
+        "label": "ENG-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Engineering pc on VLAN 20.",
+        "interfaces": [
+          {
+            "id": "if-eng-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ENG-ASW1 FastEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.2.20.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan20",
+                "defaultGateway": "10.2.20.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-018"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.2.20.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.2.20.1"
+          }
+        }
+      },
+      {
+        "id": "device-eng-pc2",
+        "name": "ENG-PC2",
+        "label": "ENG-PC2",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Engineering pc on VLAN 20.",
+        "interfaces": [
+          {
+            "id": "if-eng-pc2-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ENG-ASW1 FastEthernet0/2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.2.20.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan20",
+                "defaultGateway": "10.2.20.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-019"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.2.20.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.2.20.1"
+          }
+        }
+      },
+      {
+        "id": "device-eng-ap1",
+        "name": "ENG-AP1",
+        "label": "ENG-AP1",
+        "type": "access-point",
+        "vendor": "Generic",
+        "hardwareModel": "AccessPoint-PT",
+        "packetTracerModel": "AccessPoint-PT",
+        "role": "wireless",
+        "description": "Engineering access-point on VLAN 22.",
+        "interfaces": [
+          {
+            "id": "if-eng-ap1-port0",
+            "name": "Port 0",
+            "label": "Port 0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Wired uplink to ENG-ASW1 FastEthernet0/3",
+            "connectedTo": {
+              "connectionId": "LINK-020"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-eng-asw2",
+        "name": "ENG-ASW2",
+        "label": "ENG-ASW2",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Engineering access switch 2.",
+        "interfaces": [
+          {
+            "id": "if-eng-asw2-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to ENG-DSW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-21",
+                "vlan-29"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-021"
+            }
+          },
+          {
+            "id": "if-eng-asw2-vlan29",
+            "name": "Vlan29",
+            "label": "Vlan29",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Management SVI",
+            "vlanId": "vlan-29",
+            "addressing": {
+              "ipv4": {
+                "address": "10.2.29.12",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan29",
+                "defaultGateway": "10.2.29.1"
+              }
+            }
+          },
+          {
+            "id": "if-eng-asw2-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ENG-PC3 (VLAN 21)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-21"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-022"
+            }
+          },
+          {
+            "id": "if-eng-asw2-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to ENG-PC4 (VLAN 21)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-21"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-023"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-eng-pc3",
+        "name": "ENG-PC3",
+        "label": "ENG-PC3",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Engineering pc on VLAN 21.",
+        "interfaces": [
+          {
+            "id": "if-eng-pc3-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ENG-ASW2 FastEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.2.21.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan21",
+                "defaultGateway": "10.2.21.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-022"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.2.21.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.2.21.1"
+          }
+        }
+      },
+      {
+        "id": "device-eng-pc4",
+        "name": "ENG-PC4",
+        "label": "ENG-PC4",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Engineering pc on VLAN 21.",
+        "interfaces": [
+          {
+            "id": "if-eng-pc4-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to ENG-ASW2 FastEthernet0/2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.2.21.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan21",
+                "defaultGateway": "10.2.21.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-023"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.2.21.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.2.21.1"
+          }
+        }
+      },
+      {
+        "id": "device-sci-dsw",
+        "name": "SCI-DSW",
+        "label": "SCI-DSW",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "3650-24PS",
+        "packetTracerModel": "3650-24PS",
+        "role": "distribution",
+        "description": "Science distribution switch: SVIs and OSPF.",
+        "interfaces": [
+          {
+            "id": "if-sci-dsw-gi1-0-1",
+            "name": "GigabitEthernet1/0/1",
+            "label": "Gi1/0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.30",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-08"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-024"
+            }
+          },
+          {
+            "id": "if-sci-dsw-gi1-0-2",
+            "name": "GigabitEthernet1/0/2",
+            "label": "Gi1/0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.34",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-09"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-025"
+            }
+          },
+          {
+            "id": "if-sci-dsw-vlan30",
+            "name": "Vlan30",
+            "label": "Vlan30",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SCI-LAB-GATEWAY",
+            "vlanId": "vlan-30",
+            "addressing": {
+              "ipv4": {
+                "address": "10.3.30.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan30"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan30",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-sci-dsw-vlan31",
+            "name": "Vlan31",
+            "label": "Vlan31",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SCI-FAC-GATEWAY",
+            "vlanId": "vlan-31",
+            "addressing": {
+              "ipv4": {
+                "address": "10.3.31.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan31"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan31",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-sci-dsw-vlan32",
+            "name": "Vlan32",
+            "label": "Vlan32",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SCI-WIFI-GATEWAY",
+            "vlanId": "vlan-32",
+            "addressing": {
+              "ipv4": {
+                "address": "10.3.32.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan32"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan32",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-sci-dsw-vlan39",
+            "name": "Vlan39",
+            "label": "Vlan39",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SCI-MGMT-GATEWAY",
+            "vlanId": "vlan-39",
+            "addressing": {
+              "ipv4": {
+                "address": "10.3.39.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan39"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan39",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-sci-dsw-gi1-0-3",
+            "name": "GigabitEthernet1/0/3",
+            "label": "Gi1/0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to SCI-ASW1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-30",
+                "vlan-32",
+                "vlan-39"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-026"
+            }
+          },
+          {
+            "id": "if-sci-dsw-gi1-0-4",
+            "name": "GigabitEthernet1/0/4",
+            "label": "Gi1/0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to SCI-ASW2",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-31",
+                "vlan-39"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-030"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [],
+          "mode": "ospf"
+        }
+      },
+      {
+        "id": "device-sci-asw1",
+        "name": "SCI-ASW1",
+        "label": "SCI-ASW1",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Science access switch 1.",
+        "interfaces": [
+          {
+            "id": "if-sci-asw1-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to SCI-DSW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-30",
+                "vlan-32",
+                "vlan-39"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-026"
+            }
+          },
+          {
+            "id": "if-sci-asw1-vlan39",
+            "name": "Vlan39",
+            "label": "Vlan39",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Management SVI",
+            "vlanId": "vlan-39",
+            "addressing": {
+              "ipv4": {
+                "address": "10.3.39.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan39",
+                "defaultGateway": "10.3.39.1"
+              }
+            }
+          },
+          {
+            "id": "if-sci-asw1-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to SCI-PC1 (VLAN 30)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-30"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-027"
+            }
+          },
+          {
+            "id": "if-sci-asw1-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to SCI-PC2 (VLAN 30)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-30"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-028"
+            }
+          },
+          {
+            "id": "if-sci-asw1-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to SCI-AP1 (VLAN 32)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-32"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-029"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-sci-pc1",
+        "name": "SCI-PC1",
+        "label": "SCI-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Science pc on VLAN 30.",
+        "interfaces": [
+          {
+            "id": "if-sci-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to SCI-ASW1 FastEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.3.30.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan30",
+                "defaultGateway": "10.3.30.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-027"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.3.30.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.3.30.1"
+          }
+        }
+      },
+      {
+        "id": "device-sci-pc2",
+        "name": "SCI-PC2",
+        "label": "SCI-PC2",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Science pc on VLAN 30.",
+        "interfaces": [
+          {
+            "id": "if-sci-pc2-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to SCI-ASW1 FastEthernet0/2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.3.30.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan30",
+                "defaultGateway": "10.3.30.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-028"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.3.30.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.3.30.1"
+          }
+        }
+      },
+      {
+        "id": "device-sci-ap1",
+        "name": "SCI-AP1",
+        "label": "SCI-AP1",
+        "type": "access-point",
+        "vendor": "Generic",
+        "hardwareModel": "AccessPoint-PT",
+        "packetTracerModel": "AccessPoint-PT",
+        "role": "wireless",
+        "description": "Science access-point on VLAN 32.",
+        "interfaces": [
+          {
+            "id": "if-sci-ap1-port0",
+            "name": "Port 0",
+            "label": "Port 0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Wired uplink to SCI-ASW1 FastEthernet0/3",
+            "connectedTo": {
+              "connectionId": "LINK-029"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-sci-asw2",
+        "name": "SCI-ASW2",
+        "label": "SCI-ASW2",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Science access switch 2.",
+        "interfaces": [
+          {
+            "id": "if-sci-asw2-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to SCI-DSW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-31",
+                "vlan-39"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-030"
+            }
+          },
+          {
+            "id": "if-sci-asw2-vlan39",
+            "name": "Vlan39",
+            "label": "Vlan39",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Management SVI",
+            "vlanId": "vlan-39",
+            "addressing": {
+              "ipv4": {
+                "address": "10.3.39.12",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan39",
+                "defaultGateway": "10.3.39.1"
+              }
+            }
+          },
+          {
+            "id": "if-sci-asw2-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to SCI-PC3 (VLAN 31)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-31"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-031"
+            }
+          },
+          {
+            "id": "if-sci-asw2-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to SCI-PC4 (VLAN 31)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-31"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-032"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-sci-pc3",
+        "name": "SCI-PC3",
+        "label": "SCI-PC3",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Science pc on VLAN 31.",
+        "interfaces": [
+          {
+            "id": "if-sci-pc3-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to SCI-ASW2 FastEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.3.31.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan31",
+                "defaultGateway": "10.3.31.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-031"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.3.31.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.3.31.1"
+          }
+        }
+      },
+      {
+        "id": "device-sci-pc4",
+        "name": "SCI-PC4",
+        "label": "SCI-PC4",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Science pc on VLAN 31.",
+        "interfaces": [
+          {
+            "id": "if-sci-pc4-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to SCI-ASW2 FastEthernet0/2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.3.31.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan31",
+                "defaultGateway": "10.3.31.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-032"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.3.31.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.3.31.1"
+          }
+        }
+      },
+      {
+        "id": "device-lib-dsw",
+        "name": "LIB-DSW",
+        "label": "LIB-DSW",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "3650-24PS",
+        "packetTracerModel": "3650-24PS",
+        "role": "distribution",
+        "description": "Library distribution switch: SVIs and OSPF.",
+        "interfaces": [
+          {
+            "id": "if-lib-dsw-gi1-0-1",
+            "name": "GigabitEthernet1/0/1",
+            "label": "Gi1/0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.38",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-10"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-033"
+            }
+          },
+          {
+            "id": "if-lib-dsw-gi1-0-2",
+            "name": "GigabitEthernet1/0/2",
+            "label": "Gi1/0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.42",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-11"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-034"
+            }
+          },
+          {
+            "id": "if-lib-dsw-vlan40",
+            "name": "Vlan40",
+            "label": "Vlan40",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "LIB-PUBLIC-GATEWAY",
+            "vlanId": "vlan-40",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.40.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan40"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan40",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-lib-dsw-vlan41",
+            "name": "Vlan41",
+            "label": "Vlan41",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "LIB-STAFF-GATEWAY",
+            "vlanId": "vlan-41",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.41.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan41"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan41",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-lib-dsw-vlan42",
+            "name": "Vlan42",
+            "label": "Vlan42",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "LIB-WIFI-GATEWAY",
+            "vlanId": "vlan-42",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.42.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan42"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan42",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-lib-dsw-vlan49",
+            "name": "Vlan49",
+            "label": "Vlan49",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "LIB-MGMT-GATEWAY",
+            "vlanId": "vlan-49",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.49.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan49"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan49",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-lib-dsw-gi1-0-3",
+            "name": "GigabitEthernet1/0/3",
+            "label": "Gi1/0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to LIB-ASW1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-40",
+                "vlan-42",
+                "vlan-49"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-035"
+            }
+          },
+          {
+            "id": "if-lib-dsw-gi1-0-4",
+            "name": "GigabitEthernet1/0/4",
+            "label": "Gi1/0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to LIB-ASW2",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-41",
+                "vlan-49"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-039"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [],
+          "mode": "ospf"
+        }
+      },
+      {
+        "id": "device-lib-asw1",
+        "name": "LIB-ASW1",
+        "label": "LIB-ASW1",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Library access switch 1.",
+        "interfaces": [
+          {
+            "id": "if-lib-asw1-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to LIB-DSW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-40",
+                "vlan-42",
+                "vlan-49"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-035"
+            }
+          },
+          {
+            "id": "if-lib-asw1-vlan49",
+            "name": "Vlan49",
+            "label": "Vlan49",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Management SVI",
+            "vlanId": "vlan-49",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.49.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan49",
+                "defaultGateway": "10.4.49.1"
+              }
+            }
+          },
+          {
+            "id": "if-lib-asw1-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to LIB-PC1 (VLAN 40)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-40"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-036"
+            }
+          },
+          {
+            "id": "if-lib-asw1-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to LIB-PC2 (VLAN 40)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-40"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-037"
+            }
+          },
+          {
+            "id": "if-lib-asw1-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to LIB-AP1 (VLAN 42)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-42"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-038"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-lib-pc1",
+        "name": "LIB-PC1",
+        "label": "LIB-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Library pc on VLAN 40.",
+        "interfaces": [
+          {
+            "id": "if-lib-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to LIB-ASW1 FastEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.40.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan40",
+                "defaultGateway": "10.4.40.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-036"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.4.40.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.4.40.1"
+          }
+        }
+      },
+      {
+        "id": "device-lib-pc2",
+        "name": "LIB-PC2",
+        "label": "LIB-PC2",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Library pc on VLAN 40.",
+        "interfaces": [
+          {
+            "id": "if-lib-pc2-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to LIB-ASW1 FastEthernet0/2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.40.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan40",
+                "defaultGateway": "10.4.40.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-037"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.4.40.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.4.40.1"
+          }
+        }
+      },
+      {
+        "id": "device-lib-ap1",
+        "name": "LIB-AP1",
+        "label": "LIB-AP1",
+        "type": "access-point",
+        "vendor": "Generic",
+        "hardwareModel": "AccessPoint-PT",
+        "packetTracerModel": "AccessPoint-PT",
+        "role": "wireless",
+        "description": "Library access-point on VLAN 42.",
+        "interfaces": [
+          {
+            "id": "if-lib-ap1-port0",
+            "name": "Port 0",
+            "label": "Port 0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Wired uplink to LIB-ASW1 FastEthernet0/3",
+            "connectedTo": {
+              "connectionId": "LINK-038"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-lib-asw2",
+        "name": "LIB-ASW2",
+        "label": "LIB-ASW2",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Library access switch 2.",
+        "interfaces": [
+          {
+            "id": "if-lib-asw2-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to LIB-DSW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-41",
+                "vlan-49"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-039"
+            }
+          },
+          {
+            "id": "if-lib-asw2-vlan49",
+            "name": "Vlan49",
+            "label": "Vlan49",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Management SVI",
+            "vlanId": "vlan-49",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.49.12",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan49",
+                "defaultGateway": "10.4.49.1"
+              }
+            }
+          },
+          {
+            "id": "if-lib-asw2-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to LIB-PC3 (VLAN 41)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-41"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-040"
+            }
+          },
+          {
+            "id": "if-lib-asw2-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to LIB-PC4 (VLAN 41)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-41"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-041"
+            }
+          },
+          {
+            "id": "if-lib-asw2-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to LIB-PRN1 (VLAN 41)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-41"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-042"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-lib-pc3",
+        "name": "LIB-PC3",
+        "label": "LIB-PC3",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Library pc on VLAN 41.",
+        "interfaces": [
+          {
+            "id": "if-lib-pc3-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to LIB-ASW2 FastEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.41.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan41",
+                "defaultGateway": "10.4.41.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-040"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.4.41.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.4.41.1"
+          }
+        }
+      },
+      {
+        "id": "device-lib-pc4",
+        "name": "LIB-PC4",
+        "label": "LIB-PC4",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Library pc on VLAN 41.",
+        "interfaces": [
+          {
+            "id": "if-lib-pc4-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to LIB-ASW2 FastEthernet0/2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.41.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan41",
+                "defaultGateway": "10.4.41.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-041"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.4.41.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.4.41.1"
+          }
+        }
+      },
+      {
+        "id": "device-lib-prn1",
+        "name": "LIB-PRN1",
+        "label": "LIB-PRN1",
+        "type": "printer",
+        "vendor": "Generic",
+        "hardwareModel": "Printer-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Library printer on VLAN 41.",
+        "interfaces": [
+          {
+            "id": "if-lib-prn1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to LIB-ASW2 FastEthernet0/3",
+            "addressing": {
+              "ipv4": {
+                "address": "10.4.41.50",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan41",
+                "defaultGateway": "10.4.41.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-042"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.4.41.50",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.4.41.1"
+          }
+        }
+      },
+      {
+        "id": "device-dorm-dsw",
+        "name": "DORM-DSW",
+        "label": "DORM-DSW",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "3650-24PS",
+        "packetTracerModel": "3650-24PS",
+        "role": "distribution",
+        "description": "Student Dormitory distribution switch: SVIs and OSPF.",
+        "interfaces": [
+          {
+            "id": "if-dorm-dsw-gi1-0-1",
+            "name": "GigabitEthernet1/0/1",
+            "label": "Gi1/0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.46",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-12"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-043"
+            }
+          },
+          {
+            "id": "if-dorm-dsw-gi1-0-2",
+            "name": "GigabitEthernet1/0/2",
+            "label": "Gi1/0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.50",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-13"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-044"
+            }
+          },
+          {
+            "id": "if-dorm-dsw-vlan50",
+            "name": "Vlan50",
+            "label": "Vlan50",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "DORM-A-GATEWAY",
+            "vlanId": "vlan-50",
+            "addressing": {
+              "ipv4": {
+                "address": "10.5.50.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan50"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan50",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-dorm-dsw-vlan51",
+            "name": "Vlan51",
+            "label": "Vlan51",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "DORM-B-GATEWAY",
+            "vlanId": "vlan-51",
+            "addressing": {
+              "ipv4": {
+                "address": "10.5.51.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan51"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan51",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-dorm-dsw-vlan52",
+            "name": "Vlan52",
+            "label": "Vlan52",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "DORM-WIFI-GATEWAY",
+            "vlanId": "vlan-52",
+            "addressing": {
+              "ipv4": {
+                "address": "10.5.52.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan52"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan52",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-dorm-dsw-vlan59",
+            "name": "Vlan59",
+            "label": "Vlan59",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "DORM-MGMT-GATEWAY",
+            "vlanId": "vlan-59",
+            "addressing": {
+              "ipv4": {
+                "address": "10.5.59.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan59"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan59",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-dorm-dsw-gi1-0-3",
+            "name": "GigabitEthernet1/0/3",
+            "label": "Gi1/0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to DORM-ASW1",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-50",
+                "vlan-52",
+                "vlan-59"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-045"
+            }
+          },
+          {
+            "id": "if-dorm-dsw-gi1-0-4",
+            "name": "GigabitEthernet1/0/4",
+            "label": "Gi1/0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to DORM-ASW2",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-51",
+                "vlan-59"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-049"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [],
+          "mode": "ospf"
+        }
+      },
+      {
+        "id": "device-dorm-asw1",
+        "name": "DORM-ASW1",
+        "label": "DORM-ASW1",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Student Dormitory access switch 1.",
+        "interfaces": [
+          {
+            "id": "if-dorm-asw1-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to DORM-DSW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-50",
+                "vlan-52",
+                "vlan-59"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-045"
+            }
+          },
+          {
+            "id": "if-dorm-asw1-vlan59",
+            "name": "Vlan59",
+            "label": "Vlan59",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Management SVI",
+            "vlanId": "vlan-59",
+            "addressing": {
+              "ipv4": {
+                "address": "10.5.59.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan59",
+                "defaultGateway": "10.5.59.1"
+              }
+            }
+          },
+          {
+            "id": "if-dorm-asw1-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to DORM-PC1 (VLAN 50)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-50"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-046"
+            }
+          },
+          {
+            "id": "if-dorm-asw1-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to DORM-PC2 (VLAN 50)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-50"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-047"
+            }
+          },
+          {
+            "id": "if-dorm-asw1-fa0-3",
+            "name": "FastEthernet0/3",
+            "label": "Fa0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to DORM-AP1 (VLAN 52)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-52"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-048"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-dorm-pc1",
+        "name": "DORM-PC1",
+        "label": "DORM-PC1",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Student Dormitory pc on VLAN 50.",
+        "interfaces": [
+          {
+            "id": "if-dorm-pc1-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to DORM-ASW1 FastEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.5.50.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan50",
+                "defaultGateway": "10.5.50.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-046"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.5.50.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.5.50.1"
+          }
+        }
+      },
+      {
+        "id": "device-dorm-pc2",
+        "name": "DORM-PC2",
+        "label": "DORM-PC2",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Student Dormitory pc on VLAN 50.",
+        "interfaces": [
+          {
+            "id": "if-dorm-pc2-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to DORM-ASW1 FastEthernet0/2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.5.50.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan50",
+                "defaultGateway": "10.5.50.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-047"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.5.50.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.5.50.1"
+          }
+        }
+      },
+      {
+        "id": "device-dorm-ap1",
+        "name": "DORM-AP1",
+        "label": "DORM-AP1",
+        "type": "access-point",
+        "vendor": "Generic",
+        "hardwareModel": "AccessPoint-PT",
+        "packetTracerModel": "AccessPoint-PT",
+        "role": "wireless",
+        "description": "Student Dormitory access-point on VLAN 52.",
+        "interfaces": [
+          {
+            "id": "if-dorm-ap1-port0",
+            "name": "Port 0",
+            "label": "Port 0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Wired uplink to DORM-ASW1 FastEthernet0/3",
+            "connectedTo": {
+              "connectionId": "LINK-048"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-dorm-asw2",
+        "name": "DORM-ASW2",
+        "label": "DORM-ASW2",
+        "type": "layer2-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "2960-24TT",
+        "packetTracerModel": "2960-24TT",
+        "role": "access",
+        "description": "Student Dormitory access switch 2.",
+        "interfaces": [
+          {
+            "id": "if-dorm-asw2-gi0-1",
+            "name": "GigabitEthernet0/1",
+            "label": "Gi0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "trunk",
+            "description": "Trunk to DORM-DSW",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "trunk",
+              "allowedVlanIds": [
+                "vlan-51",
+                "vlan-59"
+              ],
+              "nativeVlanId": null,
+              "encapsulation": "dot1q"
+            },
+            "connectedTo": {
+              "connectionId": "LINK-049"
+            }
+          },
+          {
+            "id": "if-dorm-asw2-vlan59",
+            "name": "Vlan59",
+            "label": "Vlan59",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Management SVI",
+            "vlanId": "vlan-59",
+            "addressing": {
+              "ipv4": {
+                "address": "10.5.59.12",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan59",
+                "defaultGateway": "10.5.59.1"
+              }
+            }
+          },
+          {
+            "id": "if-dorm-asw2-fa0-1",
+            "name": "FastEthernet0/1",
+            "label": "Fa0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to DORM-PC3 (VLAN 51)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-51"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-050"
+            }
+          },
+          {
+            "id": "if-dorm-asw2-fa0-2",
+            "name": "FastEthernet0/2",
+            "label": "Fa0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to DORM-PC4 (VLAN 51)",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-51"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-051"
+            }
+          }
+        ]
+      },
+      {
+        "id": "device-dorm-pc3",
+        "name": "DORM-PC3",
+        "label": "DORM-PC3",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Student Dormitory pc on VLAN 51.",
+        "interfaces": [
+          {
+            "id": "if-dorm-pc3-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to DORM-ASW2 FastEthernet0/1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.5.51.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan51",
+                "defaultGateway": "10.5.51.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-050"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.5.51.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.5.51.1"
+          }
+        }
+      },
+      {
+        "id": "device-dorm-pc4",
+        "name": "DORM-PC4",
+        "label": "DORM-PC4",
+        "type": "pc",
+        "vendor": "Generic",
+        "hardwareModel": "PC-PT",
+        "packetTracerModel": "PC-PT",
+        "role": "end-device",
+        "description": "Student Dormitory pc on VLAN 51.",
+        "interfaces": [
+          {
+            "id": "if-dorm-pc4-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to DORM-ASW2 FastEthernet0/2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.5.51.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan51",
+                "defaultGateway": "10.5.51.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-051"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.5.51.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.5.51.1"
+          }
+        }
+      },
+      {
+        "id": "device-dc-dsw",
+        "name": "DC-DSW",
+        "label": "DC-DSW",
+        "type": "multilayer-switch",
+        "vendor": "Cisco",
+        "hardwareModel": "3650-24PS",
+        "packetTracerModel": "3650-24PS",
+        "role": "data-center",
+        "description": "Data center switch and server gateway.",
+        "interfaces": [
+          {
+            "id": "if-dc-dsw-gi1-0-1",
+            "name": "GigabitEthernet1/0/1",
+            "label": "Gi1/0/1",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW1",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.54",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-14"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-052"
+            }
+          },
+          {
+            "id": "if-dc-dsw-gi1-0-2",
+            "name": "GigabitEthernet1/0/2",
+            "label": "Gi1/0/2",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "Routed link to CORE-SW2",
+            "addressing": {
+              "ipv4": {
+                "address": "10.255.0.58",
+                "subnetMask": "255.255.255.252",
+                "prefixLength": 30,
+                "subnetId": "net-p2p-15"
+              }
+            },
+            "switchport": {
+              "enabled": false
+            },
+            "connectedTo": {
+              "connectionId": "LINK-053"
+            }
+          },
+          {
+            "id": "if-dc-dsw-vlan100",
+            "name": "Vlan100",
+            "label": "Vlan100",
+            "kind": "svi",
+            "adminUp": true,
+            "mode": "routed",
+            "description": "SERVERS-GATEWAY",
+            "vlanId": "vlan-100",
+            "addressing": {
+              "ipv4": {
+                "address": "10.100.100.1",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan100"
+              }
+            },
+            "gatewayRole": {
+              "subnetId": "net-vlan100",
+              "isDefaultGateway": true
+            }
+          },
+          {
+            "id": "if-dc-dsw-gi1-0-3",
+            "name": "GigabitEthernet1/0/3",
+            "label": "Gi1/0/3",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to DNS-SRV",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-100"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-054"
+            }
+          },
+          {
+            "id": "if-dc-dsw-gi1-0-4",
+            "name": "GigabitEthernet1/0/4",
+            "label": "Gi1/0/4",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to WEB-SRV",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-100"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-055"
+            }
+          },
+          {
+            "id": "if-dc-dsw-gi1-0-5",
+            "name": "GigabitEthernet1/0/5",
+            "label": "Gi1/0/5",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to MAIL-SRV",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-100"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-056"
+            }
+          },
+          {
+            "id": "if-dc-dsw-gi1-0-6",
+            "name": "GigabitEthernet1/0/6",
+            "label": "Gi1/0/6",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to FILE-SRV",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-100"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-057"
+            }
+          },
+          {
+            "id": "if-dc-dsw-gi1-0-7",
+            "name": "GigabitEthernet1/0/7",
+            "label": "Gi1/0/7",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "access",
+            "description": "Access port to LOG-SRV",
+            "switchport": {
+              "enabled": true
+            },
+            "vlan": {
+              "mode": "access",
+              "accessVlanId": "vlan-100"
+            },
+            "spanningTree": {
+              "portfast": true
+            },
+            "connectedTo": {
+              "connectionId": "LINK-058"
+            }
+          }
+        ],
+        "routing": {
+          "enabled": true,
+          "staticRoutes": [],
+          "mode": "ospf"
+        }
+      },
+      {
+        "id": "device-dns-srv",
+        "name": "DNS-SRV",
+        "label": "DNS-SRV",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "server",
+        "description": "DNS server.",
+        "interfaces": [
+          {
+            "id": "if-dns-srv-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to DC-DSW Gi1/0/3",
+            "addressing": {
+              "ipv4": {
+                "address": "10.100.100.10",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan100",
+                "defaultGateway": "10.100.100.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-054"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.100.100.10",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.100.100.1"
+          }
+        }
+      },
+      {
+        "id": "device-web-srv",
+        "name": "WEB-SRV",
+        "label": "WEB-SRV",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "server",
+        "description": "HTTP/HTTPS server.",
+        "interfaces": [
+          {
+            "id": "if-web-srv-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to DC-DSW Gi1/0/4",
+            "addressing": {
+              "ipv4": {
+                "address": "10.100.100.11",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan100",
+                "defaultGateway": "10.100.100.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-055"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.100.100.11",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.100.100.1"
+          }
+        }
+      },
+      {
+        "id": "device-mail-srv",
+        "name": "MAIL-SRV",
+        "label": "MAIL-SRV",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "server",
+        "description": "Email server.",
+        "interfaces": [
+          {
+            "id": "if-mail-srv-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to DC-DSW Gi1/0/5",
+            "addressing": {
+              "ipv4": {
+                "address": "10.100.100.12",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan100",
+                "defaultGateway": "10.100.100.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-056"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.100.100.12",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.100.100.1"
+          }
+        }
+      },
+      {
+        "id": "device-file-srv",
+        "name": "FILE-SRV",
+        "label": "FILE-SRV",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "server",
+        "description": "FTP server.",
+        "interfaces": [
+          {
+            "id": "if-file-srv-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to DC-DSW Gi1/0/6",
+            "addressing": {
+              "ipv4": {
+                "address": "10.100.100.13",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan100",
+                "defaultGateway": "10.100.100.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-057"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.100.100.13",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.100.100.1"
+          }
+        }
+      },
+      {
+        "id": "device-log-srv",
+        "name": "LOG-SRV",
+        "label": "LOG-SRV",
+        "type": "server",
+        "vendor": "Generic",
+        "hardwareModel": "Server-PT",
+        "packetTracerModel": "Server-PT",
+        "role": "server",
+        "description": "Syslog and NTP server.",
+        "interfaces": [
+          {
+            "id": "if-log-srv-fa0",
+            "name": "FastEthernet0",
+            "label": "Fa0",
+            "kind": "physical",
+            "media": "ethernet",
+            "portType": "rj45",
+            "adminUp": true,
+            "mode": "host",
+            "description": "Connected to DC-DSW Gi1/0/7",
+            "addressing": {
+              "ipv4": {
+                "address": "10.100.100.14",
+                "subnetMask": "255.255.255.0",
+                "prefixLength": 24,
+                "subnetId": "net-vlan100",
+                "defaultGateway": "10.100.100.1"
+              }
+            },
+            "connectedTo": {
+              "connectionId": "LINK-058"
+            }
+          }
+        ],
+        "endpointConfig": {
+          "interface": "FastEthernet0",
+          "addressing": {
+            "mode": "static",
+            "ipAddress": "10.100.100.14",
+            "subnetMask": "255.255.255.0",
+            "defaultGateway": "10.100.100.1"
+          }
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": "LINK-001",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "ISP-RTR Gi0/0 <-> EDGE-R1 Gi0/2",
+        "endpoints": [
+          {
+            "deviceId": "device-isp-rtr",
+            "interfaceId": "if-isp-rtr-gi0-0"
+          },
+          {
+            "deviceId": "device-edge-r1",
+            "interfaceId": "if-edge-r1-gi0-2"
+          }
+        ]
+      },
+      {
+        "id": "LINK-002",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "EDGE-R1 Gi0/0 <-> CORE-SW1 Gi1/0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-edge-r1",
+            "interfaceId": "if-edge-r1-gi0-0"
+          },
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-core-sw1-gi1-0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-003",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "EDGE-R1 Gi0/1 <-> CORE-SW2 Gi1/0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-edge-r1",
+            "interfaceId": "if-edge-r1-gi0-1"
+          },
+          {
+            "deviceId": "device-core-sw2",
+            "interfaceId": "if-core-sw2-gi1-0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-004",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Gi1/0/2 <-> CORE-SW2 Gi1/0/2",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-core-sw1-gi1-0-2"
+          },
+          {
+            "deviceId": "device-core-sw2",
+            "interfaceId": "if-core-sw2-gi1-0-2"
+          }
+        ]
+      },
+      {
+        "id": "LINK-005",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Gi1/0/3 <-> ADM-DSW Gi1/0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-core-sw1-gi1-0-3"
+          },
+          {
+            "deviceId": "device-adm-dsw",
+            "interfaceId": "if-adm-dsw-gi1-0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-006",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW2 Gi1/0/3 <-> ADM-DSW Gi1/0/2",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw2",
+            "interfaceId": "if-core-sw2-gi1-0-3"
+          },
+          {
+            "deviceId": "device-adm-dsw",
+            "interfaceId": "if-adm-dsw-gi1-0-2"
+          }
+        ]
+      },
+      {
+        "id": "LINK-007",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "ADM-DSW Gi1/0/3 <-> ADM-ASW1 Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-adm-dsw",
+            "interfaceId": "if-adm-dsw-gi1-0-3"
+          },
+          {
+            "deviceId": "device-adm-asw1",
+            "interfaceId": "if-adm-asw1-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-008",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ADM-ASW1 Fa0/1 <-> ADM-PC1 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-adm-asw1",
+            "interfaceId": "if-adm-asw1-fa0-1"
+          },
+          {
+            "deviceId": "device-adm-pc1",
+            "interfaceId": "if-adm-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-009",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ADM-ASW1 Fa0/2 <-> ADM-PC2 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-adm-asw1",
+            "interfaceId": "if-adm-asw1-fa0-2"
+          },
+          {
+            "deviceId": "device-adm-pc2",
+            "interfaceId": "if-adm-pc2-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-010",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ADM-ASW1 Fa0/3 <-> ADM-AP1 Port 0",
+        "endpoints": [
+          {
+            "deviceId": "device-adm-asw1",
+            "interfaceId": "if-adm-asw1-fa0-3"
+          },
+          {
+            "deviceId": "device-adm-ap1",
+            "interfaceId": "if-adm-ap1-port0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-011",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "ADM-DSW Gi1/0/4 <-> ADM-ASW2 Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-adm-dsw",
+            "interfaceId": "if-adm-dsw-gi1-0-4"
+          },
+          {
+            "deviceId": "device-adm-asw2",
+            "interfaceId": "if-adm-asw2-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-012",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ADM-ASW2 Fa0/1 <-> ADM-PC3 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-adm-asw2",
+            "interfaceId": "if-adm-asw2-fa0-1"
+          },
+          {
+            "deviceId": "device-adm-pc3",
+            "interfaceId": "if-adm-pc3-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-013",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ADM-ASW2 Fa0/2 <-> ADM-PC4 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-adm-asw2",
+            "interfaceId": "if-adm-asw2-fa0-2"
+          },
+          {
+            "deviceId": "device-adm-pc4",
+            "interfaceId": "if-adm-pc4-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-014",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ADM-ASW2 Fa0/3 <-> ADM-PRN1 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-adm-asw2",
+            "interfaceId": "if-adm-asw2-fa0-3"
+          },
+          {
+            "deviceId": "device-adm-prn1",
+            "interfaceId": "if-adm-prn1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-015",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Gi1/0/4 <-> ENG-DSW Gi1/0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-core-sw1-gi1-0-4"
+          },
+          {
+            "deviceId": "device-eng-dsw",
+            "interfaceId": "if-eng-dsw-gi1-0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-016",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW2 Gi1/0/4 <-> ENG-DSW Gi1/0/2",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw2",
+            "interfaceId": "if-core-sw2-gi1-0-4"
+          },
+          {
+            "deviceId": "device-eng-dsw",
+            "interfaceId": "if-eng-dsw-gi1-0-2"
+          }
+        ]
+      },
+      {
+        "id": "LINK-017",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "ENG-DSW Gi1/0/3 <-> ENG-ASW1 Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-eng-dsw",
+            "interfaceId": "if-eng-dsw-gi1-0-3"
+          },
+          {
+            "deviceId": "device-eng-asw1",
+            "interfaceId": "if-eng-asw1-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-018",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ENG-ASW1 Fa0/1 <-> ENG-PC1 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-eng-asw1",
+            "interfaceId": "if-eng-asw1-fa0-1"
+          },
+          {
+            "deviceId": "device-eng-pc1",
+            "interfaceId": "if-eng-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-019",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ENG-ASW1 Fa0/2 <-> ENG-PC2 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-eng-asw1",
+            "interfaceId": "if-eng-asw1-fa0-2"
+          },
+          {
+            "deviceId": "device-eng-pc2",
+            "interfaceId": "if-eng-pc2-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-020",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ENG-ASW1 Fa0/3 <-> ENG-AP1 Port 0",
+        "endpoints": [
+          {
+            "deviceId": "device-eng-asw1",
+            "interfaceId": "if-eng-asw1-fa0-3"
+          },
+          {
+            "deviceId": "device-eng-ap1",
+            "interfaceId": "if-eng-ap1-port0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-021",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "ENG-DSW Gi1/0/4 <-> ENG-ASW2 Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-eng-dsw",
+            "interfaceId": "if-eng-dsw-gi1-0-4"
+          },
+          {
+            "deviceId": "device-eng-asw2",
+            "interfaceId": "if-eng-asw2-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-022",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ENG-ASW2 Fa0/1 <-> ENG-PC3 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-eng-asw2",
+            "interfaceId": "if-eng-asw2-fa0-1"
+          },
+          {
+            "deviceId": "device-eng-pc3",
+            "interfaceId": "if-eng-pc3-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-023",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "ENG-ASW2 Fa0/2 <-> ENG-PC4 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-eng-asw2",
+            "interfaceId": "if-eng-asw2-fa0-2"
+          },
+          {
+            "deviceId": "device-eng-pc4",
+            "interfaceId": "if-eng-pc4-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-024",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Gi1/0/5 <-> SCI-DSW Gi1/0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-core-sw1-gi1-0-5"
+          },
+          {
+            "deviceId": "device-sci-dsw",
+            "interfaceId": "if-sci-dsw-gi1-0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-025",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW2 Gi1/0/5 <-> SCI-DSW Gi1/0/2",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw2",
+            "interfaceId": "if-core-sw2-gi1-0-5"
+          },
+          {
+            "deviceId": "device-sci-dsw",
+            "interfaceId": "if-sci-dsw-gi1-0-2"
+          }
+        ]
+      },
+      {
+        "id": "LINK-026",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "SCI-DSW Gi1/0/3 <-> SCI-ASW1 Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-sci-dsw",
+            "interfaceId": "if-sci-dsw-gi1-0-3"
+          },
+          {
+            "deviceId": "device-sci-asw1",
+            "interfaceId": "if-sci-asw1-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-027",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "SCI-ASW1 Fa0/1 <-> SCI-PC1 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-sci-asw1",
+            "interfaceId": "if-sci-asw1-fa0-1"
+          },
+          {
+            "deviceId": "device-sci-pc1",
+            "interfaceId": "if-sci-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-028",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "SCI-ASW1 Fa0/2 <-> SCI-PC2 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-sci-asw1",
+            "interfaceId": "if-sci-asw1-fa0-2"
+          },
+          {
+            "deviceId": "device-sci-pc2",
+            "interfaceId": "if-sci-pc2-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-029",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "SCI-ASW1 Fa0/3 <-> SCI-AP1 Port 0",
+        "endpoints": [
+          {
+            "deviceId": "device-sci-asw1",
+            "interfaceId": "if-sci-asw1-fa0-3"
+          },
+          {
+            "deviceId": "device-sci-ap1",
+            "interfaceId": "if-sci-ap1-port0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-030",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "SCI-DSW Gi1/0/4 <-> SCI-ASW2 Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-sci-dsw",
+            "interfaceId": "if-sci-dsw-gi1-0-4"
+          },
+          {
+            "deviceId": "device-sci-asw2",
+            "interfaceId": "if-sci-asw2-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-031",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "SCI-ASW2 Fa0/1 <-> SCI-PC3 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-sci-asw2",
+            "interfaceId": "if-sci-asw2-fa0-1"
+          },
+          {
+            "deviceId": "device-sci-pc3",
+            "interfaceId": "if-sci-pc3-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-032",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "SCI-ASW2 Fa0/2 <-> SCI-PC4 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-sci-asw2",
+            "interfaceId": "if-sci-asw2-fa0-2"
+          },
+          {
+            "deviceId": "device-sci-pc4",
+            "interfaceId": "if-sci-pc4-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-033",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Gi1/0/6 <-> LIB-DSW Gi1/0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-core-sw1-gi1-0-6"
+          },
+          {
+            "deviceId": "device-lib-dsw",
+            "interfaceId": "if-lib-dsw-gi1-0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-034",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW2 Gi1/0/6 <-> LIB-DSW Gi1/0/2",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw2",
+            "interfaceId": "if-core-sw2-gi1-0-6"
+          },
+          {
+            "deviceId": "device-lib-dsw",
+            "interfaceId": "if-lib-dsw-gi1-0-2"
+          }
+        ]
+      },
+      {
+        "id": "LINK-035",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "LIB-DSW Gi1/0/3 <-> LIB-ASW1 Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-lib-dsw",
+            "interfaceId": "if-lib-dsw-gi1-0-3"
+          },
+          {
+            "deviceId": "device-lib-asw1",
+            "interfaceId": "if-lib-asw1-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-036",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "LIB-ASW1 Fa0/1 <-> LIB-PC1 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-lib-asw1",
+            "interfaceId": "if-lib-asw1-fa0-1"
+          },
+          {
+            "deviceId": "device-lib-pc1",
+            "interfaceId": "if-lib-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-037",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "LIB-ASW1 Fa0/2 <-> LIB-PC2 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-lib-asw1",
+            "interfaceId": "if-lib-asw1-fa0-2"
+          },
+          {
+            "deviceId": "device-lib-pc2",
+            "interfaceId": "if-lib-pc2-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-038",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "LIB-ASW1 Fa0/3 <-> LIB-AP1 Port 0",
+        "endpoints": [
+          {
+            "deviceId": "device-lib-asw1",
+            "interfaceId": "if-lib-asw1-fa0-3"
+          },
+          {
+            "deviceId": "device-lib-ap1",
+            "interfaceId": "if-lib-ap1-port0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-039",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "LIB-DSW Gi1/0/4 <-> LIB-ASW2 Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-lib-dsw",
+            "interfaceId": "if-lib-dsw-gi1-0-4"
+          },
+          {
+            "deviceId": "device-lib-asw2",
+            "interfaceId": "if-lib-asw2-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-040",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "LIB-ASW2 Fa0/1 <-> LIB-PC3 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-lib-asw2",
+            "interfaceId": "if-lib-asw2-fa0-1"
+          },
+          {
+            "deviceId": "device-lib-pc3",
+            "interfaceId": "if-lib-pc3-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-041",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "LIB-ASW2 Fa0/2 <-> LIB-PC4 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-lib-asw2",
+            "interfaceId": "if-lib-asw2-fa0-2"
+          },
+          {
+            "deviceId": "device-lib-pc4",
+            "interfaceId": "if-lib-pc4-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-042",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "LIB-ASW2 Fa0/3 <-> LIB-PRN1 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-lib-asw2",
+            "interfaceId": "if-lib-asw2-fa0-3"
+          },
+          {
+            "deviceId": "device-lib-prn1",
+            "interfaceId": "if-lib-prn1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-043",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Gi1/0/7 <-> DORM-DSW Gi1/0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-core-sw1-gi1-0-7"
+          },
+          {
+            "deviceId": "device-dorm-dsw",
+            "interfaceId": "if-dorm-dsw-gi1-0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-044",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW2 Gi1/0/7 <-> DORM-DSW Gi1/0/2",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw2",
+            "interfaceId": "if-core-sw2-gi1-0-7"
+          },
+          {
+            "deviceId": "device-dorm-dsw",
+            "interfaceId": "if-dorm-dsw-gi1-0-2"
+          }
+        ]
+      },
+      {
+        "id": "LINK-045",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "DORM-DSW Gi1/0/3 <-> DORM-ASW1 Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-dorm-dsw",
+            "interfaceId": "if-dorm-dsw-gi1-0-3"
+          },
+          {
+            "deviceId": "device-dorm-asw1",
+            "interfaceId": "if-dorm-asw1-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-046",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "DORM-ASW1 Fa0/1 <-> DORM-PC1 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-dorm-asw1",
+            "interfaceId": "if-dorm-asw1-fa0-1"
+          },
+          {
+            "deviceId": "device-dorm-pc1",
+            "interfaceId": "if-dorm-pc1-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-047",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "DORM-ASW1 Fa0/2 <-> DORM-PC2 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-dorm-asw1",
+            "interfaceId": "if-dorm-asw1-fa0-2"
+          },
+          {
+            "deviceId": "device-dorm-pc2",
+            "interfaceId": "if-dorm-pc2-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-048",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "DORM-ASW1 Fa0/3 <-> DORM-AP1 Port 0",
+        "endpoints": [
+          {
+            "deviceId": "device-dorm-asw1",
+            "interfaceId": "if-dorm-asw1-fa0-3"
+          },
+          {
+            "deviceId": "device-dorm-ap1",
+            "interfaceId": "if-dorm-ap1-port0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-049",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "DORM-DSW Gi1/0/4 <-> DORM-ASW2 Gi0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-dorm-dsw",
+            "interfaceId": "if-dorm-dsw-gi1-0-4"
+          },
+          {
+            "deviceId": "device-dorm-asw2",
+            "interfaceId": "if-dorm-asw2-gi0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-050",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "DORM-ASW2 Fa0/1 <-> DORM-PC3 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-dorm-asw2",
+            "interfaceId": "if-dorm-asw2-fa0-1"
+          },
+          {
+            "deviceId": "device-dorm-pc3",
+            "interfaceId": "if-dorm-pc3-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-051",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "DORM-ASW2 Fa0/2 <-> DORM-PC4 Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-dorm-asw2",
+            "interfaceId": "if-dorm-asw2-fa0-2"
+          },
+          {
+            "deviceId": "device-dorm-pc4",
+            "interfaceId": "if-dorm-pc4-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-052",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW1 Gi1/0/8 <-> DC-DSW Gi1/0/1",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw1",
+            "interfaceId": "if-core-sw1-gi1-0-8"
+          },
+          {
+            "deviceId": "device-dc-dsw",
+            "interfaceId": "if-dc-dsw-gi1-0-1"
+          }
+        ]
+      },
+      {
+        "id": "LINK-053",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Cross-Over",
+        "label": "CORE-SW2 Gi1/0/8 <-> DC-DSW Gi1/0/2",
+        "endpoints": [
+          {
+            "deviceId": "device-core-sw2",
+            "interfaceId": "if-core-sw2-gi1-0-8"
+          },
+          {
+            "deviceId": "device-dc-dsw",
+            "interfaceId": "if-dc-dsw-gi1-0-2"
+          }
+        ]
+      },
+      {
+        "id": "LINK-054",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "DC-DSW Gi1/0/3 <-> DNS-SRV Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-dc-dsw",
+            "interfaceId": "if-dc-dsw-gi1-0-3"
+          },
+          {
+            "deviceId": "device-dns-srv",
+            "interfaceId": "if-dns-srv-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-055",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "DC-DSW Gi1/0/4 <-> WEB-SRV Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-dc-dsw",
+            "interfaceId": "if-dc-dsw-gi1-0-4"
+          },
+          {
+            "deviceId": "device-web-srv",
+            "interfaceId": "if-web-srv-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-056",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "DC-DSW Gi1/0/5 <-> MAIL-SRV Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-dc-dsw",
+            "interfaceId": "if-dc-dsw-gi1-0-5"
+          },
+          {
+            "deviceId": "device-mail-srv",
+            "interfaceId": "if-mail-srv-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-057",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "DC-DSW Gi1/0/6 <-> FILE-SRV Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-dc-dsw",
+            "interfaceId": "if-dc-dsw-gi1-0-6"
+          },
+          {
+            "deviceId": "device-file-srv",
+            "interfaceId": "if-file-srv-fa0"
+          }
+        ]
+      },
+      {
+        "id": "LINK-058",
+        "type": "ethernet",
+        "medium": "Ethernet",
+        "cableType": "Copper Straight-Through",
+        "label": "DC-DSW Gi1/0/7 <-> LOG-SRV Fa0",
+        "endpoints": [
+          {
+            "deviceId": "device-dc-dsw",
+            "interfaceId": "if-dc-dsw-gi1-0-7"
+          },
+          {
+            "deviceId": "device-log-srv",
+            "interfaceId": "if-log-srv-fa0"
+          }
+        ]
+      }
+    ],
+    "networks": [
+      {
+        "id": "net-isp",
+        "name": "ISP-LINK",
+        "purpose": "Public link to the ISP",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "203.0.113.0",
+          "prefixLength": 29,
+          "subnetMask": "255.255.255.248",
+          "cidr": "203.0.113.0/29"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-internet",
+        "name": "INTERNET-SIM",
+        "purpose": "Simulated Internet host",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "198.51.100.1",
+          "prefixLength": 32,
+          "subnetMask": "255.255.255.255",
+          "cidr": "198.51.100.1/32"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-01",
+        "name": "P2P-EDGE-R1-CORE-SW1",
+        "purpose": "Routed link EDGE-R1 to CORE-SW1",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.0",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.0/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-02",
+        "name": "P2P-EDGE-R1-CORE-SW2",
+        "purpose": "Routed link EDGE-R1 to CORE-SW2",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.4",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.4/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-03",
+        "name": "P2P-CORE-SW1-CORE-SW2",
+        "purpose": "Routed link CORE-SW1 to CORE-SW2",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.8",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.8/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-04",
+        "name": "P2P-CORE-SW1-ADM-DSW",
+        "purpose": "Routed link CORE-SW1 to ADM-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.12",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.12/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-05",
+        "name": "P2P-CORE-SW2-ADM-DSW",
+        "purpose": "Routed link CORE-SW2 to ADM-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.16",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.16/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-vlan10",
+        "name": "STAFF",
+        "purpose": "Administrative staff",
+        "vlanId": "vlan-10",
+        "subnet": {
+          "ipv4": "10.1.10.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.1.10.0/24"
+        },
+        "gatewayDeviceId": "device-adm-dsw",
+        "gatewayInterfaceId": "if-adm-dsw-vlan10"
+      },
+      {
+        "id": "net-vlan11",
+        "name": "FINANCE",
+        "purpose": "Finance and HR",
+        "vlanId": "vlan-11",
+        "subnet": {
+          "ipv4": "10.1.11.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.1.11.0/24"
+        },
+        "gatewayDeviceId": "device-adm-dsw",
+        "gatewayInterfaceId": "if-adm-dsw-vlan11"
+      },
+      {
+        "id": "net-vlan12",
+        "name": "ADM-WIFI",
+        "purpose": "Administration wireless",
+        "vlanId": "vlan-12",
+        "subnet": {
+          "ipv4": "10.1.12.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.1.12.0/24"
+        },
+        "gatewayDeviceId": "device-adm-dsw",
+        "gatewayInterfaceId": "if-adm-dsw-vlan12"
+      },
+      {
+        "id": "net-vlan19",
+        "name": "ADM-MGMT",
+        "purpose": "Administration switch management",
+        "vlanId": "vlan-19",
+        "subnet": {
+          "ipv4": "10.1.19.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.1.19.0/24"
+        },
+        "gatewayDeviceId": "device-adm-dsw",
+        "gatewayInterfaceId": "if-adm-dsw-vlan19"
+      },
+      {
+        "id": "net-p2p-06",
+        "name": "P2P-CORE-SW1-ENG-DSW",
+        "purpose": "Routed link CORE-SW1 to ENG-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.20",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.20/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-07",
+        "name": "P2P-CORE-SW2-ENG-DSW",
+        "purpose": "Routed link CORE-SW2 to ENG-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.24",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.24/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-vlan20",
+        "name": "ENG-LAB",
+        "purpose": "Engineering student labs",
+        "vlanId": "vlan-20",
+        "subnet": {
+          "ipv4": "10.2.20.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.2.20.0/24"
+        },
+        "gatewayDeviceId": "device-eng-dsw",
+        "gatewayInterfaceId": "if-eng-dsw-vlan20"
+      },
+      {
+        "id": "net-vlan21",
+        "name": "ENG-FAC",
+        "purpose": "Engineering faculty",
+        "vlanId": "vlan-21",
+        "subnet": {
+          "ipv4": "10.2.21.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.2.21.0/24"
+        },
+        "gatewayDeviceId": "device-eng-dsw",
+        "gatewayInterfaceId": "if-eng-dsw-vlan21"
+      },
+      {
+        "id": "net-vlan22",
+        "name": "ENG-WIFI",
+        "purpose": "Engineering wireless",
+        "vlanId": "vlan-22",
+        "subnet": {
+          "ipv4": "10.2.22.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.2.22.0/24"
+        },
+        "gatewayDeviceId": "device-eng-dsw",
+        "gatewayInterfaceId": "if-eng-dsw-vlan22"
+      },
+      {
+        "id": "net-vlan29",
+        "name": "ENG-MGMT",
+        "purpose": "Engineering switch management",
+        "vlanId": "vlan-29",
+        "subnet": {
+          "ipv4": "10.2.29.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.2.29.0/24"
+        },
+        "gatewayDeviceId": "device-eng-dsw",
+        "gatewayInterfaceId": "if-eng-dsw-vlan29"
+      },
+      {
+        "id": "net-p2p-08",
+        "name": "P2P-CORE-SW1-SCI-DSW",
+        "purpose": "Routed link CORE-SW1 to SCI-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.28",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.28/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-09",
+        "name": "P2P-CORE-SW2-SCI-DSW",
+        "purpose": "Routed link CORE-SW2 to SCI-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.32",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.32/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-vlan30",
+        "name": "SCI-LAB",
+        "purpose": "Science student labs",
+        "vlanId": "vlan-30",
+        "subnet": {
+          "ipv4": "10.3.30.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.3.30.0/24"
+        },
+        "gatewayDeviceId": "device-sci-dsw",
+        "gatewayInterfaceId": "if-sci-dsw-vlan30"
+      },
+      {
+        "id": "net-vlan31",
+        "name": "SCI-FAC",
+        "purpose": "Science faculty",
+        "vlanId": "vlan-31",
+        "subnet": {
+          "ipv4": "10.3.31.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.3.31.0/24"
+        },
+        "gatewayDeviceId": "device-sci-dsw",
+        "gatewayInterfaceId": "if-sci-dsw-vlan31"
+      },
+      {
+        "id": "net-vlan32",
+        "name": "SCI-WIFI",
+        "purpose": "Science wireless",
+        "vlanId": "vlan-32",
+        "subnet": {
+          "ipv4": "10.3.32.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.3.32.0/24"
+        },
+        "gatewayDeviceId": "device-sci-dsw",
+        "gatewayInterfaceId": "if-sci-dsw-vlan32"
+      },
+      {
+        "id": "net-vlan39",
+        "name": "SCI-MGMT",
+        "purpose": "Science switch management",
+        "vlanId": "vlan-39",
+        "subnet": {
+          "ipv4": "10.3.39.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.3.39.0/24"
+        },
+        "gatewayDeviceId": "device-sci-dsw",
+        "gatewayInterfaceId": "if-sci-dsw-vlan39"
+      },
+      {
+        "id": "net-p2p-10",
+        "name": "P2P-CORE-SW1-LIB-DSW",
+        "purpose": "Routed link CORE-SW1 to LIB-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.36",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.36/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-11",
+        "name": "P2P-CORE-SW2-LIB-DSW",
+        "purpose": "Routed link CORE-SW2 to LIB-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.40",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.40/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-vlan40",
+        "name": "LIB-PUBLIC",
+        "purpose": "Public library terminals",
+        "vlanId": "vlan-40",
+        "subnet": {
+          "ipv4": "10.4.40.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.4.40.0/24"
+        },
+        "gatewayDeviceId": "device-lib-dsw",
+        "gatewayInterfaceId": "if-lib-dsw-vlan40"
+      },
+      {
+        "id": "net-vlan41",
+        "name": "LIB-STAFF",
+        "purpose": "Library staff",
+        "vlanId": "vlan-41",
+        "subnet": {
+          "ipv4": "10.4.41.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.4.41.0/24"
+        },
+        "gatewayDeviceId": "device-lib-dsw",
+        "gatewayInterfaceId": "if-lib-dsw-vlan41"
+      },
+      {
+        "id": "net-vlan42",
+        "name": "LIB-WIFI",
+        "purpose": "Library wireless",
+        "vlanId": "vlan-42",
+        "subnet": {
+          "ipv4": "10.4.42.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.4.42.0/24"
+        },
+        "gatewayDeviceId": "device-lib-dsw",
+        "gatewayInterfaceId": "if-lib-dsw-vlan42"
+      },
+      {
+        "id": "net-vlan49",
+        "name": "LIB-MGMT",
+        "purpose": "Library switch management",
+        "vlanId": "vlan-49",
+        "subnet": {
+          "ipv4": "10.4.49.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.4.49.0/24"
+        },
+        "gatewayDeviceId": "device-lib-dsw",
+        "gatewayInterfaceId": "if-lib-dsw-vlan49"
+      },
+      {
+        "id": "net-p2p-12",
+        "name": "P2P-CORE-SW1-DORM-DSW",
+        "purpose": "Routed link CORE-SW1 to DORM-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.44",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.44/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-13",
+        "name": "P2P-CORE-SW2-DORM-DSW",
+        "purpose": "Routed link CORE-SW2 to DORM-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.48",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.48/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-vlan50",
+        "name": "DORM-A",
+        "purpose": "Residents, wing A",
+        "vlanId": "vlan-50",
+        "subnet": {
+          "ipv4": "10.5.50.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.5.50.0/24"
+        },
+        "gatewayDeviceId": "device-dorm-dsw",
+        "gatewayInterfaceId": "if-dorm-dsw-vlan50"
+      },
+      {
+        "id": "net-vlan51",
+        "name": "DORM-B",
+        "purpose": "Residents, wing B",
+        "vlanId": "vlan-51",
+        "subnet": {
+          "ipv4": "10.5.51.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.5.51.0/24"
+        },
+        "gatewayDeviceId": "device-dorm-dsw",
+        "gatewayInterfaceId": "if-dorm-dsw-vlan51"
+      },
+      {
+        "id": "net-vlan52",
+        "name": "DORM-WIFI",
+        "purpose": "Student Dormitory wireless",
+        "vlanId": "vlan-52",
+        "subnet": {
+          "ipv4": "10.5.52.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.5.52.0/24"
+        },
+        "gatewayDeviceId": "device-dorm-dsw",
+        "gatewayInterfaceId": "if-dorm-dsw-vlan52"
+      },
+      {
+        "id": "net-vlan59",
+        "name": "DORM-MGMT",
+        "purpose": "Student Dormitory switch management",
+        "vlanId": "vlan-59",
+        "subnet": {
+          "ipv4": "10.5.59.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.5.59.0/24"
+        },
+        "gatewayDeviceId": "device-dorm-dsw",
+        "gatewayInterfaceId": "if-dorm-dsw-vlan59"
+      },
+      {
+        "id": "net-p2p-14",
+        "name": "P2P-CORE-SW1-DC-DSW",
+        "purpose": "Routed link CORE-SW1 to DC-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.52",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.52/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-p2p-15",
+        "name": "P2P-CORE-SW2-DC-DSW",
+        "purpose": "Routed link CORE-SW2 to DC-DSW",
+        "vlanId": null,
+        "subnet": {
+          "ipv4": "10.255.0.56",
+          "prefixLength": 30,
+          "subnetMask": "255.255.255.252",
+          "cidr": "10.255.0.56/30"
+        },
+        "gatewayDeviceId": null,
+        "gatewayInterfaceId": null
+      },
+      {
+        "id": "net-vlan100",
+        "name": "SERVERS",
+        "purpose": "Data center servers",
+        "vlanId": "vlan-100",
+        "subnet": {
+          "ipv4": "10.100.100.0",
+          "prefixLength": 24,
+          "subnetMask": "255.255.255.0",
+          "cidr": "10.100.100.0/24"
+        },
+        "gatewayDeviceId": "device-dc-dsw",
+        "gatewayInterfaceId": "if-dc-dsw-vlan100"
+      }
+    ],
+    "vlans": [
+      {
+        "id": "vlan-10",
+        "vlanId": 10,
+        "name": "STAFF",
+        "purpose": "Administrative staff",
+        "subnetId": "net-vlan10"
+      },
+      {
+        "id": "vlan-11",
+        "vlanId": 11,
+        "name": "FINANCE",
+        "purpose": "Finance and HR",
+        "subnetId": "net-vlan11"
+      },
+      {
+        "id": "vlan-12",
+        "vlanId": 12,
+        "name": "ADM-WIFI",
+        "purpose": "Administration wireless",
+        "subnetId": "net-vlan12"
+      },
+      {
+        "id": "vlan-19",
+        "vlanId": 19,
+        "name": "ADM-MGMT",
+        "purpose": "Administration switch management",
+        "subnetId": "net-vlan19"
+      },
+      {
+        "id": "vlan-20",
+        "vlanId": 20,
+        "name": "ENG-LAB",
+        "purpose": "Engineering student labs",
+        "subnetId": "net-vlan20"
+      },
+      {
+        "id": "vlan-21",
+        "vlanId": 21,
+        "name": "ENG-FAC",
+        "purpose": "Engineering faculty",
+        "subnetId": "net-vlan21"
+      },
+      {
+        "id": "vlan-22",
+        "vlanId": 22,
+        "name": "ENG-WIFI",
+        "purpose": "Engineering wireless",
+        "subnetId": "net-vlan22"
+      },
+      {
+        "id": "vlan-29",
+        "vlanId": 29,
+        "name": "ENG-MGMT",
+        "purpose": "Engineering switch management",
+        "subnetId": "net-vlan29"
+      },
+      {
+        "id": "vlan-30",
+        "vlanId": 30,
+        "name": "SCI-LAB",
+        "purpose": "Science student labs",
+        "subnetId": "net-vlan30"
+      },
+      {
+        "id": "vlan-31",
+        "vlanId": 31,
+        "name": "SCI-FAC",
+        "purpose": "Science faculty",
+        "subnetId": "net-vlan31"
+      },
+      {
+        "id": "vlan-32",
+        "vlanId": 32,
+        "name": "SCI-WIFI",
+        "purpose": "Science wireless",
+        "subnetId": "net-vlan32"
+      },
+      {
+        "id": "vlan-39",
+        "vlanId": 39,
+        "name": "SCI-MGMT",
+        "purpose": "Science switch management",
+        "subnetId": "net-vlan39"
+      },
+      {
+        "id": "vlan-40",
+        "vlanId": 40,
+        "name": "LIB-PUBLIC",
+        "purpose": "Public library terminals",
+        "subnetId": "net-vlan40"
+      },
+      {
+        "id": "vlan-41",
+        "vlanId": 41,
+        "name": "LIB-STAFF",
+        "purpose": "Library staff",
+        "subnetId": "net-vlan41"
+      },
+      {
+        "id": "vlan-42",
+        "vlanId": 42,
+        "name": "LIB-WIFI",
+        "purpose": "Library wireless",
+        "subnetId": "net-vlan42"
+      },
+      {
+        "id": "vlan-49",
+        "vlanId": 49,
+        "name": "LIB-MGMT",
+        "purpose": "Library switch management",
+        "subnetId": "net-vlan49"
+      },
+      {
+        "id": "vlan-50",
+        "vlanId": 50,
+        "name": "DORM-A",
+        "purpose": "Residents, wing A",
+        "subnetId": "net-vlan50"
+      },
+      {
+        "id": "vlan-51",
+        "vlanId": 51,
+        "name": "DORM-B",
+        "purpose": "Residents, wing B",
+        "subnetId": "net-vlan51"
+      },
+      {
+        "id": "vlan-52",
+        "vlanId": 52,
+        "name": "DORM-WIFI",
+        "purpose": "Student Dormitory wireless",
+        "subnetId": "net-vlan52"
+      },
+      {
+        "id": "vlan-59",
+        "vlanId": 59,
+        "name": "DORM-MGMT",
+        "purpose": "Student Dormitory switch management",
+        "subnetId": "net-vlan59"
+      },
+      {
+        "id": "vlan-100",
+        "vlanId": 100,
+        "name": "SERVERS",
+        "purpose": "Data center servers",
+        "subnetId": "net-vlan100"
+      }
+    ],
+    "routingIntent": {
+      "interVlanRouting": {
+        "enabled": true,
+        "performedByDeviceId": "device-adm-dsw",
+        "method": "svi",
+        "description": "Each distribution switch (ADM, ENG, SCI, LIB, DORM) and DC-DSW routes its own VLANs using SVIs; this ID field names ADM-DSW only."
+      },
+      "defaultRoutes": [
+        {
+          "deviceId": "device-edge-r1",
+          "destination": "0.0.0.0/0",
+          "nextHop": "203.0.113.1",
+          "description": "Edge default route to ISP, advertised into OSPF."
+        }
+      ],
+      "staticRoutes": [],
+      "notes": [
+        "OSPF process 1, area 0, on the edge, core, distribution and data center devices.",
+        "Access switches are Layer 2 with a management SVI."
+      ]
+    }
+  }
+}

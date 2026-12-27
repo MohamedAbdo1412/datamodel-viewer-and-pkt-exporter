@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-hsrp-vpn-ospf-001",
+  "artifacts": [
+    {
+      "id": "artifact-cli-isp",
+      "type": "cli-config",
+      "name": "ISP Cisco IOS Configuration",
+      "description": "Configuration for ISP.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-isp"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-isp]"
+      }
+    },
+    {
+      "id": "artifact-cli-hq-edge",
+      "type": "cli-config",
+      "name": "HQ-EDGE Cisco IOS Configuration",
+      "description": "Configuration for HQ-EDGE.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-hq-edge"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-hq-edge]"
+      }
+    },
+    {
+      "id": "artifact-cli-core1",
+      "type": "cli-config",
+      "name": "CORE1 Cisco IOS Configuration",
+      "description": "Configuration for CORE1.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-core1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-core1]"
+      }
+    },
+    {
+      "id": "artifact-cli-core2",
+      "type": "cli-config",
+      "name": "CORE2 Cisco IOS Configuration",
+      "description": "Configuration for CORE2.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-core2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-core2]"
+      }
+    },
+    {
+      "id": "artifact-cli-hq-asw",
+      "type": "cli-config",
+      "name": "HQ-ASW Cisco IOS Configuration",
+      "description": "Configuration for HQ-ASW.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-hq-asw"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-hq-asw]"
+      }
+    },
+    {
+      "id": "artifact-cli-br-r1",
+      "type": "cli-config",
+      "name": "BR-R1 Cisco IOS Configuration",
+      "description": "Configuration for BR-R1.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-br-r1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-br-r1]"
+      }
+    },
+    {
+      "id": "artifact-cli-br-sw",
+      "type": "cli-config",
+      "name": "BR-SW Cisco IOS Configuration",
+      "description": "Configuration for BR-SW.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-br-sw"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-br-sw]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-pc1",
+      "type": "endpoint-config",
+      "name": "PC1 Endpoint Configuration",
+      "description": "IP settings for PC1.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-pc2",
+      "type": "endpoint-config",
+      "name": "PC2 Endpoint Configuration",
+      "description": "IP settings for PC2.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-pc2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-pc2]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-br-pc1",
+      "type": "endpoint-config",
+      "name": "BR-PC1 Endpoint Configuration",
+      "description": "IP settings for BR-PC1.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-br-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-br-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-out-srv",
+      "type": "endpoint-config",
+      "name": "OUT-SRV Endpoint Configuration",
+      "description": "IP settings for OUT-SRV.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-out-srv"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-out-srv]"
+      }
+    },
+    {
+      "id": "artifact-report-validation",
+      "type": "validation-report",
+      "name": "Data Model Validation Report",
+      "description": "Offline JSON consistency checks only.",
+      "format": "markdown",
+      "status": "pass",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-isp",
+        "device-hq-edge",
+        "device-core1",
+        "device-core2",
+        "device-hq-asw",
+        "device-br-r1",
+        "device-br-sw",
+        "device-pc1",
+        "device-pc2",
+        "device-br-pc1",
+        "device-out-srv"
+      ],
+      "source": {
+        "kind": "inline",
+        "ref": "validation-summary"
+      },
+      "summary": "Link pairing, addresses in subnets and unique IPs checked. Not tested in Packet Tracer."
+    },
+    {
+      "id": "artifact-doc-architecture",
+      "type": "architecture-summary",
+      "name": "Network Architecture Summary",
+      "description": "Design summary.",
+      "format": "markdown",
+      "status": "reference",
+      "createdAt": "2026-12-25T00:00:00Z",
+      "updatedAt": "2026-12-25T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-isp",
+        "device-hq-edge",
+        "device-core1",
+        "device-core2",
+        "device-hq-asw",
+        "device-br-r1",
+        "device-br-sw",
+        "device-pc1",
+        "device-pc2",
+        "device-br-pc1",
+        "device-out-srv"
+      ],
+      "source": {
+        "kind": "inline",
+        "ref": "architecture-summary"
+      },
+      "summary": "HQ with two HSRP gateways and OSPF, IPsec site-to-site VPN to a branch, an outside server and test PCs."
+    }
+  ]
+}

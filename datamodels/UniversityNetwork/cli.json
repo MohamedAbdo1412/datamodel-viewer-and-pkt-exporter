@@ -1,0 +1,4985 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-university-campus-network-001",
+  "generator": {
+    "name": "Agentic Packet Tracer",
+    "version": "0.1.0-demo",
+    "scope": "demo",
+    "mode": "cisco-ios-config"
+  },
+  "notice": {
+    "type": "cisco-ios-demo",
+    "title": "Realistic Cisco IOS configurations (demo project)",
+    "message": "These are realistic Cisco IOS configurations for the modeled Packet Tracer devices. They are intended for the demo topology and were not executed on real hardware.",
+    "scope": "demo-only"
+  },
+  "configs": [
+    {
+      "id": "cli-device-isp-rtr",
+      "deviceId": "device-isp-rtr",
+      "deviceName": "ISP-RTR",
+      "deviceType": "router",
+      "vendor": "Cisco",
+      "hardwareModel": "2911",
+      "packetTracerModel": "2911",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ISP-RTR\nno ip domain-lookup\n\ninterface GigabitEthernet0/0\n description TO-EDGE-R1\n ip address 203.0.113.1 255.255.255.248\n no shutdown\nexit\n\ninterface Loopback0\n description SIMULATED-INTERNET-DESTINATION\n ip address 198.51.100.1 255.255.255.255\n no shutdown\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "isp-rtr-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ISP-RTR",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "isp-rtr-gi0-0",
+          "name": "interface-gigabitethernet0/0",
+          "description": "To EDGE-R1",
+          "commands": [
+            "interface GigabitEthernet0/0",
+            " description TO-EDGE-R1",
+            " ip address 203.0.113.1 255.255.255.248",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "isp-rtr-loopback0",
+          "name": "interface-loopback0",
+          "description": "Simulated Internet destination",
+          "commands": [
+            "interface Loopback0",
+            " description SIMULATED-INTERNET-DESTINATION",
+            " ip address 198.51.100.1 255.255.255.255",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "isp-rtr-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        }
+      ],
+      "notes": [
+        "Simulated Internet service provider.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-edge-r1",
+      "deviceId": "device-edge-r1",
+      "deviceName": "EDGE-R1",
+      "deviceType": "router",
+      "vendor": "Cisco",
+      "hardwareModel": "2911",
+      "packetTracerModel": "2911",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname EDGE-R1\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\ninterface GigabitEthernet0/2\n description OUTSIDE-LINK-TO-ISP\n ip address 203.0.113.2 255.255.255.248\n ip nat outside\n no shutdown\nexit\n\ninterface GigabitEthernet0/0\n description ROUTED-LINK-TO-CORE-SW1\n ip address 10.255.0.1 255.255.255.252\n ip nat inside\n no shutdown\nexit\n\ninterface GigabitEthernet0/1\n description ROUTED-LINK-TO-CORE-SW2\n ip address 10.255.0.5 255.255.255.252\n ip nat inside\n no shutdown\nexit\n\nrouter ospf 1\n router-id 1.1.1.1\n network 10.0.0.0 0.255.255.255 area 0\n default-information originate\nexit\n\naccess-list 1 permit 10.0.0.0 0.255.255.255\nip nat inside source list 1 interface GigabitEthernet0/2 overload\nip nat inside source static 10.100.100.11 203.0.113.3\n\nip route 0.0.0.0 0.0.0.0 203.0.113.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "edge-r1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname EDGE-R1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "edge-r1-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "edge-r1-gi0-2",
+          "name": "interface-gigabitethernet0/2",
+          "description": "Outside link to ISP",
+          "commands": [
+            "interface GigabitEthernet0/2",
+            " description OUTSIDE-LINK-TO-ISP",
+            " ip address 203.0.113.2 255.255.255.248",
+            " ip nat outside",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "edge-r1-gi0-0",
+          "name": "interface-gigabitethernet0/0",
+          "description": "Routed link to CORE-SW1",
+          "commands": [
+            "interface GigabitEthernet0/0",
+            " description ROUTED-LINK-TO-CORE-SW1",
+            " ip address 10.255.0.1 255.255.255.252",
+            " ip nat inside",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "edge-r1-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Routed link to CORE-SW2",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description ROUTED-LINK-TO-CORE-SW2",
+            " ip address 10.255.0.5 255.255.255.252",
+            " ip nat inside",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "edge-r1-ospf",
+          "name": "ospf",
+          "description": "Single-area OSPF.",
+          "commands": [
+            "router ospf 1",
+            " router-id 1.1.1.1",
+            " network 10.0.0.0 0.255.255.255 area 0",
+            " default-information originate",
+            "exit"
+          ]
+        },
+        {
+          "id": "edge-r1-nat",
+          "name": "nat",
+          "description": "PAT for campus users and static NAT for the web server.",
+          "commands": [
+            "access-list 1 permit 10.0.0.0 0.255.255.255",
+            "ip nat inside source list 1 interface GigabitEthernet0/2 overload",
+            "ip nat inside source static 10.100.100.11 203.0.113.3"
+          ]
+        },
+        {
+          "id": "edge-r1-default",
+          "name": "default-route",
+          "description": "Default route to the ISP.",
+          "commands": [
+            "ip route 0.0.0.0 0.0.0.0 203.0.113.1"
+          ]
+        },
+        {
+          "id": "edge-r1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show ip ospf neighbor",
+          "purpose": "Verify OSPF adjacencies."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify learned routes and default route."
+        },
+        {
+          "command": "show ip nat translations",
+          "purpose": "Verify NAT."
+        }
+      ],
+      "notes": [
+        "Campus edge: NAT, default route, OSPF default origination.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-core-sw1",
+      "deviceId": "device-core-sw1",
+      "deviceName": "CORE-SW1",
+      "deviceType": "multilayer-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "3650-24PS",
+      "packetTracerModel": "3650-24PS",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname CORE-SW1\nno ip domain-lookup\n\nip routing\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\ninterface GigabitEthernet1/0/1\n description ROUTED-LINK-TO-EDGE-R1\n no switchport\n ip address 10.255.0.2 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/2\n description ROUTED-LINK-TO-CORE-SW2\n no switchport\n ip address 10.255.0.9 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/3\n description ROUTED-LINK-TO-ADM-DSW\n no switchport\n ip address 10.255.0.13 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/4\n description ROUTED-LINK-TO-ENG-DSW\n no switchport\n ip address 10.255.0.21 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/5\n description ROUTED-LINK-TO-SCI-DSW\n no switchport\n ip address 10.255.0.29 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/6\n description ROUTED-LINK-TO-LIB-DSW\n no switchport\n ip address 10.255.0.37 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/7\n description ROUTED-LINK-TO-DORM-DSW\n no switchport\n ip address 10.255.0.45 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/8\n description ROUTED-LINK-TO-DC-DSW\n no switchport\n ip address 10.255.0.53 255.255.255.252\n no shutdown\nexit\n\nrouter ospf 1\n router-id 2.2.2.2\n network 10.0.0.0 0.255.255.255 area 0\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "core-sw1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname CORE-SW1",
+            "no ip domain-lookup",
+            "",
+            "ip routing"
+          ]
+        },
+        {
+          "id": "core-sw1-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "core-sw1-gi1-0-1",
+          "name": "interface-gigabitethernet1/0/1",
+          "description": "Routed link to EDGE-R1",
+          "commands": [
+            "interface GigabitEthernet1/0/1",
+            " description ROUTED-LINK-TO-EDGE-R1",
+            " no switchport",
+            " ip address 10.255.0.2 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw1-gi1-0-2",
+          "name": "interface-gigabitethernet1/0/2",
+          "description": "Routed link to CORE-SW2",
+          "commands": [
+            "interface GigabitEthernet1/0/2",
+            " description ROUTED-LINK-TO-CORE-SW2",
+            " no switchport",
+            " ip address 10.255.0.9 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw1-gi1-0-3",
+          "name": "interface-gigabitethernet1/0/3",
+          "description": "Routed link to ADM-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/3",
+            " description ROUTED-LINK-TO-ADM-DSW",
+            " no switchport",
+            " ip address 10.255.0.13 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw1-gi1-0-4",
+          "name": "interface-gigabitethernet1/0/4",
+          "description": "Routed link to ENG-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/4",
+            " description ROUTED-LINK-TO-ENG-DSW",
+            " no switchport",
+            " ip address 10.255.0.21 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw1-gi1-0-5",
+          "name": "interface-gigabitethernet1/0/5",
+          "description": "Routed link to SCI-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/5",
+            " description ROUTED-LINK-TO-SCI-DSW",
+            " no switchport",
+            " ip address 10.255.0.29 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw1-gi1-0-6",
+          "name": "interface-gigabitethernet1/0/6",
+          "description": "Routed link to LIB-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/6",
+            " description ROUTED-LINK-TO-LIB-DSW",
+            " no switchport",
+            " ip address 10.255.0.37 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw1-gi1-0-7",
+          "name": "interface-gigabitethernet1/0/7",
+          "description": "Routed link to DORM-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/7",
+            " description ROUTED-LINK-TO-DORM-DSW",
+            " no switchport",
+            " ip address 10.255.0.45 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw1-gi1-0-8",
+          "name": "interface-gigabitethernet1/0/8",
+          "description": "Routed link to DC-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/8",
+            " description ROUTED-LINK-TO-DC-DSW",
+            " no switchport",
+            " ip address 10.255.0.53 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw1-ospf",
+          "name": "ospf",
+          "description": "Single-area OSPF.",
+          "commands": [
+            "router ospf 1",
+            " router-id 2.2.2.2",
+            " network 10.0.0.0 0.255.255.255 area 0",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show ip ospf neighbor",
+          "purpose": "Verify OSPF adjacencies."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify learned routes and default route."
+        }
+      ],
+      "notes": [
+        "Redundant campus core (OSPF area 0).",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-core-sw2",
+      "deviceId": "device-core-sw2",
+      "deviceName": "CORE-SW2",
+      "deviceType": "multilayer-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "3650-24PS",
+      "packetTracerModel": "3650-24PS",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname CORE-SW2\nno ip domain-lookup\n\nip routing\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\ninterface GigabitEthernet1/0/1\n description ROUTED-LINK-TO-EDGE-R1\n no switchport\n ip address 10.255.0.6 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/2\n description ROUTED-LINK-TO-CORE-SW1\n no switchport\n ip address 10.255.0.10 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/3\n description ROUTED-LINK-TO-ADM-DSW\n no switchport\n ip address 10.255.0.17 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/4\n description ROUTED-LINK-TO-ENG-DSW\n no switchport\n ip address 10.255.0.25 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/5\n description ROUTED-LINK-TO-SCI-DSW\n no switchport\n ip address 10.255.0.33 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/6\n description ROUTED-LINK-TO-LIB-DSW\n no switchport\n ip address 10.255.0.41 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/7\n description ROUTED-LINK-TO-DORM-DSW\n no switchport\n ip address 10.255.0.49 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/8\n description ROUTED-LINK-TO-DC-DSW\n no switchport\n ip address 10.255.0.57 255.255.255.252\n no shutdown\nexit\n\nrouter ospf 1\n router-id 3.3.3.3\n network 10.0.0.0 0.255.255.255 area 0\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "core-sw2-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname CORE-SW2",
+            "no ip domain-lookup",
+            "",
+            "ip routing"
+          ]
+        },
+        {
+          "id": "core-sw2-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "core-sw2-gi1-0-1",
+          "name": "interface-gigabitethernet1/0/1",
+          "description": "Routed link to EDGE-R1",
+          "commands": [
+            "interface GigabitEthernet1/0/1",
+            " description ROUTED-LINK-TO-EDGE-R1",
+            " no switchport",
+            " ip address 10.255.0.6 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw2-gi1-0-2",
+          "name": "interface-gigabitethernet1/0/2",
+          "description": "Routed link to CORE-SW1",
+          "commands": [
+            "interface GigabitEthernet1/0/2",
+            " description ROUTED-LINK-TO-CORE-SW1",
+            " no switchport",
+            " ip address 10.255.0.10 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw2-gi1-0-3",
+          "name": "interface-gigabitethernet1/0/3",
+          "description": "Routed link to ADM-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/3",
+            " description ROUTED-LINK-TO-ADM-DSW",
+            " no switchport",
+            " ip address 10.255.0.17 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw2-gi1-0-4",
+          "name": "interface-gigabitethernet1/0/4",
+          "description": "Routed link to ENG-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/4",
+            " description ROUTED-LINK-TO-ENG-DSW",
+            " no switchport",
+            " ip address 10.255.0.25 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw2-gi1-0-5",
+          "name": "interface-gigabitethernet1/0/5",
+          "description": "Routed link to SCI-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/5",
+            " description ROUTED-LINK-TO-SCI-DSW",
+            " no switchport",
+            " ip address 10.255.0.33 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw2-gi1-0-6",
+          "name": "interface-gigabitethernet1/0/6",
+          "description": "Routed link to LIB-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/6",
+            " description ROUTED-LINK-TO-LIB-DSW",
+            " no switchport",
+            " ip address 10.255.0.41 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw2-gi1-0-7",
+          "name": "interface-gigabitethernet1/0/7",
+          "description": "Routed link to DORM-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/7",
+            " description ROUTED-LINK-TO-DORM-DSW",
+            " no switchport",
+            " ip address 10.255.0.49 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw2-gi1-0-8",
+          "name": "interface-gigabitethernet1/0/8",
+          "description": "Routed link to DC-DSW",
+          "commands": [
+            "interface GigabitEthernet1/0/8",
+            " description ROUTED-LINK-TO-DC-DSW",
+            " no switchport",
+            " ip address 10.255.0.57 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw2-ospf",
+          "name": "ospf",
+          "description": "Single-area OSPF.",
+          "commands": [
+            "router ospf 1",
+            " router-id 3.3.3.3",
+            " network 10.0.0.0 0.255.255.255 area 0",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-sw2-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show ip ospf neighbor",
+          "purpose": "Verify OSPF adjacencies."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify learned routes and default route."
+        }
+      ],
+      "notes": [
+        "Redundant campus core (OSPF area 0).",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-adm-dsw",
+      "deviceId": "device-adm-dsw",
+      "deviceName": "ADM-DSW",
+      "deviceType": "multilayer-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "3650-24PS",
+      "packetTracerModel": "3650-24PS",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ADM-DSW\nno ip domain-lookup\n\nip routing\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 10\n name STAFF\nexit\nvlan 11\n name FINANCE\nexit\nvlan 12\n name ADM-WIFI\nexit\nvlan 19\n name ADM-MGMT\nexit\n\nip access-list extended RESTRICT-USERS\n deny ip any 10.1.0.0 0.0.255.255\n deny ip any 10.2.29.0 0.0.0.255\n deny ip any 10.3.39.0 0.0.0.255\n deny ip any 10.4.49.0 0.0.0.255\n deny ip any 10.5.59.0 0.0.0.255\n permit ip any any\nexit\n\ninterface GigabitEthernet1/0/1\n description ROUTED-LINK-TO-CORE-SW1\n no switchport\n ip address 10.255.0.14 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/2\n description ROUTED-LINK-TO-CORE-SW2\n no switchport\n ip address 10.255.0.18 255.255.255.252\n no shutdown\nexit\n\ninterface Vlan10\n description STAFF-GATEWAY\n ip address 10.1.10.1 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan11\n description FINANCE-GATEWAY\n ip address 10.1.11.1 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan12\n description ADM-WIFI-GATEWAY\n ip address 10.1.12.1 255.255.255.0\n ip access-group RESTRICT-USERS in\n no shutdown\nexit\n\ninterface Vlan19\n description ADM-MGMT-GATEWAY\n ip address 10.1.19.1 255.255.255.0\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/3\n description TRUNK-TO-ADM-ASW1\n switchport mode trunk\n switchport trunk allowed vlan 10,12,19\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/4\n description TRUNK-TO-ADM-ASW2\n switchport mode trunk\n switchport trunk allowed vlan 11,19\n no shutdown\nexit\n\nrouter ospf 1\n router-id 4.4.4.4\n network 10.0.0.0 0.255.255.255 area 0\n passive-interface Vlan10\n passive-interface Vlan11\n passive-interface Vlan12\n passive-interface Vlan19\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "adm-dsw-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ADM-DSW",
+            "no ip domain-lookup",
+            "",
+            "ip routing"
+          ]
+        },
+        {
+          "id": "adm-dsw-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "adm-dsw-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 10",
+            " name STAFF",
+            "exit",
+            "vlan 11",
+            " name FINANCE",
+            "exit",
+            "vlan 12",
+            " name ADM-WIFI",
+            "exit",
+            "vlan 19",
+            " name ADM-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-acl",
+          "name": "acl",
+          "description": "Block student, public and wireless VLANs from admin and management subnets.",
+          "commands": [
+            "ip access-list extended RESTRICT-USERS",
+            " deny ip any 10.1.0.0 0.0.255.255",
+            " deny ip any 10.2.29.0 0.0.0.255",
+            " deny ip any 10.3.39.0 0.0.0.255",
+            " deny ip any 10.4.49.0 0.0.0.255",
+            " deny ip any 10.5.59.0 0.0.0.255",
+            " permit ip any any",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-gi1-0-1",
+          "name": "interface-gigabitethernet1/0/1",
+          "description": "Routed link to CORE-SW1",
+          "commands": [
+            "interface GigabitEthernet1/0/1",
+            " description ROUTED-LINK-TO-CORE-SW1",
+            " no switchport",
+            " ip address 10.255.0.14 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-gi1-0-2",
+          "name": "interface-gigabitethernet1/0/2",
+          "description": "Routed link to CORE-SW2",
+          "commands": [
+            "interface GigabitEthernet1/0/2",
+            " description ROUTED-LINK-TO-CORE-SW2",
+            " no switchport",
+            " ip address 10.255.0.18 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-vlan10",
+          "name": "interface-vlan10",
+          "description": "STAFF-GATEWAY",
+          "commands": [
+            "interface Vlan10",
+            " description STAFF-GATEWAY",
+            " ip address 10.1.10.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-vlan11",
+          "name": "interface-vlan11",
+          "description": "FINANCE-GATEWAY",
+          "commands": [
+            "interface Vlan11",
+            " description FINANCE-GATEWAY",
+            " ip address 10.1.11.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-vlan12",
+          "name": "interface-vlan12",
+          "description": "ADM-WIFI-GATEWAY",
+          "commands": [
+            "interface Vlan12",
+            " description ADM-WIFI-GATEWAY",
+            " ip address 10.1.12.1 255.255.255.0",
+            " ip access-group RESTRICT-USERS in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-vlan19",
+          "name": "interface-vlan19",
+          "description": "ADM-MGMT-GATEWAY",
+          "commands": [
+            "interface Vlan19",
+            " description ADM-MGMT-GATEWAY",
+            " ip address 10.1.19.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-gi1-0-3",
+          "name": "interface-gigabitethernet1/0/3",
+          "description": "Trunk to ADM-ASW1",
+          "commands": [
+            "interface GigabitEthernet1/0/3",
+            " description TRUNK-TO-ADM-ASW1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 10,12,19",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-gi1-0-4",
+          "name": "interface-gigabitethernet1/0/4",
+          "description": "Trunk to ADM-ASW2",
+          "commands": [
+            "interface GigabitEthernet1/0/4",
+            " description TRUNK-TO-ADM-ASW2",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 11,19",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-ospf",
+          "name": "ospf",
+          "description": "Single-area OSPF.",
+          "commands": [
+            "router ospf 1",
+            " router-id 4.4.4.4",
+            " network 10.0.0.0 0.255.255.255 area 0",
+            " passive-interface Vlan10",
+            " passive-interface Vlan11",
+            " passive-interface Vlan12",
+            " passive-interface Vlan19",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-dsw-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show ip ospf neighbor",
+          "purpose": "Verify OSPF adjacencies."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify learned routes and default route."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        },
+        {
+          "command": "show access-lists",
+          "purpose": "Verify ACL match counters."
+        }
+      ],
+      "notes": [
+        "Administration distribution switch: SVIs and OSPF.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-adm-asw1",
+      "deviceId": "device-adm-asw1",
+      "deviceName": "ADM-ASW1",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ADM-ASW1\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 10\n name STAFF\nexit\nvlan 12\n name ADM-WIFI\nexit\nvlan 19\n name ADM-MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TRUNK-TO-ADM-DSW\n switchport mode trunk\n switchport trunk allowed vlan 10,12,19\n no shutdown\nexit\n\ninterface Vlan19\n description MANAGEMENT-SVI\n ip address 10.1.19.11 255.255.255.0\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description ACCESS-PORT-TO-ADM-PC1-(VLAN-10)\n switchport mode access\n switchport access vlan 10\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description ACCESS-PORT-TO-ADM-PC2-(VLAN-10)\n switchport mode access\n switchport access vlan 10\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description ACCESS-PORT-TO-ADM-AP1-(VLAN-12)\n switchport mode access\n switchport access vlan 12\n spanning-tree portfast\n spanning-tree bpduguard enable\n no shutdown\nexit\n\nip default-gateway 10.1.19.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "adm-asw1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ADM-ASW1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "adm-asw1-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "adm-asw1-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 10",
+            " name STAFF",
+            "exit",
+            "vlan 12",
+            " name ADM-WIFI",
+            "exit",
+            "vlan 19",
+            " name ADM-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw1-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Trunk to ADM-DSW",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TRUNK-TO-ADM-DSW",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 10,12,19",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw1-vlan19",
+          "name": "interface-vlan19",
+          "description": "Management SVI",
+          "commands": [
+            "interface Vlan19",
+            " description MANAGEMENT-SVI",
+            " ip address 10.1.19.11 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw1-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port to ADM-PC1 (VLAN 10)",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description ACCESS-PORT-TO-ADM-PC1-(VLAN-10)",
+            " switchport mode access",
+            " switchport access vlan 10",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw1-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port to ADM-PC2 (VLAN 10)",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description ACCESS-PORT-TO-ADM-PC2-(VLAN-10)",
+            " switchport mode access",
+            " switchport access vlan 10",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw1-fa0-3",
+          "name": "interface-fastethernet0/3",
+          "description": "Access port to ADM-AP1 (VLAN 12)",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description ACCESS-PORT-TO-ADM-AP1-(VLAN-12)",
+            " switchport mode access",
+            " switchport access vlan 12",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw1-gw",
+          "name": "default-gateway",
+          "description": "Gateway for management traffic.",
+          "commands": [
+            "ip default-gateway 10.1.19.1"
+          ]
+        },
+        {
+          "id": "adm-asw1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Administration access switch 1.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-adm-asw2",
+      "deviceId": "device-adm-asw2",
+      "deviceName": "ADM-ASW2",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ADM-ASW2\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 11\n name FINANCE\nexit\nvlan 19\n name ADM-MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TRUNK-TO-ADM-DSW\n switchport mode trunk\n switchport trunk allowed vlan 11,19\n no shutdown\nexit\n\ninterface Vlan19\n description MANAGEMENT-SVI\n ip address 10.1.19.12 255.255.255.0\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description ACCESS-PORT-TO-ADM-PC3-(VLAN-11)\n switchport mode access\n switchport access vlan 11\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description ACCESS-PORT-TO-ADM-PC4-(VLAN-11)\n switchport mode access\n switchport access vlan 11\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description ACCESS-PORT-TO-ADM-PRN1-(VLAN-11)\n switchport mode access\n switchport access vlan 11\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\nip default-gateway 10.1.19.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "adm-asw2-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ADM-ASW2",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "adm-asw2-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "adm-asw2-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 11",
+            " name FINANCE",
+            "exit",
+            "vlan 19",
+            " name ADM-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw2-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Trunk to ADM-DSW",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TRUNK-TO-ADM-DSW",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 11,19",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw2-vlan19",
+          "name": "interface-vlan19",
+          "description": "Management SVI",
+          "commands": [
+            "interface Vlan19",
+            " description MANAGEMENT-SVI",
+            " ip address 10.1.19.12 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw2-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port to ADM-PC3 (VLAN 11)",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description ACCESS-PORT-TO-ADM-PC3-(VLAN-11)",
+            " switchport mode access",
+            " switchport access vlan 11",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw2-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port to ADM-PC4 (VLAN 11)",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description ACCESS-PORT-TO-ADM-PC4-(VLAN-11)",
+            " switchport mode access",
+            " switchport access vlan 11",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw2-fa0-3",
+          "name": "interface-fastethernet0/3",
+          "description": "Access port to ADM-PRN1 (VLAN 11)",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description ACCESS-PORT-TO-ADM-PRN1-(VLAN-11)",
+            " switchport mode access",
+            " switchport access vlan 11",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "adm-asw2-gw",
+          "name": "default-gateway",
+          "description": "Gateway for management traffic.",
+          "commands": [
+            "ip default-gateway 10.1.19.1"
+          ]
+        },
+        {
+          "id": "adm-asw2-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Administration access switch 2.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-eng-dsw",
+      "deviceId": "device-eng-dsw",
+      "deviceName": "ENG-DSW",
+      "deviceType": "multilayer-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "3650-24PS",
+      "packetTracerModel": "3650-24PS",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ENG-DSW\nno ip domain-lookup\n\nip routing\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 20\n name ENG-LAB\nexit\nvlan 21\n name ENG-FAC\nexit\nvlan 22\n name ENG-WIFI\nexit\nvlan 29\n name ENG-MGMT\nexit\n\nip access-list extended RESTRICT-USERS\n deny ip any 10.1.0.0 0.0.255.255\n deny ip any 10.2.29.0 0.0.0.255\n deny ip any 10.3.39.0 0.0.0.255\n deny ip any 10.4.49.0 0.0.0.255\n deny ip any 10.5.59.0 0.0.0.255\n permit ip any any\nexit\n\ninterface GigabitEthernet1/0/1\n description ROUTED-LINK-TO-CORE-SW1\n no switchport\n ip address 10.255.0.22 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/2\n description ROUTED-LINK-TO-CORE-SW2\n no switchport\n ip address 10.255.0.26 255.255.255.252\n no shutdown\nexit\n\ninterface Vlan20\n description ENG-LAB-GATEWAY\n ip address 10.2.20.1 255.255.255.0\n ip access-group RESTRICT-USERS in\n no shutdown\nexit\n\ninterface Vlan21\n description ENG-FAC-GATEWAY\n ip address 10.2.21.1 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan22\n description ENG-WIFI-GATEWAY\n ip address 10.2.22.1 255.255.255.0\n ip access-group RESTRICT-USERS in\n no shutdown\nexit\n\ninterface Vlan29\n description ENG-MGMT-GATEWAY\n ip address 10.2.29.1 255.255.255.0\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/3\n description TRUNK-TO-ENG-ASW1\n switchport mode trunk\n switchport trunk allowed vlan 20,22,29\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/4\n description TRUNK-TO-ENG-ASW2\n switchport mode trunk\n switchport trunk allowed vlan 21,29\n no shutdown\nexit\n\nrouter ospf 1\n router-id 5.5.5.5\n network 10.0.0.0 0.255.255.255 area 0\n passive-interface Vlan20\n passive-interface Vlan21\n passive-interface Vlan22\n passive-interface Vlan29\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "eng-dsw-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ENG-DSW",
+            "no ip domain-lookup",
+            "",
+            "ip routing"
+          ]
+        },
+        {
+          "id": "eng-dsw-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "eng-dsw-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 20",
+            " name ENG-LAB",
+            "exit",
+            "vlan 21",
+            " name ENG-FAC",
+            "exit",
+            "vlan 22",
+            " name ENG-WIFI",
+            "exit",
+            "vlan 29",
+            " name ENG-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-acl",
+          "name": "acl",
+          "description": "Block student, public and wireless VLANs from admin and management subnets.",
+          "commands": [
+            "ip access-list extended RESTRICT-USERS",
+            " deny ip any 10.1.0.0 0.0.255.255",
+            " deny ip any 10.2.29.0 0.0.0.255",
+            " deny ip any 10.3.39.0 0.0.0.255",
+            " deny ip any 10.4.49.0 0.0.0.255",
+            " deny ip any 10.5.59.0 0.0.0.255",
+            " permit ip any any",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-gi1-0-1",
+          "name": "interface-gigabitethernet1/0/1",
+          "description": "Routed link to CORE-SW1",
+          "commands": [
+            "interface GigabitEthernet1/0/1",
+            " description ROUTED-LINK-TO-CORE-SW1",
+            " no switchport",
+            " ip address 10.255.0.22 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-gi1-0-2",
+          "name": "interface-gigabitethernet1/0/2",
+          "description": "Routed link to CORE-SW2",
+          "commands": [
+            "interface GigabitEthernet1/0/2",
+            " description ROUTED-LINK-TO-CORE-SW2",
+            " no switchport",
+            " ip address 10.255.0.26 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-vlan20",
+          "name": "interface-vlan20",
+          "description": "ENG-LAB-GATEWAY",
+          "commands": [
+            "interface Vlan20",
+            " description ENG-LAB-GATEWAY",
+            " ip address 10.2.20.1 255.255.255.0",
+            " ip access-group RESTRICT-USERS in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-vlan21",
+          "name": "interface-vlan21",
+          "description": "ENG-FAC-GATEWAY",
+          "commands": [
+            "interface Vlan21",
+            " description ENG-FAC-GATEWAY",
+            " ip address 10.2.21.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-vlan22",
+          "name": "interface-vlan22",
+          "description": "ENG-WIFI-GATEWAY",
+          "commands": [
+            "interface Vlan22",
+            " description ENG-WIFI-GATEWAY",
+            " ip address 10.2.22.1 255.255.255.0",
+            " ip access-group RESTRICT-USERS in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-vlan29",
+          "name": "interface-vlan29",
+          "description": "ENG-MGMT-GATEWAY",
+          "commands": [
+            "interface Vlan29",
+            " description ENG-MGMT-GATEWAY",
+            " ip address 10.2.29.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-gi1-0-3",
+          "name": "interface-gigabitethernet1/0/3",
+          "description": "Trunk to ENG-ASW1",
+          "commands": [
+            "interface GigabitEthernet1/0/3",
+            " description TRUNK-TO-ENG-ASW1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 20,22,29",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-gi1-0-4",
+          "name": "interface-gigabitethernet1/0/4",
+          "description": "Trunk to ENG-ASW2",
+          "commands": [
+            "interface GigabitEthernet1/0/4",
+            " description TRUNK-TO-ENG-ASW2",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 21,29",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-ospf",
+          "name": "ospf",
+          "description": "Single-area OSPF.",
+          "commands": [
+            "router ospf 1",
+            " router-id 5.5.5.5",
+            " network 10.0.0.0 0.255.255.255 area 0",
+            " passive-interface Vlan20",
+            " passive-interface Vlan21",
+            " passive-interface Vlan22",
+            " passive-interface Vlan29",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-dsw-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show ip ospf neighbor",
+          "purpose": "Verify OSPF adjacencies."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify learned routes and default route."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        },
+        {
+          "command": "show access-lists",
+          "purpose": "Verify ACL match counters."
+        }
+      ],
+      "notes": [
+        "Engineering distribution switch: SVIs and OSPF.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-eng-asw1",
+      "deviceId": "device-eng-asw1",
+      "deviceName": "ENG-ASW1",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ENG-ASW1\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 20\n name ENG-LAB\nexit\nvlan 22\n name ENG-WIFI\nexit\nvlan 29\n name ENG-MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TRUNK-TO-ENG-DSW\n switchport mode trunk\n switchport trunk allowed vlan 20,22,29\n no shutdown\nexit\n\ninterface Vlan29\n description MANAGEMENT-SVI\n ip address 10.2.29.11 255.255.255.0\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description ACCESS-PORT-TO-ENG-PC1-(VLAN-20)\n switchport mode access\n switchport access vlan 20\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description ACCESS-PORT-TO-ENG-PC2-(VLAN-20)\n switchport mode access\n switchport access vlan 20\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description ACCESS-PORT-TO-ENG-AP1-(VLAN-22)\n switchport mode access\n switchport access vlan 22\n spanning-tree portfast\n spanning-tree bpduguard enable\n no shutdown\nexit\n\nip default-gateway 10.2.29.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "eng-asw1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ENG-ASW1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "eng-asw1-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "eng-asw1-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 20",
+            " name ENG-LAB",
+            "exit",
+            "vlan 22",
+            " name ENG-WIFI",
+            "exit",
+            "vlan 29",
+            " name ENG-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw1-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Trunk to ENG-DSW",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TRUNK-TO-ENG-DSW",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 20,22,29",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw1-vlan29",
+          "name": "interface-vlan29",
+          "description": "Management SVI",
+          "commands": [
+            "interface Vlan29",
+            " description MANAGEMENT-SVI",
+            " ip address 10.2.29.11 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw1-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port to ENG-PC1 (VLAN 20)",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description ACCESS-PORT-TO-ENG-PC1-(VLAN-20)",
+            " switchport mode access",
+            " switchport access vlan 20",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw1-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port to ENG-PC2 (VLAN 20)",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description ACCESS-PORT-TO-ENG-PC2-(VLAN-20)",
+            " switchport mode access",
+            " switchport access vlan 20",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw1-fa0-3",
+          "name": "interface-fastethernet0/3",
+          "description": "Access port to ENG-AP1 (VLAN 22)",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description ACCESS-PORT-TO-ENG-AP1-(VLAN-22)",
+            " switchport mode access",
+            " switchport access vlan 22",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw1-gw",
+          "name": "default-gateway",
+          "description": "Gateway for management traffic.",
+          "commands": [
+            "ip default-gateway 10.2.29.1"
+          ]
+        },
+        {
+          "id": "eng-asw1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Engineering access switch 1.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-eng-asw2",
+      "deviceId": "device-eng-asw2",
+      "deviceName": "ENG-ASW2",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ENG-ASW2\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 21\n name ENG-FAC\nexit\nvlan 29\n name ENG-MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TRUNK-TO-ENG-DSW\n switchport mode trunk\n switchport trunk allowed vlan 21,29\n no shutdown\nexit\n\ninterface Vlan29\n description MANAGEMENT-SVI\n ip address 10.2.29.12 255.255.255.0\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description ACCESS-PORT-TO-ENG-PC3-(VLAN-21)\n switchport mode access\n switchport access vlan 21\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description ACCESS-PORT-TO-ENG-PC4-(VLAN-21)\n switchport mode access\n switchport access vlan 21\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\nip default-gateway 10.2.29.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "eng-asw2-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ENG-ASW2",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "eng-asw2-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "eng-asw2-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 21",
+            " name ENG-FAC",
+            "exit",
+            "vlan 29",
+            " name ENG-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw2-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Trunk to ENG-DSW",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TRUNK-TO-ENG-DSW",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 21,29",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw2-vlan29",
+          "name": "interface-vlan29",
+          "description": "Management SVI",
+          "commands": [
+            "interface Vlan29",
+            " description MANAGEMENT-SVI",
+            " ip address 10.2.29.12 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw2-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port to ENG-PC3 (VLAN 21)",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description ACCESS-PORT-TO-ENG-PC3-(VLAN-21)",
+            " switchport mode access",
+            " switchport access vlan 21",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw2-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port to ENG-PC4 (VLAN 21)",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description ACCESS-PORT-TO-ENG-PC4-(VLAN-21)",
+            " switchport mode access",
+            " switchport access vlan 21",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "eng-asw2-gw",
+          "name": "default-gateway",
+          "description": "Gateway for management traffic.",
+          "commands": [
+            "ip default-gateway 10.2.29.1"
+          ]
+        },
+        {
+          "id": "eng-asw2-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Engineering access switch 2.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-sci-dsw",
+      "deviceId": "device-sci-dsw",
+      "deviceName": "SCI-DSW",
+      "deviceType": "multilayer-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "3650-24PS",
+      "packetTracerModel": "3650-24PS",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname SCI-DSW\nno ip domain-lookup\n\nip routing\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 30\n name SCI-LAB\nexit\nvlan 31\n name SCI-FAC\nexit\nvlan 32\n name SCI-WIFI\nexit\nvlan 39\n name SCI-MGMT\nexit\n\nip access-list extended RESTRICT-USERS\n deny ip any 10.1.0.0 0.0.255.255\n deny ip any 10.2.29.0 0.0.0.255\n deny ip any 10.3.39.0 0.0.0.255\n deny ip any 10.4.49.0 0.0.0.255\n deny ip any 10.5.59.0 0.0.0.255\n permit ip any any\nexit\n\ninterface GigabitEthernet1/0/1\n description ROUTED-LINK-TO-CORE-SW1\n no switchport\n ip address 10.255.0.30 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/2\n description ROUTED-LINK-TO-CORE-SW2\n no switchport\n ip address 10.255.0.34 255.255.255.252\n no shutdown\nexit\n\ninterface Vlan30\n description SCI-LAB-GATEWAY\n ip address 10.3.30.1 255.255.255.0\n ip access-group RESTRICT-USERS in\n no shutdown\nexit\n\ninterface Vlan31\n description SCI-FAC-GATEWAY\n ip address 10.3.31.1 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan32\n description SCI-WIFI-GATEWAY\n ip address 10.3.32.1 255.255.255.0\n ip access-group RESTRICT-USERS in\n no shutdown\nexit\n\ninterface Vlan39\n description SCI-MGMT-GATEWAY\n ip address 10.3.39.1 255.255.255.0\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/3\n description TRUNK-TO-SCI-ASW1\n switchport mode trunk\n switchport trunk allowed vlan 30,32,39\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/4\n description TRUNK-TO-SCI-ASW2\n switchport mode trunk\n switchport trunk allowed vlan 31,39\n no shutdown\nexit\n\nrouter ospf 1\n router-id 6.6.6.6\n network 10.0.0.0 0.255.255.255 area 0\n passive-interface Vlan30\n passive-interface Vlan31\n passive-interface Vlan32\n passive-interface Vlan39\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "sci-dsw-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname SCI-DSW",
+            "no ip domain-lookup",
+            "",
+            "ip routing"
+          ]
+        },
+        {
+          "id": "sci-dsw-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "sci-dsw-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 30",
+            " name SCI-LAB",
+            "exit",
+            "vlan 31",
+            " name SCI-FAC",
+            "exit",
+            "vlan 32",
+            " name SCI-WIFI",
+            "exit",
+            "vlan 39",
+            " name SCI-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-acl",
+          "name": "acl",
+          "description": "Block student, public and wireless VLANs from admin and management subnets.",
+          "commands": [
+            "ip access-list extended RESTRICT-USERS",
+            " deny ip any 10.1.0.0 0.0.255.255",
+            " deny ip any 10.2.29.0 0.0.0.255",
+            " deny ip any 10.3.39.0 0.0.0.255",
+            " deny ip any 10.4.49.0 0.0.0.255",
+            " deny ip any 10.5.59.0 0.0.0.255",
+            " permit ip any any",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-gi1-0-1",
+          "name": "interface-gigabitethernet1/0/1",
+          "description": "Routed link to CORE-SW1",
+          "commands": [
+            "interface GigabitEthernet1/0/1",
+            " description ROUTED-LINK-TO-CORE-SW1",
+            " no switchport",
+            " ip address 10.255.0.30 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-gi1-0-2",
+          "name": "interface-gigabitethernet1/0/2",
+          "description": "Routed link to CORE-SW2",
+          "commands": [
+            "interface GigabitEthernet1/0/2",
+            " description ROUTED-LINK-TO-CORE-SW2",
+            " no switchport",
+            " ip address 10.255.0.34 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-vlan30",
+          "name": "interface-vlan30",
+          "description": "SCI-LAB-GATEWAY",
+          "commands": [
+            "interface Vlan30",
+            " description SCI-LAB-GATEWAY",
+            " ip address 10.3.30.1 255.255.255.0",
+            " ip access-group RESTRICT-USERS in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-vlan31",
+          "name": "interface-vlan31",
+          "description": "SCI-FAC-GATEWAY",
+          "commands": [
+            "interface Vlan31",
+            " description SCI-FAC-GATEWAY",
+            " ip address 10.3.31.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-vlan32",
+          "name": "interface-vlan32",
+          "description": "SCI-WIFI-GATEWAY",
+          "commands": [
+            "interface Vlan32",
+            " description SCI-WIFI-GATEWAY",
+            " ip address 10.3.32.1 255.255.255.0",
+            " ip access-group RESTRICT-USERS in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-vlan39",
+          "name": "interface-vlan39",
+          "description": "SCI-MGMT-GATEWAY",
+          "commands": [
+            "interface Vlan39",
+            " description SCI-MGMT-GATEWAY",
+            " ip address 10.3.39.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-gi1-0-3",
+          "name": "interface-gigabitethernet1/0/3",
+          "description": "Trunk to SCI-ASW1",
+          "commands": [
+            "interface GigabitEthernet1/0/3",
+            " description TRUNK-TO-SCI-ASW1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 30,32,39",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-gi1-0-4",
+          "name": "interface-gigabitethernet1/0/4",
+          "description": "Trunk to SCI-ASW2",
+          "commands": [
+            "interface GigabitEthernet1/0/4",
+            " description TRUNK-TO-SCI-ASW2",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 31,39",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-ospf",
+          "name": "ospf",
+          "description": "Single-area OSPF.",
+          "commands": [
+            "router ospf 1",
+            " router-id 6.6.6.6",
+            " network 10.0.0.0 0.255.255.255 area 0",
+            " passive-interface Vlan30",
+            " passive-interface Vlan31",
+            " passive-interface Vlan32",
+            " passive-interface Vlan39",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-dsw-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show ip ospf neighbor",
+          "purpose": "Verify OSPF adjacencies."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify learned routes and default route."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        },
+        {
+          "command": "show access-lists",
+          "purpose": "Verify ACL match counters."
+        }
+      ],
+      "notes": [
+        "Science distribution switch: SVIs and OSPF.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-sci-asw1",
+      "deviceId": "device-sci-asw1",
+      "deviceName": "SCI-ASW1",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname SCI-ASW1\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 30\n name SCI-LAB\nexit\nvlan 32\n name SCI-WIFI\nexit\nvlan 39\n name SCI-MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TRUNK-TO-SCI-DSW\n switchport mode trunk\n switchport trunk allowed vlan 30,32,39\n no shutdown\nexit\n\ninterface Vlan39\n description MANAGEMENT-SVI\n ip address 10.3.39.11 255.255.255.0\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description ACCESS-PORT-TO-SCI-PC1-(VLAN-30)\n switchport mode access\n switchport access vlan 30\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description ACCESS-PORT-TO-SCI-PC2-(VLAN-30)\n switchport mode access\n switchport access vlan 30\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description ACCESS-PORT-TO-SCI-AP1-(VLAN-32)\n switchport mode access\n switchport access vlan 32\n spanning-tree portfast\n spanning-tree bpduguard enable\n no shutdown\nexit\n\nip default-gateway 10.3.39.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "sci-asw1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname SCI-ASW1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "sci-asw1-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "sci-asw1-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 30",
+            " name SCI-LAB",
+            "exit",
+            "vlan 32",
+            " name SCI-WIFI",
+            "exit",
+            "vlan 39",
+            " name SCI-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw1-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Trunk to SCI-DSW",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TRUNK-TO-SCI-DSW",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 30,32,39",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw1-vlan39",
+          "name": "interface-vlan39",
+          "description": "Management SVI",
+          "commands": [
+            "interface Vlan39",
+            " description MANAGEMENT-SVI",
+            " ip address 10.3.39.11 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw1-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port to SCI-PC1 (VLAN 30)",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description ACCESS-PORT-TO-SCI-PC1-(VLAN-30)",
+            " switchport mode access",
+            " switchport access vlan 30",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw1-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port to SCI-PC2 (VLAN 30)",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description ACCESS-PORT-TO-SCI-PC2-(VLAN-30)",
+            " switchport mode access",
+            " switchport access vlan 30",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw1-fa0-3",
+          "name": "interface-fastethernet0/3",
+          "description": "Access port to SCI-AP1 (VLAN 32)",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description ACCESS-PORT-TO-SCI-AP1-(VLAN-32)",
+            " switchport mode access",
+            " switchport access vlan 32",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw1-gw",
+          "name": "default-gateway",
+          "description": "Gateway for management traffic.",
+          "commands": [
+            "ip default-gateway 10.3.39.1"
+          ]
+        },
+        {
+          "id": "sci-asw1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Science access switch 1.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-sci-asw2",
+      "deviceId": "device-sci-asw2",
+      "deviceName": "SCI-ASW2",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname SCI-ASW2\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 31\n name SCI-FAC\nexit\nvlan 39\n name SCI-MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TRUNK-TO-SCI-DSW\n switchport mode trunk\n switchport trunk allowed vlan 31,39\n no shutdown\nexit\n\ninterface Vlan39\n description MANAGEMENT-SVI\n ip address 10.3.39.12 255.255.255.0\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description ACCESS-PORT-TO-SCI-PC3-(VLAN-31)\n switchport mode access\n switchport access vlan 31\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description ACCESS-PORT-TO-SCI-PC4-(VLAN-31)\n switchport mode access\n switchport access vlan 31\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\nip default-gateway 10.3.39.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "sci-asw2-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname SCI-ASW2",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "sci-asw2-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "sci-asw2-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 31",
+            " name SCI-FAC",
+            "exit",
+            "vlan 39",
+            " name SCI-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw2-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Trunk to SCI-DSW",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TRUNK-TO-SCI-DSW",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 31,39",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw2-vlan39",
+          "name": "interface-vlan39",
+          "description": "Management SVI",
+          "commands": [
+            "interface Vlan39",
+            " description MANAGEMENT-SVI",
+            " ip address 10.3.39.12 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw2-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port to SCI-PC3 (VLAN 31)",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description ACCESS-PORT-TO-SCI-PC3-(VLAN-31)",
+            " switchport mode access",
+            " switchport access vlan 31",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw2-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port to SCI-PC4 (VLAN 31)",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description ACCESS-PORT-TO-SCI-PC4-(VLAN-31)",
+            " switchport mode access",
+            " switchport access vlan 31",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "sci-asw2-gw",
+          "name": "default-gateway",
+          "description": "Gateway for management traffic.",
+          "commands": [
+            "ip default-gateway 10.3.39.1"
+          ]
+        },
+        {
+          "id": "sci-asw2-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Science access switch 2.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-lib-dsw",
+      "deviceId": "device-lib-dsw",
+      "deviceName": "LIB-DSW",
+      "deviceType": "multilayer-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "3650-24PS",
+      "packetTracerModel": "3650-24PS",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname LIB-DSW\nno ip domain-lookup\n\nip routing\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 40\n name LIB-PUBLIC\nexit\nvlan 41\n name LIB-STAFF\nexit\nvlan 42\n name LIB-WIFI\nexit\nvlan 49\n name LIB-MGMT\nexit\n\nip access-list extended RESTRICT-USERS\n deny ip any 10.1.0.0 0.0.255.255\n deny ip any 10.2.29.0 0.0.0.255\n deny ip any 10.3.39.0 0.0.0.255\n deny ip any 10.4.49.0 0.0.0.255\n deny ip any 10.5.59.0 0.0.0.255\n permit ip any any\nexit\n\ninterface GigabitEthernet1/0/1\n description ROUTED-LINK-TO-CORE-SW1\n no switchport\n ip address 10.255.0.38 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/2\n description ROUTED-LINK-TO-CORE-SW2\n no switchport\n ip address 10.255.0.42 255.255.255.252\n no shutdown\nexit\n\ninterface Vlan40\n description LIB-PUBLIC-GATEWAY\n ip address 10.4.40.1 255.255.255.0\n ip access-group RESTRICT-USERS in\n no shutdown\nexit\n\ninterface Vlan41\n description LIB-STAFF-GATEWAY\n ip address 10.4.41.1 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan42\n description LIB-WIFI-GATEWAY\n ip address 10.4.42.1 255.255.255.0\n ip access-group RESTRICT-USERS in\n no shutdown\nexit\n\ninterface Vlan49\n description LIB-MGMT-GATEWAY\n ip address 10.4.49.1 255.255.255.0\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/3\n description TRUNK-TO-LIB-ASW1\n switchport mode trunk\n switchport trunk allowed vlan 40,42,49\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/4\n description TRUNK-TO-LIB-ASW2\n switchport mode trunk\n switchport trunk allowed vlan 41,49\n no shutdown\nexit\n\nrouter ospf 1\n router-id 7.7.7.7\n network 10.0.0.0 0.255.255.255 area 0\n passive-interface Vlan40\n passive-interface Vlan41\n passive-interface Vlan42\n passive-interface Vlan49\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "lib-dsw-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname LIB-DSW",
+            "no ip domain-lookup",
+            "",
+            "ip routing"
+          ]
+        },
+        {
+          "id": "lib-dsw-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "lib-dsw-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 40",
+            " name LIB-PUBLIC",
+            "exit",
+            "vlan 41",
+            " name LIB-STAFF",
+            "exit",
+            "vlan 42",
+            " name LIB-WIFI",
+            "exit",
+            "vlan 49",
+            " name LIB-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-acl",
+          "name": "acl",
+          "description": "Block student, public and wireless VLANs from admin and management subnets.",
+          "commands": [
+            "ip access-list extended RESTRICT-USERS",
+            " deny ip any 10.1.0.0 0.0.255.255",
+            " deny ip any 10.2.29.0 0.0.0.255",
+            " deny ip any 10.3.39.0 0.0.0.255",
+            " deny ip any 10.4.49.0 0.0.0.255",
+            " deny ip any 10.5.59.0 0.0.0.255",
+            " permit ip any any",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-gi1-0-1",
+          "name": "interface-gigabitethernet1/0/1",
+          "description": "Routed link to CORE-SW1",
+          "commands": [
+            "interface GigabitEthernet1/0/1",
+            " description ROUTED-LINK-TO-CORE-SW1",
+            " no switchport",
+            " ip address 10.255.0.38 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-gi1-0-2",
+          "name": "interface-gigabitethernet1/0/2",
+          "description": "Routed link to CORE-SW2",
+          "commands": [
+            "interface GigabitEthernet1/0/2",
+            " description ROUTED-LINK-TO-CORE-SW2",
+            " no switchport",
+            " ip address 10.255.0.42 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-vlan40",
+          "name": "interface-vlan40",
+          "description": "LIB-PUBLIC-GATEWAY",
+          "commands": [
+            "interface Vlan40",
+            " description LIB-PUBLIC-GATEWAY",
+            " ip address 10.4.40.1 255.255.255.0",
+            " ip access-group RESTRICT-USERS in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-vlan41",
+          "name": "interface-vlan41",
+          "description": "LIB-STAFF-GATEWAY",
+          "commands": [
+            "interface Vlan41",
+            " description LIB-STAFF-GATEWAY",
+            " ip address 10.4.41.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-vlan42",
+          "name": "interface-vlan42",
+          "description": "LIB-WIFI-GATEWAY",
+          "commands": [
+            "interface Vlan42",
+            " description LIB-WIFI-GATEWAY",
+            " ip address 10.4.42.1 255.255.255.0",
+            " ip access-group RESTRICT-USERS in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-vlan49",
+          "name": "interface-vlan49",
+          "description": "LIB-MGMT-GATEWAY",
+          "commands": [
+            "interface Vlan49",
+            " description LIB-MGMT-GATEWAY",
+            " ip address 10.4.49.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-gi1-0-3",
+          "name": "interface-gigabitethernet1/0/3",
+          "description": "Trunk to LIB-ASW1",
+          "commands": [
+            "interface GigabitEthernet1/0/3",
+            " description TRUNK-TO-LIB-ASW1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 40,42,49",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-gi1-0-4",
+          "name": "interface-gigabitethernet1/0/4",
+          "description": "Trunk to LIB-ASW2",
+          "commands": [
+            "interface GigabitEthernet1/0/4",
+            " description TRUNK-TO-LIB-ASW2",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 41,49",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-ospf",
+          "name": "ospf",
+          "description": "Single-area OSPF.",
+          "commands": [
+            "router ospf 1",
+            " router-id 7.7.7.7",
+            " network 10.0.0.0 0.255.255.255 area 0",
+            " passive-interface Vlan40",
+            " passive-interface Vlan41",
+            " passive-interface Vlan42",
+            " passive-interface Vlan49",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-dsw-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show ip ospf neighbor",
+          "purpose": "Verify OSPF adjacencies."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify learned routes and default route."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        },
+        {
+          "command": "show access-lists",
+          "purpose": "Verify ACL match counters."
+        }
+      ],
+      "notes": [
+        "Library distribution switch: SVIs and OSPF.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-lib-asw1",
+      "deviceId": "device-lib-asw1",
+      "deviceName": "LIB-ASW1",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname LIB-ASW1\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 40\n name LIB-PUBLIC\nexit\nvlan 42\n name LIB-WIFI\nexit\nvlan 49\n name LIB-MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TRUNK-TO-LIB-DSW\n switchport mode trunk\n switchport trunk allowed vlan 40,42,49\n no shutdown\nexit\n\ninterface Vlan49\n description MANAGEMENT-SVI\n ip address 10.4.49.11 255.255.255.0\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description ACCESS-PORT-TO-LIB-PC1-(VLAN-40)\n switchport mode access\n switchport access vlan 40\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description ACCESS-PORT-TO-LIB-PC2-(VLAN-40)\n switchport mode access\n switchport access vlan 40\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description ACCESS-PORT-TO-LIB-AP1-(VLAN-42)\n switchport mode access\n switchport access vlan 42\n spanning-tree portfast\n spanning-tree bpduguard enable\n no shutdown\nexit\n\nip default-gateway 10.4.49.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "lib-asw1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname LIB-ASW1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "lib-asw1-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "lib-asw1-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 40",
+            " name LIB-PUBLIC",
+            "exit",
+            "vlan 42",
+            " name LIB-WIFI",
+            "exit",
+            "vlan 49",
+            " name LIB-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw1-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Trunk to LIB-DSW",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TRUNK-TO-LIB-DSW",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 40,42,49",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw1-vlan49",
+          "name": "interface-vlan49",
+          "description": "Management SVI",
+          "commands": [
+            "interface Vlan49",
+            " description MANAGEMENT-SVI",
+            " ip address 10.4.49.11 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw1-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port to LIB-PC1 (VLAN 40)",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description ACCESS-PORT-TO-LIB-PC1-(VLAN-40)",
+            " switchport mode access",
+            " switchport access vlan 40",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw1-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port to LIB-PC2 (VLAN 40)",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description ACCESS-PORT-TO-LIB-PC2-(VLAN-40)",
+            " switchport mode access",
+            " switchport access vlan 40",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw1-fa0-3",
+          "name": "interface-fastethernet0/3",
+          "description": "Access port to LIB-AP1 (VLAN 42)",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description ACCESS-PORT-TO-LIB-AP1-(VLAN-42)",
+            " switchport mode access",
+            " switchport access vlan 42",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw1-gw",
+          "name": "default-gateway",
+          "description": "Gateway for management traffic.",
+          "commands": [
+            "ip default-gateway 10.4.49.1"
+          ]
+        },
+        {
+          "id": "lib-asw1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Library access switch 1.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-lib-asw2",
+      "deviceId": "device-lib-asw2",
+      "deviceName": "LIB-ASW2",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname LIB-ASW2\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 41\n name LIB-STAFF\nexit\nvlan 49\n name LIB-MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TRUNK-TO-LIB-DSW\n switchport mode trunk\n switchport trunk allowed vlan 41,49\n no shutdown\nexit\n\ninterface Vlan49\n description MANAGEMENT-SVI\n ip address 10.4.49.12 255.255.255.0\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description ACCESS-PORT-TO-LIB-PC3-(VLAN-41)\n switchport mode access\n switchport access vlan 41\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description ACCESS-PORT-TO-LIB-PC4-(VLAN-41)\n switchport mode access\n switchport access vlan 41\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description ACCESS-PORT-TO-LIB-PRN1-(VLAN-41)\n switchport mode access\n switchport access vlan 41\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\nip default-gateway 10.4.49.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "lib-asw2-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname LIB-ASW2",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "lib-asw2-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "lib-asw2-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 41",
+            " name LIB-STAFF",
+            "exit",
+            "vlan 49",
+            " name LIB-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw2-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Trunk to LIB-DSW",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TRUNK-TO-LIB-DSW",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 41,49",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw2-vlan49",
+          "name": "interface-vlan49",
+          "description": "Management SVI",
+          "commands": [
+            "interface Vlan49",
+            " description MANAGEMENT-SVI",
+            " ip address 10.4.49.12 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw2-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port to LIB-PC3 (VLAN 41)",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description ACCESS-PORT-TO-LIB-PC3-(VLAN-41)",
+            " switchport mode access",
+            " switchport access vlan 41",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw2-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port to LIB-PC4 (VLAN 41)",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description ACCESS-PORT-TO-LIB-PC4-(VLAN-41)",
+            " switchport mode access",
+            " switchport access vlan 41",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw2-fa0-3",
+          "name": "interface-fastethernet0/3",
+          "description": "Access port to LIB-PRN1 (VLAN 41)",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description ACCESS-PORT-TO-LIB-PRN1-(VLAN-41)",
+            " switchport mode access",
+            " switchport access vlan 41",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "lib-asw2-gw",
+          "name": "default-gateway",
+          "description": "Gateway for management traffic.",
+          "commands": [
+            "ip default-gateway 10.4.49.1"
+          ]
+        },
+        {
+          "id": "lib-asw2-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Library access switch 2.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-dorm-dsw",
+      "deviceId": "device-dorm-dsw",
+      "deviceName": "DORM-DSW",
+      "deviceType": "multilayer-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "3650-24PS",
+      "packetTracerModel": "3650-24PS",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname DORM-DSW\nno ip domain-lookup\n\nip routing\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 50\n name DORM-A\nexit\nvlan 51\n name DORM-B\nexit\nvlan 52\n name DORM-WIFI\nexit\nvlan 59\n name DORM-MGMT\nexit\n\nip access-list extended RESTRICT-USERS\n deny ip any 10.1.0.0 0.0.255.255\n deny ip any 10.2.29.0 0.0.0.255\n deny ip any 10.3.39.0 0.0.0.255\n deny ip any 10.4.49.0 0.0.0.255\n deny ip any 10.5.59.0 0.0.0.255\n permit ip any any\nexit\n\ninterface GigabitEthernet1/0/1\n description ROUTED-LINK-TO-CORE-SW1\n no switchport\n ip address 10.255.0.46 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/2\n description ROUTED-LINK-TO-CORE-SW2\n no switchport\n ip address 10.255.0.50 255.255.255.252\n no shutdown\nexit\n\ninterface Vlan50\n description DORM-A-GATEWAY\n ip address 10.5.50.1 255.255.255.0\n ip access-group RESTRICT-USERS in\n no shutdown\nexit\n\ninterface Vlan51\n description DORM-B-GATEWAY\n ip address 10.5.51.1 255.255.255.0\n ip access-group RESTRICT-USERS in\n no shutdown\nexit\n\ninterface Vlan52\n description DORM-WIFI-GATEWAY\n ip address 10.5.52.1 255.255.255.0\n ip access-group RESTRICT-USERS in\n no shutdown\nexit\n\ninterface Vlan59\n description DORM-MGMT-GATEWAY\n ip address 10.5.59.1 255.255.255.0\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/3\n description TRUNK-TO-DORM-ASW1\n switchport mode trunk\n switchport trunk allowed vlan 50,52,59\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/4\n description TRUNK-TO-DORM-ASW2\n switchport mode trunk\n switchport trunk allowed vlan 51,59\n no shutdown\nexit\n\nrouter ospf 1\n router-id 8.8.8.8\n network 10.0.0.0 0.255.255.255 area 0\n passive-interface Vlan50\n passive-interface Vlan51\n passive-interface Vlan52\n passive-interface Vlan59\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "dorm-dsw-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname DORM-DSW",
+            "no ip domain-lookup",
+            "",
+            "ip routing"
+          ]
+        },
+        {
+          "id": "dorm-dsw-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "dorm-dsw-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 50",
+            " name DORM-A",
+            "exit",
+            "vlan 51",
+            " name DORM-B",
+            "exit",
+            "vlan 52",
+            " name DORM-WIFI",
+            "exit",
+            "vlan 59",
+            " name DORM-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-acl",
+          "name": "acl",
+          "description": "Block student, public and wireless VLANs from admin and management subnets.",
+          "commands": [
+            "ip access-list extended RESTRICT-USERS",
+            " deny ip any 10.1.0.0 0.0.255.255",
+            " deny ip any 10.2.29.0 0.0.0.255",
+            " deny ip any 10.3.39.0 0.0.0.255",
+            " deny ip any 10.4.49.0 0.0.0.255",
+            " deny ip any 10.5.59.0 0.0.0.255",
+            " permit ip any any",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-gi1-0-1",
+          "name": "interface-gigabitethernet1/0/1",
+          "description": "Routed link to CORE-SW1",
+          "commands": [
+            "interface GigabitEthernet1/0/1",
+            " description ROUTED-LINK-TO-CORE-SW1",
+            " no switchport",
+            " ip address 10.255.0.46 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-gi1-0-2",
+          "name": "interface-gigabitethernet1/0/2",
+          "description": "Routed link to CORE-SW2",
+          "commands": [
+            "interface GigabitEthernet1/0/2",
+            " description ROUTED-LINK-TO-CORE-SW2",
+            " no switchport",
+            " ip address 10.255.0.50 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-vlan50",
+          "name": "interface-vlan50",
+          "description": "DORM-A-GATEWAY",
+          "commands": [
+            "interface Vlan50",
+            " description DORM-A-GATEWAY",
+            " ip address 10.5.50.1 255.255.255.0",
+            " ip access-group RESTRICT-USERS in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-vlan51",
+          "name": "interface-vlan51",
+          "description": "DORM-B-GATEWAY",
+          "commands": [
+            "interface Vlan51",
+            " description DORM-B-GATEWAY",
+            " ip address 10.5.51.1 255.255.255.0",
+            " ip access-group RESTRICT-USERS in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-vlan52",
+          "name": "interface-vlan52",
+          "description": "DORM-WIFI-GATEWAY",
+          "commands": [
+            "interface Vlan52",
+            " description DORM-WIFI-GATEWAY",
+            " ip address 10.5.52.1 255.255.255.0",
+            " ip access-group RESTRICT-USERS in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-vlan59",
+          "name": "interface-vlan59",
+          "description": "DORM-MGMT-GATEWAY",
+          "commands": [
+            "interface Vlan59",
+            " description DORM-MGMT-GATEWAY",
+            " ip address 10.5.59.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-gi1-0-3",
+          "name": "interface-gigabitethernet1/0/3",
+          "description": "Trunk to DORM-ASW1",
+          "commands": [
+            "interface GigabitEthernet1/0/3",
+            " description TRUNK-TO-DORM-ASW1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 50,52,59",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-gi1-0-4",
+          "name": "interface-gigabitethernet1/0/4",
+          "description": "Trunk to DORM-ASW2",
+          "commands": [
+            "interface GigabitEthernet1/0/4",
+            " description TRUNK-TO-DORM-ASW2",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 51,59",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-ospf",
+          "name": "ospf",
+          "description": "Single-area OSPF.",
+          "commands": [
+            "router ospf 1",
+            " router-id 8.8.8.8",
+            " network 10.0.0.0 0.255.255.255 area 0",
+            " passive-interface Vlan50",
+            " passive-interface Vlan51",
+            " passive-interface Vlan52",
+            " passive-interface Vlan59",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-dsw-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show ip ospf neighbor",
+          "purpose": "Verify OSPF adjacencies."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify learned routes and default route."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        },
+        {
+          "command": "show access-lists",
+          "purpose": "Verify ACL match counters."
+        }
+      ],
+      "notes": [
+        "Student Dormitory distribution switch: SVIs and OSPF.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-dorm-asw1",
+      "deviceId": "device-dorm-asw1",
+      "deviceName": "DORM-ASW1",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname DORM-ASW1\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 50\n name DORM-A\nexit\nvlan 52\n name DORM-WIFI\nexit\nvlan 59\n name DORM-MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TRUNK-TO-DORM-DSW\n switchport mode trunk\n switchport trunk allowed vlan 50,52,59\n no shutdown\nexit\n\ninterface Vlan59\n description MANAGEMENT-SVI\n ip address 10.5.59.11 255.255.255.0\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description ACCESS-PORT-TO-DORM-PC1-(VLAN-50)\n switchport mode access\n switchport access vlan 50\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description ACCESS-PORT-TO-DORM-PC2-(VLAN-50)\n switchport mode access\n switchport access vlan 50\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description ACCESS-PORT-TO-DORM-AP1-(VLAN-52)\n switchport mode access\n switchport access vlan 52\n spanning-tree portfast\n spanning-tree bpduguard enable\n no shutdown\nexit\n\nip default-gateway 10.5.59.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "dorm-asw1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname DORM-ASW1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "dorm-asw1-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "dorm-asw1-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 50",
+            " name DORM-A",
+            "exit",
+            "vlan 52",
+            " name DORM-WIFI",
+            "exit",
+            "vlan 59",
+            " name DORM-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw1-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Trunk to DORM-DSW",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TRUNK-TO-DORM-DSW",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 50,52,59",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw1-vlan59",
+          "name": "interface-vlan59",
+          "description": "Management SVI",
+          "commands": [
+            "interface Vlan59",
+            " description MANAGEMENT-SVI",
+            " ip address 10.5.59.11 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw1-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port to DORM-PC1 (VLAN 50)",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description ACCESS-PORT-TO-DORM-PC1-(VLAN-50)",
+            " switchport mode access",
+            " switchport access vlan 50",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw1-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port to DORM-PC2 (VLAN 50)",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description ACCESS-PORT-TO-DORM-PC2-(VLAN-50)",
+            " switchport mode access",
+            " switchport access vlan 50",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw1-fa0-3",
+          "name": "interface-fastethernet0/3",
+          "description": "Access port to DORM-AP1 (VLAN 52)",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description ACCESS-PORT-TO-DORM-AP1-(VLAN-52)",
+            " switchport mode access",
+            " switchport access vlan 52",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw1-gw",
+          "name": "default-gateway",
+          "description": "Gateway for management traffic.",
+          "commands": [
+            "ip default-gateway 10.5.59.1"
+          ]
+        },
+        {
+          "id": "dorm-asw1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Student Dormitory access switch 1.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-dorm-asw2",
+      "deviceId": "device-dorm-asw2",
+      "deviceName": "DORM-ASW2",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname DORM-ASW2\nno ip domain-lookup\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 51\n name DORM-B\nexit\nvlan 59\n name DORM-MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TRUNK-TO-DORM-DSW\n switchport mode trunk\n switchport trunk allowed vlan 51,59\n no shutdown\nexit\n\ninterface Vlan59\n description MANAGEMENT-SVI\n ip address 10.5.59.12 255.255.255.0\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description ACCESS-PORT-TO-DORM-PC3-(VLAN-51)\n switchport mode access\n switchport access vlan 51\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description ACCESS-PORT-TO-DORM-PC4-(VLAN-51)\n switchport mode access\n switchport access vlan 51\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security\n switchport port-security maximum 2\n switchport port-security mac-address sticky\n switchport port-security violation restrict\n no shutdown\nexit\n\nip default-gateway 10.5.59.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "dorm-asw2-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname DORM-ASW2",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "dorm-asw2-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "dorm-asw2-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 51",
+            " name DORM-B",
+            "exit",
+            "vlan 59",
+            " name DORM-MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw2-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Trunk to DORM-DSW",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TRUNK-TO-DORM-DSW",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 51,59",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw2-vlan59",
+          "name": "interface-vlan59",
+          "description": "Management SVI",
+          "commands": [
+            "interface Vlan59",
+            " description MANAGEMENT-SVI",
+            " ip address 10.5.59.12 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw2-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port to DORM-PC3 (VLAN 51)",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description ACCESS-PORT-TO-DORM-PC3-(VLAN-51)",
+            " switchport mode access",
+            " switchport access vlan 51",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw2-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port to DORM-PC4 (VLAN 51)",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description ACCESS-PORT-TO-DORM-PC4-(VLAN-51)",
+            " switchport mode access",
+            " switchport access vlan 51",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " switchport port-security",
+            " switchport port-security maximum 2",
+            " switchport port-security mac-address sticky",
+            " switchport port-security violation restrict",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dorm-asw2-gw",
+          "name": "default-gateway",
+          "description": "Gateway for management traffic.",
+          "commands": [
+            "ip default-gateway 10.5.59.1"
+          ]
+        },
+        {
+          "id": "dorm-asw2-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Student Dormitory access switch 2.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    },
+    {
+      "id": "cli-device-dc-dsw",
+      "deviceId": "device-dc-dsw",
+      "deviceName": "DC-DSW",
+      "deviceType": "multilayer-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "3650-24PS",
+      "packetTracerModel": "3650-24PS",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname DC-DSW\nno ip domain-lookup\n\nip routing\n\nservice password-encryption\nenable secret ChangeMe-Enable1\nusername netadmin secret ChangeMe-Admin1\nip domain-name university.local\ncrypto key generate rsa general-keys modulus 1024\nip ssh version 2\nline vty 0 4\n login local\n transport input ssh\nexit\nlogging host 10.100.100.14\nntp server 10.100.100.14\n\nvlan 100\n name SERVERS\nexit\n\ninterface GigabitEthernet1/0/1\n description ROUTED-LINK-TO-CORE-SW1\n no switchport\n ip address 10.255.0.54 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/2\n description ROUTED-LINK-TO-CORE-SW2\n no switchport\n ip address 10.255.0.58 255.255.255.252\n no shutdown\nexit\n\ninterface Vlan100\n description SERVERS-GATEWAY\n ip address 10.100.100.1 255.255.255.0\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/3\n description ACCESS-PORT-TO-DNS-SRV\n switchport mode access\n switchport access vlan 100\n spanning-tree portfast\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/4\n description ACCESS-PORT-TO-WEB-SRV\n switchport mode access\n switchport access vlan 100\n spanning-tree portfast\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/5\n description ACCESS-PORT-TO-MAIL-SRV\n switchport mode access\n switchport access vlan 100\n spanning-tree portfast\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/6\n description ACCESS-PORT-TO-FILE-SRV\n switchport mode access\n switchport access vlan 100\n spanning-tree portfast\n no shutdown\nexit\n\ninterface GigabitEthernet1/0/7\n description ACCESS-PORT-TO-LOG-SRV\n switchport mode access\n switchport access vlan 100\n spanning-tree portfast\n no shutdown\nexit\n\nrouter ospf 1\n router-id 9.9.9.9\n network 10.0.0.0 0.255.255.255 area 0\n passive-interface Vlan100\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "dc-dsw-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname DC-DSW",
+            "no ip domain-lookup",
+            "",
+            "ip routing"
+          ]
+        },
+        {
+          "id": "dc-dsw-mgmt",
+          "name": "management",
+          "description": "SSH, local login, syslog and NTP.",
+          "commands": [
+            "service password-encryption",
+            "enable secret ChangeMe-Enable1",
+            "username netadmin secret ChangeMe-Admin1",
+            "ip domain-name university.local",
+            "crypto key generate rsa general-keys modulus 1024",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            "exit",
+            "logging host 10.100.100.14",
+            "ntp server 10.100.100.14"
+          ]
+        },
+        {
+          "id": "dc-dsw-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 100",
+            " name SERVERS",
+            "exit"
+          ]
+        },
+        {
+          "id": "dc-dsw-gi1-0-1",
+          "name": "interface-gigabitethernet1/0/1",
+          "description": "Routed link to CORE-SW1",
+          "commands": [
+            "interface GigabitEthernet1/0/1",
+            " description ROUTED-LINK-TO-CORE-SW1",
+            " no switchport",
+            " ip address 10.255.0.54 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dc-dsw-gi1-0-2",
+          "name": "interface-gigabitethernet1/0/2",
+          "description": "Routed link to CORE-SW2",
+          "commands": [
+            "interface GigabitEthernet1/0/2",
+            " description ROUTED-LINK-TO-CORE-SW2",
+            " no switchport",
+            " ip address 10.255.0.58 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dc-dsw-vlan100",
+          "name": "interface-vlan100",
+          "description": "SERVERS-GATEWAY",
+          "commands": [
+            "interface Vlan100",
+            " description SERVERS-GATEWAY",
+            " ip address 10.100.100.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dc-dsw-gi1-0-3",
+          "name": "interface-gigabitethernet1/0/3",
+          "description": "Access port to DNS-SRV",
+          "commands": [
+            "interface GigabitEthernet1/0/3",
+            " description ACCESS-PORT-TO-DNS-SRV",
+            " switchport mode access",
+            " switchport access vlan 100",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dc-dsw-gi1-0-4",
+          "name": "interface-gigabitethernet1/0/4",
+          "description": "Access port to WEB-SRV",
+          "commands": [
+            "interface GigabitEthernet1/0/4",
+            " description ACCESS-PORT-TO-WEB-SRV",
+            " switchport mode access",
+            " switchport access vlan 100",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dc-dsw-gi1-0-5",
+          "name": "interface-gigabitethernet1/0/5",
+          "description": "Access port to MAIL-SRV",
+          "commands": [
+            "interface GigabitEthernet1/0/5",
+            " description ACCESS-PORT-TO-MAIL-SRV",
+            " switchport mode access",
+            " switchport access vlan 100",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dc-dsw-gi1-0-6",
+          "name": "interface-gigabitethernet1/0/6",
+          "description": "Access port to FILE-SRV",
+          "commands": [
+            "interface GigabitEthernet1/0/6",
+            " description ACCESS-PORT-TO-FILE-SRV",
+            " switchport mode access",
+            " switchport access vlan 100",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dc-dsw-gi1-0-7",
+          "name": "interface-gigabitethernet1/0/7",
+          "description": "Access port to LOG-SRV",
+          "commands": [
+            "interface GigabitEthernet1/0/7",
+            " description ACCESS-PORT-TO-LOG-SRV",
+            " switchport mode access",
+            " switchport access vlan 100",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "dc-dsw-ospf",
+          "name": "ospf",
+          "description": "Single-area OSPF.",
+          "commands": [
+            "router ospf 1",
+            " router-id 9.9.9.9",
+            " network 10.0.0.0 0.255.255.255 area 0",
+            " passive-interface Vlan100",
+            "exit"
+          ]
+        },
+        {
+          "id": "dc-dsw-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and addresses."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the configuration."
+        },
+        {
+          "command": "show ip ospf neighbor",
+          "purpose": "Verify OSPF adjacencies."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify learned routes and default route."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify trunks."
+        }
+      ],
+      "notes": [
+        "Data center switch and server gateway.",
+        "Replace the ChangeMe lab passwords before any real use."
+      ]
+    }
+  ],
+  "endpointConfigs": [
+    {
+      "id": "epcfg-device-adm-pc1",
+      "deviceId": "device-adm-pc1",
+      "deviceName": "ADM-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.1.10.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.1.10.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-adm-pc2",
+      "deviceId": "device-adm-pc2",
+      "deviceName": "ADM-PC2",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.1.10.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.1.10.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-adm-pc3",
+      "deviceId": "device-adm-pc3",
+      "deviceName": "ADM-PC3",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.1.11.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.1.11.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-adm-pc4",
+      "deviceId": "device-adm-pc4",
+      "deviceName": "ADM-PC4",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.1.11.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.1.11.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-adm-prn1",
+      "deviceId": "device-adm-prn1",
+      "deviceName": "ADM-PRN1",
+      "deviceType": "printer",
+      "vendor": "Generic",
+      "hardwareModel": "Printer-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Config > FastEthernet0 / Settings",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.1.11.50",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.1.11.1"
+      },
+      "commandPrompt": [],
+      "notes": [
+        "Printer-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-eng-pc1",
+      "deviceId": "device-eng-pc1",
+      "deviceName": "ENG-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.2.20.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.2.20.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-eng-pc2",
+      "deviceId": "device-eng-pc2",
+      "deviceName": "ENG-PC2",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.2.20.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.2.20.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-eng-pc3",
+      "deviceId": "device-eng-pc3",
+      "deviceName": "ENG-PC3",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.2.21.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.2.21.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-eng-pc4",
+      "deviceId": "device-eng-pc4",
+      "deviceName": "ENG-PC4",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.2.21.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.2.21.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-sci-pc1",
+      "deviceId": "device-sci-pc1",
+      "deviceName": "SCI-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.3.30.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.3.30.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-sci-pc2",
+      "deviceId": "device-sci-pc2",
+      "deviceName": "SCI-PC2",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.3.30.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.3.30.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-sci-pc3",
+      "deviceId": "device-sci-pc3",
+      "deviceName": "SCI-PC3",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.3.31.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.3.31.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-sci-pc4",
+      "deviceId": "device-sci-pc4",
+      "deviceName": "SCI-PC4",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.3.31.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.3.31.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-lib-pc1",
+      "deviceId": "device-lib-pc1",
+      "deviceName": "LIB-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.4.40.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.4.40.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-lib-pc2",
+      "deviceId": "device-lib-pc2",
+      "deviceName": "LIB-PC2",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.4.40.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.4.40.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-lib-pc3",
+      "deviceId": "device-lib-pc3",
+      "deviceName": "LIB-PC3",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.4.41.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.4.41.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-lib-pc4",
+      "deviceId": "device-lib-pc4",
+      "deviceName": "LIB-PC4",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.4.41.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.4.41.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-lib-prn1",
+      "deviceId": "device-lib-prn1",
+      "deviceName": "LIB-PRN1",
+      "deviceType": "printer",
+      "vendor": "Generic",
+      "hardwareModel": "Printer-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Config > FastEthernet0 / Settings",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.4.41.50",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.4.41.1"
+      },
+      "commandPrompt": [],
+      "notes": [
+        "Printer-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-dorm-pc1",
+      "deviceId": "device-dorm-pc1",
+      "deviceName": "DORM-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.5.50.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.5.50.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-dorm-pc2",
+      "deviceId": "device-dorm-pc2",
+      "deviceName": "DORM-PC2",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.5.50.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.5.50.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-dorm-pc3",
+      "deviceId": "device-dorm-pc3",
+      "deviceName": "DORM-PC3",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.5.51.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.5.51.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-dorm-pc4",
+      "deviceId": "device-dorm-pc4",
+      "deviceName": "DORM-PC4",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.5.51.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.5.51.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.100.100.11",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.100.100.11",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-dns-srv",
+      "deviceId": "device-dns-srv",
+      "deviceName": "DNS-SRV",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.100.100.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.100.100.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.1.10.10",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.1.10.10",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-web-srv",
+      "deviceId": "device-web-srv",
+      "deviceName": "WEB-SRV",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.100.100.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.100.100.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.1.10.10",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.1.10.10",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-mail-srv",
+      "deviceId": "device-mail-srv",
+      "deviceName": "MAIL-SRV",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.100.100.12",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.100.100.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.1.10.10",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.1.10.10",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-file-srv",
+      "deviceId": "device-file-srv",
+      "deviceName": "FILE-SRV",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.100.100.13",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.100.100.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.1.10.10",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.1.10.10",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint and does not run Cisco IOS."
+      ]
+    },
+    {
+      "id": "epcfg-device-log-srv",
+      "deviceId": "device-log-srv",
+      "deviceName": "LOG-SRV",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "10.100.100.14",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "10.100.100.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the IP configuration."
+        },
+        {
+          "command": "ping 10.1.10.10",
+          "purpose": "Test cross-network connectivity."
+        },
+        {
+          "command": "tracert 10.1.10.10",
+          "purpose": "Trace the routed path."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint and does not run Cisco IOS."
+      ]
+    }
+  ]
+}

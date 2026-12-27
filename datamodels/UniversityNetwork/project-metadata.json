@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.1.0",
+  "project": {
+    "id": "proj-university-campus-network-001",
+    "name": "University Campus Network",
+    "description": "52 devices and 58 links: ISP and edge router, dual core, 5 building distribution switches, 10 access switches and a data center. OSPF area 0, per-building VLANs, ACLs, NAT, SSH, port security.",
+    "version": "1.0.0",
+    "type": "demo",
+    "status": "draft",
+    "createdAt": "2026-12-24T00:00:00Z",
+    "updatedAt": "2026-12-24T00:00:00Z",
+    "createdBy": {
+      "kind": "system",
+      "name": "Agentic Packet Tracer Demo Generator"
+    },
+    "tags": [
+      "demo",
+      "cisco",
+      "packet-tracer",
+      "university",
+      "campus",
+      "ospf",
+      "vlan",
+      "acl",
+      "nat"
+    ]
+  },
+  "files": {
+    "topology": "topology.json",
+    "layout": "layout.json",
+    "cli": "cli.json",
+    "artifacts": "artifacts.json"
+  }
+}

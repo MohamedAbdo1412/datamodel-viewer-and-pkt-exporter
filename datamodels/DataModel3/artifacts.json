@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-cisco-enterprise-demo-001",
+  "artifacts": [
+    {
+      "id": "artifact-cli-r1",
+      "type": "cli-config",
+      "name": "R1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for R1 (Cisco 2911).",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-r1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-r1]"
+      }
+    },
+    {
+      "id": "artifact-cli-core-sw1",
+      "type": "cli-config",
+      "name": "CORE-SW1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for CORE-SW1 (Catalyst 3560-24PS) including VLANs, SVIs, trunk, routed uplink, and default route.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-core-sw1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-core-sw1]"
+      }
+    },
+    {
+      "id": "artifact-cli-access-sw1",
+      "type": "cli-config",
+      "name": "ACCESS-SW1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ACCESS-SW1 (Catalyst 2960-24TT) including VLANs, trunk uplink, and access port.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-access-sw1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-access-sw1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-pc1",
+      "type": "endpoint-config",
+      "name": "PC1 Endpoint Configuration",
+      "description": "Desktop IP configuration for PC1 (PC-PT) in VLAN 10.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-server1",
+      "type": "endpoint-config",
+      "name": "SERVER1 Endpoint Configuration",
+      "description": "Desktop IP configuration for SERVER1 (Server-PT) in VLAN 20.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-server1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-server1]"
+      }
+    },
+    {
+      "id": "artifact-report-validation",
+      "type": "validation-report",
+      "name": "Topology & Configuration Validation Report",
+      "description": "Automated validation of device models, interfaces, links, VLANs, addressing, routing, and CLI associations for the Cisco Enterprise Network Demo.",
+      "format": "markdown",
+      "status": "pass",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-r1",
+        "device-core-sw1",
+        "device-access-sw1",
+        "device-pc1",
+        "device-server1"
+      ],
+      "source": {
+        "kind": "inline",
+        "ref": "validation-summary"
+      },
+      "summary": "All checks passed: 5 devices modeled with valid Packet Tracer hardware, 4 links with correct cable types, VLAN 10/20 defined with correct SVIs and trunk/access membership, static routing consistent (R1 has return routes; CORE-SW1 has default route), and CLI/endpoint configs associated to correct device IDs."
+    },
+    {
+      "id": "artifact-doc-architecture",
+      "type": "architecture-summary",
+      "name": "Network Architecture Summary",
+      "description": "Human-readable summary of the Cisco enterprise demo topology and design intent.",
+      "format": "markdown",
+      "status": "reference",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-r1",
+        "device-core-sw1",
+        "device-access-sw1",
+        "device-pc1",
+        "device-server1"
+      ],
+      "source": {
+        "kind": "inline",
+        "ref": "architecture-summary"
+      },
+      "summary": "PC1 (VLAN 10) -> ACCESS-SW1 (L2, 2960-24TT) -> CORE-SW1 (L3, 3560-24PS, SVIs for inter-VLAN routing) -> SERVER1 (VLAN 20). CORE-SW1 uplinks to R1 (2911) over 10.0.0.0/30 with a default route out and static return routes back."
+    }
+  ]
+}

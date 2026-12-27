@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-hsrp-vpn-ospf-001",
+  "topologyRef": {
+    "file": "topology.json",
+    "revision": 1
+  },
+  "canvas": {
+    "unit": "px",
+    "width": 1200,
+    "height": 760,
+    "viewport": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "grid": {
+      "enabled": true,
+      "size": 20
+    }
+  },
+  "nodes": [
+    {
+      "deviceId": "device-isp",
+      "position": {
+        "x": 600,
+        "y": 160
+      },
+      "label": "ISP",
+      "modelLabel": "2911",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-hq-edge",
+      "position": {
+        "x": 300,
+        "y": 280
+      },
+      "label": "HQ-EDGE",
+      "modelLabel": "2911",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-core1",
+      "position": {
+        "x": 160,
+        "y": 420
+      },
+      "label": "CORE1",
+      "modelLabel": "3650-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-core2",
+      "position": {
+        "x": 440,
+        "y": 420
+      },
+      "label": "CORE2",
+      "modelLabel": "3650-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-hq-asw",
+      "position": {
+        "x": 300,
+        "y": 560
+      },
+      "label": "HQ-ASW",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-br-r1",
+      "position": {
+        "x": 900,
+        "y": 280
+      },
+      "label": "BR-R1",
+      "modelLabel": "2911",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-br-sw",
+      "position": {
+        "x": 900,
+        "y": 440
+      },
+      "label": "BR-SW",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-pc1",
+      "position": {
+        "x": 220,
+        "y": 700
+      },
+      "label": "PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-pc2",
+      "position": {
+        "x": 380,
+        "y": 700
+      },
+      "label": "PC2",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-br-pc1",
+      "position": {
+        "x": 900,
+        "y": 600
+      },
+      "label": "BR-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-out-srv",
+      "position": {
+        "x": 600,
+        "y": 40
+      },
+      "label": "OUT-SRV",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "group-hq",
+      "label": "Headquarters",
+      "deviceIds": [
+        "device-hq-edge",
+        "device-core1",
+        "device-core2",
+        "device-hq-asw",
+        "device-pc1",
+        "device-pc2"
+      ]
+    },
+    {
+      "id": "group-branch",
+      "label": "Branch",
+      "deviceIds": [
+        "device-br-r1",
+        "device-br-sw",
+        "device-br-pc1"
+      ]
+    },
+    {
+      "id": "group-internet",
+      "label": "Internet",
+      "deviceIds": [
+        "device-isp",
+        "device-out-srv"
+      ]
+    }
+  ]
+}

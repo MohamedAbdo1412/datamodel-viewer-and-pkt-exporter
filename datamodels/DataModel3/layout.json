@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-cisco-enterprise-demo-001",
+  "topologyRef": {
+    "file": "topology.json",
+    "revision": 2
+  },
+  "canvas": {
+    "unit": "px",
+    "width": 1200,
+    "height": 720,
+    "viewport": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "grid": {
+      "enabled": true,
+      "size": 20
+    }
+  },
+  "nodes": [
+    {
+      "deviceId": "device-r1",
+      "position": {
+        "x": 300,
+        "y": 110
+      },
+      "label": "R1",
+      "modelLabel": "Cisco 2911",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-core-sw1",
+      "position": {
+        "x": 600,
+        "y": 110
+      },
+      "label": "CORE-SW1",
+      "modelLabel": "Catalyst 3560-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-access-sw1",
+      "position": {
+        "x": 320,
+        "y": 500
+      },
+      "label": "ACCESS-SW1",
+      "modelLabel": "Catalyst 2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-pc1",
+      "position": {
+        "x": 320,
+        "y": 660
+      },
+      "label": "PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-server1",
+      "position": {
+        "x": 860,
+        "y": 500
+      },
+      "label": "SERVER1",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    }
+  ],
+  "groups": []
+}

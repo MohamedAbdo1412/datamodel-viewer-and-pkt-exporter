@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.1.0",
+  "project": {
+    "id": "proj-hospital-network-001",
+    "name": "Hospital Enterprise Network",
+    "description": "A complex Cisco Packet Tracer hospital network with an ISP edge router, NAT/firewall edge, multilayer SVI core, four VLAN-restricted Layer 2 access switches, eight segmented VLANs (staff, medical, patient Wi-Fi, voice, servers, DMZ, security, management), and 21 modeled endpoints including EHR, SQL, PACS, backup, IP phones, wireless APs, bedside monitors, and CCTV.",
+    "version": "1.0.0",
+    "type": "enterprise",
+    "status": "draft",
+    "createdAt": "2026-12-24T00:00:00Z",
+    "updatedAt": "2026-12-24T00:00:00Z",
+    "createdBy": {
+      "kind": "system",
+      "name": "Agentic Packet Tracer Generator"
+    },
+    "tags": [
+      "hospital",
+      "healthcare",
+      "cisco",
+      "packet-tracer",
+      "vlan",
+      "svi",
+      "nat",
+      "dmz",
+      "voip",
+      "security"
+    ]
+  },
+  "files": {
+    "topology": "topology.json",
+    "layout": "layout.json",
+    "cli": "cli.json",
+    "artifacts": "artifacts.json"
+  }
+}

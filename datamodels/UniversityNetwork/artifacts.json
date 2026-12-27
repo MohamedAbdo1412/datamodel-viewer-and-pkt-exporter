@@ -1,0 +1,943 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-university-campus-network-001",
+  "artifacts": [
+    {
+      "id": "artifact-cli-isp-rtr",
+      "type": "cli-config",
+      "name": "ISP-RTR Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ISP-RTR.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-isp-rtr"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-isp-rtr]"
+      }
+    },
+    {
+      "id": "artifact-cli-edge-r1",
+      "type": "cli-config",
+      "name": "EDGE-R1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for EDGE-R1.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-edge-r1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-edge-r1]"
+      }
+    },
+    {
+      "id": "artifact-cli-core-sw1",
+      "type": "cli-config",
+      "name": "CORE-SW1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for CORE-SW1.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-core-sw1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-core-sw1]"
+      }
+    },
+    {
+      "id": "artifact-cli-core-sw2",
+      "type": "cli-config",
+      "name": "CORE-SW2 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for CORE-SW2.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-core-sw2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-core-sw2]"
+      }
+    },
+    {
+      "id": "artifact-cli-adm-dsw",
+      "type": "cli-config",
+      "name": "ADM-DSW Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ADM-DSW.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-adm-dsw"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-adm-dsw]"
+      }
+    },
+    {
+      "id": "artifact-cli-adm-asw1",
+      "type": "cli-config",
+      "name": "ADM-ASW1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ADM-ASW1.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-adm-asw1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-adm-asw1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-adm-pc1",
+      "type": "endpoint-config",
+      "name": "ADM-PC1 Endpoint Configuration",
+      "description": "IP configuration for ADM-PC1.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-adm-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-adm-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-adm-pc2",
+      "type": "endpoint-config",
+      "name": "ADM-PC2 Endpoint Configuration",
+      "description": "IP configuration for ADM-PC2.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-adm-pc2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-adm-pc2]"
+      }
+    },
+    {
+      "id": "artifact-cli-adm-asw2",
+      "type": "cli-config",
+      "name": "ADM-ASW2 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ADM-ASW2.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-adm-asw2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-adm-asw2]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-adm-pc3",
+      "type": "endpoint-config",
+      "name": "ADM-PC3 Endpoint Configuration",
+      "description": "IP configuration for ADM-PC3.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-adm-pc3"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-adm-pc3]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-adm-pc4",
+      "type": "endpoint-config",
+      "name": "ADM-PC4 Endpoint Configuration",
+      "description": "IP configuration for ADM-PC4.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-adm-pc4"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-adm-pc4]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-adm-prn1",
+      "type": "endpoint-config",
+      "name": "ADM-PRN1 Endpoint Configuration",
+      "description": "IP configuration for ADM-PRN1.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-adm-prn1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-adm-prn1]"
+      }
+    },
+    {
+      "id": "artifact-cli-eng-dsw",
+      "type": "cli-config",
+      "name": "ENG-DSW Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ENG-DSW.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-eng-dsw"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-eng-dsw]"
+      }
+    },
+    {
+      "id": "artifact-cli-eng-asw1",
+      "type": "cli-config",
+      "name": "ENG-ASW1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ENG-ASW1.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-eng-asw1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-eng-asw1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-eng-pc1",
+      "type": "endpoint-config",
+      "name": "ENG-PC1 Endpoint Configuration",
+      "description": "IP configuration for ENG-PC1.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-eng-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-eng-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-eng-pc2",
+      "type": "endpoint-config",
+      "name": "ENG-PC2 Endpoint Configuration",
+      "description": "IP configuration for ENG-PC2.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-eng-pc2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-eng-pc2]"
+      }
+    },
+    {
+      "id": "artifact-cli-eng-asw2",
+      "type": "cli-config",
+      "name": "ENG-ASW2 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for ENG-ASW2.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-eng-asw2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-eng-asw2]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-eng-pc3",
+      "type": "endpoint-config",
+      "name": "ENG-PC3 Endpoint Configuration",
+      "description": "IP configuration for ENG-PC3.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-eng-pc3"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-eng-pc3]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-eng-pc4",
+      "type": "endpoint-config",
+      "name": "ENG-PC4 Endpoint Configuration",
+      "description": "IP configuration for ENG-PC4.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-eng-pc4"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-eng-pc4]"
+      }
+    },
+    {
+      "id": "artifact-cli-sci-dsw",
+      "type": "cli-config",
+      "name": "SCI-DSW Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for SCI-DSW.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-sci-dsw"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-sci-dsw]"
+      }
+    },
+    {
+      "id": "artifact-cli-sci-asw1",
+      "type": "cli-config",
+      "name": "SCI-ASW1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for SCI-ASW1.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-sci-asw1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-sci-asw1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-sci-pc1",
+      "type": "endpoint-config",
+      "name": "SCI-PC1 Endpoint Configuration",
+      "description": "IP configuration for SCI-PC1.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-sci-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-sci-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-sci-pc2",
+      "type": "endpoint-config",
+      "name": "SCI-PC2 Endpoint Configuration",
+      "description": "IP configuration for SCI-PC2.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-sci-pc2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-sci-pc2]"
+      }
+    },
+    {
+      "id": "artifact-cli-sci-asw2",
+      "type": "cli-config",
+      "name": "SCI-ASW2 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for SCI-ASW2.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-sci-asw2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-sci-asw2]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-sci-pc3",
+      "type": "endpoint-config",
+      "name": "SCI-PC3 Endpoint Configuration",
+      "description": "IP configuration for SCI-PC3.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-sci-pc3"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-sci-pc3]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-sci-pc4",
+      "type": "endpoint-config",
+      "name": "SCI-PC4 Endpoint Configuration",
+      "description": "IP configuration for SCI-PC4.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-sci-pc4"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-sci-pc4]"
+      }
+    },
+    {
+      "id": "artifact-cli-lib-dsw",
+      "type": "cli-config",
+      "name": "LIB-DSW Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for LIB-DSW.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-lib-dsw"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-lib-dsw]"
+      }
+    },
+    {
+      "id": "artifact-cli-lib-asw1",
+      "type": "cli-config",
+      "name": "LIB-ASW1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for LIB-ASW1.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-lib-asw1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-lib-asw1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-lib-pc1",
+      "type": "endpoint-config",
+      "name": "LIB-PC1 Endpoint Configuration",
+      "description": "IP configuration for LIB-PC1.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-lib-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-lib-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-lib-pc2",
+      "type": "endpoint-config",
+      "name": "LIB-PC2 Endpoint Configuration",
+      "description": "IP configuration for LIB-PC2.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-lib-pc2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-lib-pc2]"
+      }
+    },
+    {
+      "id": "artifact-cli-lib-asw2",
+      "type": "cli-config",
+      "name": "LIB-ASW2 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for LIB-ASW2.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-lib-asw2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-lib-asw2]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-lib-pc3",
+      "type": "endpoint-config",
+      "name": "LIB-PC3 Endpoint Configuration",
+      "description": "IP configuration for LIB-PC3.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-lib-pc3"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-lib-pc3]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-lib-pc4",
+      "type": "endpoint-config",
+      "name": "LIB-PC4 Endpoint Configuration",
+      "description": "IP configuration for LIB-PC4.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-lib-pc4"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-lib-pc4]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-lib-prn1",
+      "type": "endpoint-config",
+      "name": "LIB-PRN1 Endpoint Configuration",
+      "description": "IP configuration for LIB-PRN1.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-lib-prn1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-lib-prn1]"
+      }
+    },
+    {
+      "id": "artifact-cli-dorm-dsw",
+      "type": "cli-config",
+      "name": "DORM-DSW Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for DORM-DSW.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-dorm-dsw"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-dorm-dsw]"
+      }
+    },
+    {
+      "id": "artifact-cli-dorm-asw1",
+      "type": "cli-config",
+      "name": "DORM-ASW1 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for DORM-ASW1.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-dorm-asw1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-dorm-asw1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-dorm-pc1",
+      "type": "endpoint-config",
+      "name": "DORM-PC1 Endpoint Configuration",
+      "description": "IP configuration for DORM-PC1.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-dorm-pc1"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-dorm-pc1]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-dorm-pc2",
+      "type": "endpoint-config",
+      "name": "DORM-PC2 Endpoint Configuration",
+      "description": "IP configuration for DORM-PC2.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-dorm-pc2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-dorm-pc2]"
+      }
+    },
+    {
+      "id": "artifact-cli-dorm-asw2",
+      "type": "cli-config",
+      "name": "DORM-ASW2 Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for DORM-ASW2.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-dorm-asw2"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-dorm-asw2]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-dorm-pc3",
+      "type": "endpoint-config",
+      "name": "DORM-PC3 Endpoint Configuration",
+      "description": "IP configuration for DORM-PC3.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-dorm-pc3"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-dorm-pc3]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-dorm-pc4",
+      "type": "endpoint-config",
+      "name": "DORM-PC4 Endpoint Configuration",
+      "description": "IP configuration for DORM-PC4.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-dorm-pc4"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-dorm-pc4]"
+      }
+    },
+    {
+      "id": "artifact-cli-dc-dsw",
+      "type": "cli-config",
+      "name": "DC-DSW Cisco IOS Configuration",
+      "description": "Generated Cisco IOS configuration for DC-DSW.",
+      "format": "cisco-ios",
+      "status": "generated",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-dc-dsw"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#configs[device-dc-dsw]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-dns-srv",
+      "type": "endpoint-config",
+      "name": "DNS-SRV Endpoint Configuration",
+      "description": "IP configuration for DNS-SRV.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-dns-srv"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-dns-srv]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-web-srv",
+      "type": "endpoint-config",
+      "name": "WEB-SRV Endpoint Configuration",
+      "description": "IP configuration for WEB-SRV.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-web-srv"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-web-srv]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-mail-srv",
+      "type": "endpoint-config",
+      "name": "MAIL-SRV Endpoint Configuration",
+      "description": "IP configuration for MAIL-SRV.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-mail-srv"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-mail-srv]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-file-srv",
+      "type": "endpoint-config",
+      "name": "FILE-SRV Endpoint Configuration",
+      "description": "IP configuration for FILE-SRV.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-file-srv"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-file-srv]"
+      }
+    },
+    {
+      "id": "artifact-endpoint-log-srv",
+      "type": "endpoint-config",
+      "name": "LOG-SRV Endpoint Configuration",
+      "description": "IP configuration for LOG-SRV.",
+      "format": "packet-tracer-desktop",
+      "status": "defined",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-log-srv"
+      ],
+      "source": {
+        "kind": "file",
+        "ref": "cli.json#endpointConfigs[device-log-srv]"
+      }
+    },
+    {
+      "id": "artifact-report-validation",
+      "type": "validation-report",
+      "name": "Data Model Validation Report",
+      "description": "Offline consistency checks of the JSON model. Not a Packet Tracer or hardware test.",
+      "format": "markdown",
+      "status": "pass",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-isp-rtr",
+        "device-edge-r1",
+        "device-core-sw1",
+        "device-core-sw2",
+        "device-adm-dsw",
+        "device-adm-asw1",
+        "device-adm-pc1",
+        "device-adm-pc2",
+        "device-adm-ap1",
+        "device-adm-asw2",
+        "device-adm-pc3",
+        "device-adm-pc4",
+        "device-adm-prn1",
+        "device-eng-dsw",
+        "device-eng-asw1",
+        "device-eng-pc1",
+        "device-eng-pc2",
+        "device-eng-ap1",
+        "device-eng-asw2",
+        "device-eng-pc3",
+        "device-eng-pc4",
+        "device-sci-dsw",
+        "device-sci-asw1",
+        "device-sci-pc1",
+        "device-sci-pc2",
+        "device-sci-ap1",
+        "device-sci-asw2",
+        "device-sci-pc3",
+        "device-sci-pc4",
+        "device-lib-dsw",
+        "device-lib-asw1",
+        "device-lib-pc1",
+        "device-lib-pc2",
+        "device-lib-ap1",
+        "device-lib-asw2",
+        "device-lib-pc3",
+        "device-lib-pc4",
+        "device-lib-prn1",
+        "device-dorm-dsw",
+        "device-dorm-asw1",
+        "device-dorm-pc1",
+        "device-dorm-pc2",
+        "device-dorm-ap1",
+        "device-dorm-asw2",
+        "device-dorm-pc3",
+        "device-dorm-pc4",
+        "device-dc-dsw",
+        "device-dns-srv",
+        "device-web-srv",
+        "device-mail-srv",
+        "device-file-srv",
+        "device-log-srv"
+      ],
+      "source": {
+        "kind": "inline",
+        "ref": "validation-summary"
+      },
+      "summary": "Checked: IDs, references, link/interface pairing, addresses against subnets, duplicate IPs, trunk VLAN agreement, layout coverage and artifact references."
+    },
+    {
+      "id": "artifact-doc-architecture",
+      "type": "architecture-summary",
+      "name": "Network Architecture Summary",
+      "description": "Design summary.",
+      "format": "markdown",
+      "status": "reference",
+      "createdAt": "2026-12-24T00:00:00Z",
+      "updatedAt": "2026-12-24T00:00:00Z",
+      "relatedDeviceIds": [
+        "device-isp-rtr",
+        "device-edge-r1",
+        "device-core-sw1",
+        "device-core-sw2",
+        "device-adm-dsw",
+        "device-adm-asw1",
+        "device-adm-pc1",
+        "device-adm-pc2",
+        "device-adm-ap1",
+        "device-adm-asw2",
+        "device-adm-pc3",
+        "device-adm-pc4",
+        "device-adm-prn1",
+        "device-eng-dsw",
+        "device-eng-asw1",
+        "device-eng-pc1",
+        "device-eng-pc2",
+        "device-eng-ap1",
+        "device-eng-asw2",
+        "device-eng-pc3",
+        "device-eng-pc4",
+        "device-sci-dsw",
+        "device-sci-asw1",
+        "device-sci-pc1",
+        "device-sci-pc2",
+        "device-sci-ap1",
+        "device-sci-asw2",
+        "device-sci-pc3",
+        "device-sci-pc4",
+        "device-lib-dsw",
+        "device-lib-asw1",
+        "device-lib-pc1",
+        "device-lib-pc2",
+        "device-lib-ap1",
+        "device-lib-asw2",
+        "device-lib-pc3",
+        "device-lib-pc4",
+        "device-lib-prn1",
+        "device-dorm-dsw",
+        "device-dorm-asw1",
+        "device-dorm-pc1",
+        "device-dorm-pc2",
+        "device-dorm-ap1",
+        "device-dorm-asw2",
+        "device-dorm-pc3",
+        "device-dorm-pc4",
+        "device-dc-dsw",
+        "device-dns-srv",
+        "device-web-srv",
+        "device-mail-srv",
+        "device-file-srv",
+        "device-log-srv"
+      ],
+      "source": {
+        "kind": "inline",
+        "ref": "architecture-summary"
+      },
+      "summary": "52 devices and 58 links: ISP and edge router, dual core, 5 building distribution switches, 10 access switches and a data center. OSPF area 0, per-building VLANs, ACLs, NAT, SSH, port security."
+    }
+  ]
+}

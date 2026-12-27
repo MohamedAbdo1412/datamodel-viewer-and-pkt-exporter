@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Ordered list of projects shown in the website project switcher. Each entry has a unique id (source of truth for operations), a name (display label), and a path (filesystem location). Edit path here to move a project; id never changes.",
+  "projects": [
+    { "id": "0", "name": "DataModel", "path": "datamodels/DataModel" },
+    { "id": "1", "name": "DataModel3", "path": "datamodels/DataModel3" },
+    { "id": "2", "name": "UniversityNetwork", "path": "datamodels/UniversityNetwork" },
+    { "id": "3", "name": "HsrpVpnProject", "path": "datamodels/HsrpVpnProject" },
+    { "id": "4", "name": "HsrpVpnProject", "path": "datamodels/HsrpVpnProject" }
+  ]
+}

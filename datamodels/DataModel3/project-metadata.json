@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.1.0",
+  "project": {
+    "id": "proj-cisco-enterprise-demo-001",
+    "name": "Cisco Enterprise Network Demo",
+    "description": "A realistic Cisco Packet Tracer enterprise network demonstrating a router, multilayer core switch, access switch, PC, and server with VLAN segmentation, inter-VLAN routing, and vendor-specific IOS configurations.",
+    "version": "2.0.0",
+    "type": "demo",
+    "status": "draft",
+    "createdAt": "2026-12-24T00:00:00Z",
+    "updatedAt": "2026-12-24T00:00:00Z",
+    "createdBy": {
+      "kind": "system",
+      "name": "Agentic Packet Tracer Demo Generator"
+    },
+    "tags": [
+      "demo",
+      "cisco",
+      "packet-tracer",
+      "enterprise",
+      "vlan",
+      "inter-vlan-routing"
+    ]
+  },
+  "files": {
+    "topology": "topology.json",
+    "layout": "layout.json",
+    "cli": "cli.json",
+    "artifacts": "artifacts.json"
+  }
+}

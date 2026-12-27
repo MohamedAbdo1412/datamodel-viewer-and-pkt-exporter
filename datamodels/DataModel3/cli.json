@@ -1,0 +1,443 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-cisco-enterprise-demo-001",
+  "generator": {
+    "name": "Agentic Packet Tracer",
+    "version": "0.1.0-demo",
+    "scope": "demo",
+    "mode": "cisco-ios-config"
+  },
+  "notice": {
+    "type": "cisco-ios-demo",
+    "title": "Realistic Cisco IOS configurations (demo project)",
+    "message": "These are realistic Cisco IOS configurations for the modeled Packet Tracer devices. They are intended for the demo topology and were not executed on real hardware.",
+    "scope": "demo-only"
+  },
+  "configs": [
+    {
+      "id": "cli-device-r1",
+      "deviceId": "device-r1",
+      "deviceName": "R1",
+      "deviceType": "router",
+      "vendor": "Cisco",
+      "hardwareModel": "2911",
+      "packetTracerModel": "2911",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname R1\nno ip domain-lookup\n\ninterface GigabitEthernet0/0\n description TO-CORE-SW1-GIGABITETHERNET0/1\n ip address 10.0.0.1 255.255.255.252\n no shutdown\nexit\n\nip route 192.168.10.0 255.255.255.0 10.0.0.2\nip route 192.168.20.0 255.255.255.0 10.0.0.2\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "r1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname R1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "r1-uplink",
+          "name": "interface-gigabitethernet0/0",
+          "description": "Routed uplink to CORE-SW1.",
+          "commands": [
+            "interface GigabitEthernet0/0",
+            " description TO-CORE-SW1-GIGABITETHERNET0/1",
+            " ip address 10.0.0.1 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "r1-routes",
+          "name": "static-routes",
+          "description": "Return routes to internal VLAN networks via CORE-SW1.",
+          "commands": [
+            "ip route 192.168.10.0 255.255.255.0 10.0.0.2",
+            "ip route 192.168.20.0 255.255.255.0 10.0.0.2"
+          ]
+        },
+        {
+          "id": "r1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and IP addressing."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify static routes to VLAN 10 and VLAN 20."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the full running configuration."
+        }
+      ],
+      "notes": [
+        "Cisco 2911 router uses GigabitEthernet0/0 for the transit link to CORE-SW1."
+      ]
+    },
+    {
+      "id": "cli-device-core-sw1",
+      "deviceId": "device-core-sw1",
+      "deviceName": "CORE-SW1",
+      "deviceType": "multilayer-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "Catalyst 3560-24PS",
+      "packetTracerModel": "3560-24PS",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname CORE-SW1\nno ip domain-lookup\n\nip routing\n\nvlan 10\n name USERS\nexit\n\nvlan 20\n name SERVERS\nexit\n\ninterface GigabitEthernet0/1\n description TO-R1-GIGABITETHERNET0/0\n no switchport\n ip address 10.0.0.2 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet0/2\n description TO-ACCESS-SW1-GIGABITETHERNET0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description TO-SERVER1-FASTETHERNET0\n switchport mode access\n switchport access vlan 20\n spanning-tree portfast\n no shutdown\nexit\n\ninterface Vlan10\n description USERS-GATEWAY\n ip address 192.168.10.1 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan20\n description SERVERS-GATEWAY\n ip address 192.168.20.1 255.255.255.0\n no shutdown\nexit\n\nip route 0.0.0.0 0.0.0.0 10.0.0.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "core-base",
+          "name": "base",
+          "description": "Hostname, base settings, and L3 routing.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname CORE-SW1",
+            "no ip domain-lookup",
+            "",
+            "ip routing"
+          ]
+        },
+        {
+          "id": "core-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 10",
+            " name USERS",
+            "exit",
+            "",
+            "vlan 20",
+            " name SERVERS",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-uplink",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Routed uplink to R1 (no switchport).",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TO-R1-GIGABITETHERNET0/0",
+            " no switchport",
+            " ip address 10.0.0.2 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-trunk",
+          "name": "interface-gigabitethernet0/2",
+          "description": "802.1Q trunk to ACCESS-SW1 carrying VLANs 10,20.",
+          "commands": [
+            "interface GigabitEthernet0/2",
+            " description TO-ACCESS-SW1-GIGABITETHERNET0/1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 10,20",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-server-access",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port for SERVER1 in VLAN 20.",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description TO-SERVER1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 20",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-svi10",
+          "name": "interface-vlan10",
+          "description": "SVI default gateway for USERS (VLAN 10).",
+          "commands": [
+            "interface Vlan10",
+            " description USERS-GATEWAY",
+            " ip address 192.168.10.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-svi20",
+          "name": "interface-vlan20",
+          "description": "SVI default gateway for SERVERS (VLAN 20).",
+          "commands": [
+            "interface Vlan20",
+            " description SERVERS-GATEWAY",
+            " ip address 192.168.20.1 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "core-route",
+          "name": "default-route",
+          "description": "Default route toward R1.",
+          "commands": [
+            "ip route 0.0.0.0 0.0.0.0 10.0.0.1"
+          ]
+        },
+        {
+          "id": "core-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify SVIs and routed uplink are up with correct IPs."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify default route and connected inter-VLAN routes."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLAN 10 (USERS) and VLAN 20 (SERVERS) exist and port assignments."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify Gi0/2 trunks VLANs 10 and 20 to ACCESS-SW1."
+        },
+        {
+          "command": "show interfaces status",
+          "purpose": "Check port status and VLAN membership."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the full running configuration."
+        }
+      ],
+      "notes": [
+        "Catalyst 3560-24PS is a multilayer switch; 'ip routing' enables inter-VLAN routing via SVIs.",
+        "No router-on-a-stick is used."
+      ]
+    },
+    {
+      "id": "cli-device-access-sw1",
+      "deviceId": "device-access-sw1",
+      "deviceName": "ACCESS-SW1",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "Catalyst 2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ACCESS-SW1\nno ip domain-lookup\n\nvlan 10\n name USERS\nexit\n\nvlan 20\n name SERVERS\nexit\n\ninterface GigabitEthernet0/1\n description TO-CORE-SW1-GIGABITETHERNET0/2\n switchport mode trunk\n switchport trunk allowed vlan 10,20\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description TO-PC1-FASTETHERNET0\n switchport mode access\n switchport access vlan 10\n spanning-tree portfast\n no shutdown\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "access-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ACCESS-SW1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "access-vlans",
+          "name": "vlans",
+          "description": "VLAN definitions.",
+          "commands": [
+            "vlan 10",
+            " name USERS",
+            "exit",
+            "",
+            "vlan 20",
+            " name SERVERS",
+            "exit"
+          ]
+        },
+        {
+          "id": "access-trunk",
+          "name": "interface-gigabitethernet0/1",
+          "description": "802.1Q trunk uplink to CORE-SW1 carrying VLANs 10,20.",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TO-CORE-SW1-GIGABITETHERNET0/2",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 10,20",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "access-pc",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port for PC1 in VLAN 10.",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description TO-PC1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 10",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "access-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLANs 10 and 20 and port assignments."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify Gi0/1 is trunking VLANs 10 and 20."
+        },
+        {
+          "command": "show interfaces status",
+          "purpose": "Check port status and modes."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the full running configuration."
+        }
+      ],
+      "notes": [
+        "Catalyst 2960-24TT uses 802.1Q encapsulation by default; 'switchport trunk encapsulation dot1q' is not required/supported as a configurable command on this platform."
+      ]
+    }
+  ],
+  "endpointConfigs": [
+    {
+      "id": "epcfg-device-pc1",
+      "deviceId": "device-pc1",
+      "deviceName": "PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "192.168.10.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "192.168.10.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the PC IP configuration."
+        },
+        {
+          "command": "ping 192.168.20.10",
+          "purpose": "Test connectivity from PC1 to SERVER1 (VLAN 20) through inter-VLAN routing."
+        },
+        {
+          "command": "tracert 192.168.20.10",
+          "purpose": "Trace the path from PC1 to SERVER1 across the routed network."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint device and does not run Cisco IOS.",
+        "The ping targets SERVER1 (192.168.20.10) to validate end-to-end inter-VLAN routing."
+      ]
+    },
+    {
+      "id": "epcfg-device-server1",
+      "deviceId": "device-server1",
+      "deviceName": "SERVER1",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "192.168.20.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "192.168.20.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the server IP configuration."
+        },
+        {
+          "command": "ping 192.168.10.10",
+          "purpose": "Test connectivity from SERVER1 to PC1 (VLAN 10)."
+        },
+        {
+          "command": "tracert 192.168.10.10",
+          "purpose": "Trace the path from SERVER1 back to PC1."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint device and does not run Cisco IOS."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.1.0",
+  "project": {
+    "id": "proj-hsrp-vpn-ospf-001",
+    "name": "HSRP VPN OSPF Lab",
+    "description": "HQ with two HSRP gateways and OSPF, IPsec site-to-site VPN to a branch, an outside server and test PCs.",
+    "version": "1.0.0",
+    "type": "demo",
+    "status": "draft",
+    "createdAt": "2026-12-25T00:00:00Z",
+    "updatedAt": "2026-12-25T00:00:00Z",
+    "createdBy": {
+      "kind": "system",
+      "name": "Agentic Packet Tracer Demo Generator"
+    },
+    "tags": [
+      "demo",
+      "cisco",
+      "packet-tracer",
+      "hsrp",
+      "vpn",
+      "ospf"
+    ]
+  },
+  "files": {
+    "topology": "topology.json",
+    "layout": "layout.json",
+    "cli": "cli.json",
+    "artifacts": "artifacts.json"
+  }
+}

@@ -1,0 +1,2025 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-hospital-network-001",
+  "generator": {
+    "name": "Agentic Packet Tracer",
+    "version": "0.2.0",
+    "scope": "hospital-network",
+    "mode": "cisco-ios-config"
+  },
+  "notice": {
+    "type": "cisco-ios-demo",
+    "title": "Realistic Cisco IOS configurations (hospital network project)",
+    "message": "These are realistic Cisco IOS configurations for the modeled Packet Tracer hospital network. They are intended for this datamodel project and were not executed on real hardware.",
+    "scope": "datamodel-only"
+  },
+  "configs": [
+    {
+      "id": "cli-device-isp-r1",
+      "deviceId": "device-isp-r1",
+      "deviceName": "ISP-R1",
+      "deviceType": "router",
+      "vendor": "Cisco",
+      "hardwareModel": "1941",
+      "packetTracerModel": "1941",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ISP-R1\nno ip domain-lookup\n\ninterface GigabitEthernet0/1\n description TO-EDGE-R1-GIGABITETHERNET0/1\n ip address 203.0.113.1 255.255.255.252\n no shutdown\nexit\n\nip route 172.16.0.0 255.255.0.0 203.0.113.2\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "device-isp-r1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ISP-R1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "device-isp-r1-iface-gi0-1",
+          "name": "interface-gi0/1",
+          "description": "TO-EDGE-R1-GIGABITETHERNET0/1",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TO-EDGE-R1-GIGABITETHERNET0/1",
+            " ip address 203.0.113.1 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-isp-r1-routes",
+          "name": "static-routes",
+          "description": "Summary route to hospital networks.",
+          "commands": [
+            "ip route 172.16.0.0 255.255.0.0 203.0.113.2"
+          ]
+        },
+        {
+          "id": "device-isp-r1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and IP addressing."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify static routes."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the full running configuration."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "cli-device-edge-r1",
+      "deviceId": "device-edge-r1",
+      "deviceName": "EDGE-R1",
+      "deviceType": "router",
+      "vendor": "Cisco",
+      "hardwareModel": "2911",
+      "packetTracerModel": "2911",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname EDGE-R1\nno ip domain-lookup\n\ninterface GigabitEthernet0/0\n description TO-CORE-SW1-GIGABITETHERNET0/1\n ip address 10.10.0.1 255.255.255.252\n ip nat inside\n no shutdown\nexit\n\ninterface GigabitEthernet0/1\n description TO-ISP-R1-GIGABITETHERNET0/1\n ip address 203.0.113.2 255.255.255.252\n ip nat outside\n no shutdown\nexit\n\naccess-list 10 permit 172.16.0.0 0.0.255.255\n\nip nat inside source list 10 interface GigabitEthernet0/1 overload\n\nip route 172.16.10.0 255.255.255.0 10.10.0.2\nip route 172.16.20.0 255.255.255.0 10.10.0.2\nip route 172.16.30.0 255.255.255.0 10.10.0.2\nip route 172.16.40.0 255.255.255.0 10.10.0.2\nip route 172.16.50.0 255.255.255.0 10.10.0.2\nip route 172.16.60.0 255.255.255.0 10.10.0.2\nip route 172.16.70.0 255.255.255.0 10.10.0.2\nip route 172.16.99.0 255.255.255.0 10.10.0.2\nip route 0.0.0.0 0.0.0.0 203.0.113.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "device-edge-r1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname EDGE-R1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "device-edge-r1-iface-gi0-0",
+          "name": "interface-gi0/0",
+          "description": "TO-CORE-SW1-GIGABITETHERNET0/1",
+          "commands": [
+            "interface GigabitEthernet0/0",
+            " description TO-CORE-SW1-GIGABITETHERNET0/1",
+            " ip address 10.10.0.1 255.255.255.252",
+            " ip nat inside",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-edge-r1-iface-gi0-1",
+          "name": "interface-gi0/1",
+          "description": "TO-ISP-R1-GIGABITETHERNET0/1",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TO-ISP-R1-GIGABITETHERNET0/1",
+            " ip address 203.0.113.2 255.255.255.252",
+            " ip nat outside",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-edge-r1-acl",
+          "name": "nat-acl",
+          "description": "Permit hospital private networks for NAT.",
+          "commands": [
+            "access-list 10 permit 172.16.0.0 0.0.255.255"
+          ]
+        },
+        {
+          "id": "device-edge-r1-nat",
+          "name": "nat",
+          "description": "PAT overload toward the public ISP interface.",
+          "commands": [
+            "ip nat inside source list 10 interface GigabitEthernet0/1 overload"
+          ]
+        },
+        {
+          "id": "device-edge-r1-routes",
+          "name": "static-routes",
+          "description": "Return routes for the eight hospital VLANs and default route to ISP.",
+          "commands": [
+            "ip route 172.16.10.0 255.255.255.0 10.10.0.2",
+            "ip route 172.16.20.0 255.255.255.0 10.10.0.2",
+            "ip route 172.16.30.0 255.255.255.0 10.10.0.2",
+            "ip route 172.16.40.0 255.255.255.0 10.10.0.2",
+            "ip route 172.16.50.0 255.255.255.0 10.10.0.2",
+            "ip route 172.16.60.0 255.255.255.0 10.10.0.2",
+            "ip route 172.16.70.0 255.255.255.0 10.10.0.2",
+            "ip route 172.16.99.0 255.255.255.0 10.10.0.2",
+            "ip route 0.0.0.0 0.0.0.0 203.0.113.1"
+          ]
+        },
+        {
+          "id": "device-edge-r1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify interface status and IP addressing."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify static routes."
+        },
+        {
+          "command": "show ip nat translations",
+          "purpose": "Verify NAT overload translations."
+        },
+        {
+          "command": "show access-lists",
+          "purpose": "Verify NAT ACL 10."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the full running configuration."
+        }
+      ],
+      "notes": [
+        "EDGE-R1 uses NAT overload (ACL 10) plus static return routes to every internal VLAN."
+      ]
+    },
+    {
+      "id": "cli-device-core-sw1",
+      "deviceId": "device-core-sw1",
+      "deviceName": "CORE-SW1",
+      "deviceType": "multilayer-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "Catalyst 3560-24PS",
+      "packetTracerModel": "3560-24PS",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname CORE-SW1\nno ip domain-lookup\n\nip routing\n\nvlan 10\n name STAFF\nexit\nvlan 20\n name MEDICAL\nexit\nvlan 30\n name PATIENT_WIFI\nexit\nvlan 40\n name VOICE\nexit\nvlan 50\n name SERVERS\nexit\nvlan 60\n name DMZ\nexit\nvlan 70\n name SECURITY\nexit\nvlan 99\n name MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TO-EDGE-R1-GIGABITETHERNET0/0\n no switchport\n ip address 10.10.0.2 255.255.255.252\n no shutdown\nexit\n\ninterface GigabitEthernet0/2\n description TO-ACCESS-WING-A-GIGABITETHERNET0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,30,40,99\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description TO-ACCESS-WING-B-GIGABITETHERNET0/1\n switchport mode trunk\n switchport trunk allowed vlan 20,30,40,70,99\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description TO-ACCESS-SERVERS-GIGABITETHERNET0/1\n switchport mode trunk\n switchport trunk allowed vlan 50,70,99\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description TO-ACCESS-DMZ-GIGABITETHERNET0/1\n switchport mode trunk\n switchport trunk allowed vlan 60,99\n no shutdown\nexit\n\nip access-list extended PATIENT-WIFI-ACL\n deny ip 172.16.30.0 0.0.0.255 172.16.20.0 0.0.0.255\n deny ip 172.16.30.0 0.0.0.255 172.16.50.0 0.0.0.255\n deny ip 172.16.30.0 0.0.0.255 172.16.99.0 0.0.0.255\n permit ip any any\nexit\n\ninterface Vlan10\n description STAFF-GATEWAY\n ip address 172.16.10.0 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan20\n description MEDICAL-GATEWAY\n ip address 172.16.20.0 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan30\n description PATIENT_WIFI-GATEWAY\n ip address 172.16.30.0 255.255.255.0\n ip access-group PATIENT-WIFI-ACL in\n no shutdown\nexit\n\ninterface Vlan40\n description VOICE-GATEWAY\n ip address 172.16.40.0 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan50\n description SERVERS-GATEWAY\n ip address 172.16.50.0 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan60\n description DMZ-GATEWAY\n ip address 172.16.60.0 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan70\n description SECURITY-GATEWAY\n ip address 172.16.70.0 255.255.255.0\n no shutdown\nexit\n\ninterface Vlan99\n description MGMT-GATEWAY\n ip address 172.16.99.0 255.255.255.0\n no shutdown\nexit\n\nip route 0.0.0.0 0.0.0.0 10.10.0.1\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "device-core-sw1-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname CORE-SW1",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "device-core-sw1-routing",
+          "name": "ip-routing",
+          "description": "Enable Layer 3 inter-VLAN routing.",
+          "commands": [
+            "ip routing"
+          ]
+        },
+        {
+          "id": "device-core-sw1-vlans",
+          "name": "vlans",
+          "description": "All hospital VLANs.",
+          "commands": [
+            "vlan 10",
+            " name STAFF",
+            "exit",
+            "vlan 20",
+            " name MEDICAL",
+            "exit",
+            "vlan 30",
+            " name PATIENT_WIFI",
+            "exit",
+            "vlan 40",
+            " name VOICE",
+            "exit",
+            "vlan 50",
+            " name SERVERS",
+            "exit",
+            "vlan 60",
+            " name DMZ",
+            "exit",
+            "vlan 70",
+            " name SECURITY",
+            "exit",
+            "vlan 99",
+            " name MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "Routed /30 uplink to EDGE-R1.",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TO-EDGE-R1-GIGABITETHERNET0/0",
+            " no switchport",
+            " ip address 10.10.0.2 255.255.255.252",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-gi0-2",
+          "name": "interface-gi0/2",
+          "description": "802.1Q trunk to ACCESS-WING-A carrying VLANs 10,30,40,99.",
+          "commands": [
+            "interface GigabitEthernet0/2",
+            " description TO-ACCESS-WING-A-GIGABITETHERNET0/1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 10,30,40,99",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-fa0-1",
+          "name": "interface-fa0/1",
+          "description": "802.1Q trunk to ACCESS-WING-B carrying VLANs 20,30,40,70,99.",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description TO-ACCESS-WING-B-GIGABITETHERNET0/1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 20,30,40,70,99",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-fa0-2",
+          "name": "interface-fa0/2",
+          "description": "802.1Q trunk to ACCESS-SERVERS carrying VLANs 50,70,99.",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description TO-ACCESS-SERVERS-GIGABITETHERNET0/1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 50,70,99",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-fa0-3",
+          "name": "interface-fa0/3",
+          "description": "802.1Q trunk to ACCESS-DMZ carrying VLANs 60,99.",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description TO-ACCESS-DMZ-GIGABITETHERNET0/1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 60,99",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-acl",
+          "name": "access-list",
+          "description": "Isolate patient/visitor Wi-Fi from clinical, server, and management VLANs.",
+          "commands": [
+            "ip access-list extended PATIENT-WIFI-ACL",
+            " deny ip 172.16.30.0 0.0.0.255 172.16.20.0 0.0.0.255",
+            " deny ip 172.16.30.0 0.0.0.255 172.16.50.0 0.0.0.255",
+            " deny ip 172.16.30.0 0.0.0.255 172.16.99.0 0.0.0.255",
+            " permit ip any any",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-vlan10",
+          "name": "interface-vlan10",
+          "description": "SVI default gateway for VLAN 10 (STAFF).",
+          "commands": [
+            "interface Vlan10",
+            " description STAFF-GATEWAY",
+            " ip address 172.16.10.0 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-vlan20",
+          "name": "interface-vlan20",
+          "description": "SVI default gateway for VLAN 20 (MEDICAL).",
+          "commands": [
+            "interface Vlan20",
+            " description MEDICAL-GATEWAY",
+            " ip address 172.16.20.0 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-vlan30",
+          "name": "interface-vlan30",
+          "description": "SVI default gateway for VLAN 30 (PATIENT_WIFI).",
+          "commands": [
+            "interface Vlan30",
+            " description PATIENT_WIFI-GATEWAY",
+            " ip address 172.16.30.0 255.255.255.0",
+            " ip access-group PATIENT-WIFI-ACL in",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-vlan40",
+          "name": "interface-vlan40",
+          "description": "SVI default gateway for VLAN 40 (VOICE).",
+          "commands": [
+            "interface Vlan40",
+            " description VOICE-GATEWAY",
+            " ip address 172.16.40.0 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-vlan50",
+          "name": "interface-vlan50",
+          "description": "SVI default gateway for VLAN 50 (SERVERS).",
+          "commands": [
+            "interface Vlan50",
+            " description SERVERS-GATEWAY",
+            " ip address 172.16.50.0 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-vlan60",
+          "name": "interface-vlan60",
+          "description": "SVI default gateway for VLAN 60 (DMZ).",
+          "commands": [
+            "interface Vlan60",
+            " description DMZ-GATEWAY",
+            " ip address 172.16.60.0 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-vlan70",
+          "name": "interface-vlan70",
+          "description": "SVI default gateway for VLAN 70 (SECURITY).",
+          "commands": [
+            "interface Vlan70",
+            " description SECURITY-GATEWAY",
+            " ip address 172.16.70.0 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-iface-vlan99",
+          "name": "interface-vlan99",
+          "description": "SVI default gateway for VLAN 99 (MGMT).",
+          "commands": [
+            "interface Vlan99",
+            " description MGMT-GATEWAY",
+            " ip address 172.16.99.0 255.255.255.0",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-core-sw1-routes",
+          "name": "default-route",
+          "description": "Default route toward EDGE-R1.",
+          "commands": [
+            "ip route 0.0.0.0 0.0.0.0 10.10.0.1"
+          ]
+        },
+        {
+          "id": "device-core-sw1-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show ip interface brief",
+          "purpose": "Verify routed uplink and SVI status."
+        },
+        {
+          "command": "show ip route",
+          "purpose": "Verify connected VLAN routes and default route."
+        },
+        {
+          "command": "show access-lists",
+          "purpose": "Verify PATIENT-WIFI-ACL entries and hits."
+        },
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLAN definitions and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify 802.1Q trunk allowed VLAN lists."
+        },
+        {
+          "command": "show interfaces status",
+          "purpose": "Check access port status and VLAN assignment."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the full running configuration."
+        }
+      ],
+      "notes": [
+        "Catalyst 3560-24PS uses 'ip routing' with eight SVIs for inter-VLAN routing; no router-on-a-stick.",
+        "Extended ACL PATIENT-WIFI-ACL is applied inbound on Vlan30 to protect clinical, server, and management VLANs."
+      ]
+    },
+    {
+      "id": "cli-device-access-wing-a",
+      "deviceId": "device-access-wing-a",
+      "deviceName": "ACCESS-WING-A",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "Catalyst 2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ACCESS-WING-A\nno ip domain-lookup\n\nvlan 10\n name STAFF\nexit\nvlan 30\n name PATIENT_WIFI\nexit\nvlan 40\n name VOICE\nexit\nvlan 99\n name MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TO-CORE-SW1-TRUNK\n switchport mode trunk\n switchport trunk allowed vlan 10,30,40,99\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description TO-STAFFPC1-FASTETHERNET0\n switchport mode access\n switchport access vlan 10\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description TO-NURSEPC1-FASTETHERNET0\n switchport mode access\n switchport access vlan 10\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description TO-PHONENS1-FASTETHERNET0\n switchport mode access\n switchport access vlan 40\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/4\n description TO-WAPSTAFF-FASTETHERNET0\n switchport mode access\n switchport access vlan 10\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/5\n description TO-ADMINPC1-FASTETHERNET0\n switchport mode access\n switchport access vlan 10\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/6\n description TO-WAPPATIENT-FASTETHERNET0\n switchport mode access\n switchport access vlan 30\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/7\n description TO-MGMTPC1-FASTETHERNET0\n switchport mode access\n switchport access vlan 99\n spanning-tree portfast\n no shutdown\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "device-access-wing-a-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ACCESS-WING-A",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "device-access-wing-a-vlans",
+          "name": "vlans",
+          "description": "VLANs required on this access switch.",
+          "commands": [
+            "vlan 10",
+            " name STAFF",
+            "exit",
+            "vlan 30",
+            " name PATIENT_WIFI",
+            "exit",
+            "vlan 40",
+            " name VOICE",
+            "exit",
+            "vlan 99",
+            " name MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-a-iface-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "802.1Q trunk uplink carrying VLANs 10,30,40,99.",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TO-CORE-SW1-TRUNK",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 10,30,40,99",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-a-iface-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port for STAFF-PC1 in VLAN 10.",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description TO-STAFFPC1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 10",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-a-iface-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port for NURSE-PC1 in VLAN 10.",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description TO-NURSEPC1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 10",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-a-iface-fa0-3",
+          "name": "interface-fastethernet0/3",
+          "description": "Access port for PHONE-NS1 in VLAN 40.",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description TO-PHONENS1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 40",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-a-iface-fa0-4",
+          "name": "interface-fastethernet0/4",
+          "description": "Access port for WAP-STAFF in VLAN 10.",
+          "commands": [
+            "interface FastEthernet0/4",
+            " description TO-WAPSTAFF-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 10",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-a-iface-fa0-5",
+          "name": "interface-fastethernet0/5",
+          "description": "Access port for ADMIN-PC1 in VLAN 10.",
+          "commands": [
+            "interface FastEthernet0/5",
+            " description TO-ADMINPC1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 10",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-a-iface-fa0-6",
+          "name": "interface-fastethernet0/6",
+          "description": "Access port for WAP-PATIENT in VLAN 30.",
+          "commands": [
+            "interface FastEthernet0/6",
+            " description TO-WAPPATIENT-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 30",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-a-iface-fa0-7",
+          "name": "interface-fastethernet0/7",
+          "description": "Access port for MGMT-PC1 in VLAN 99.",
+          "commands": [
+            "interface FastEthernet0/7",
+            " description TO-MGMTPC1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 99",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-a-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLAN definitions and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify 802.1Q trunk allowed VLAN lists."
+        },
+        {
+          "command": "show interfaces status",
+          "purpose": "Check access port status and VLAN assignment."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the full running configuration."
+        }
+      ],
+      "notes": [
+        "Catalyst 2960-24TT uses 802.1Q trunking by default; 'switchport trunk encapsulation dot1q' is not used."
+      ]
+    },
+    {
+      "id": "cli-device-access-wing-b",
+      "deviceId": "device-access-wing-b",
+      "deviceName": "ACCESS-WING-B",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "Catalyst 2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ACCESS-WING-B\nno ip domain-lookup\n\nvlan 20\n name MEDICAL\nexit\nvlan 30\n name PATIENT_WIFI\nexit\nvlan 40\n name VOICE\nexit\nvlan 70\n name SECURITY\nexit\nvlan 99\n name MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TO-CORE-SW1-TRUNK\n switchport mode trunk\n switchport trunk allowed vlan 20,30,40,70,99\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description TO-MONITORICU1-FASTETHERNET0\n switchport mode access\n switchport access vlan 20\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description TO-INFUSIONICU1-FASTETHERNET0\n switchport mode access\n switchport access vlan 20\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description TO-RADPC1-FASTETHERNET0\n switchport mode access\n switchport access vlan 20\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/4\n description TO-WAPCLINIC-FASTETHERNET0\n switchport mode access\n switchport access vlan 20\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/5\n description TO-PHONEER1-FASTETHERNET0\n switchport mode access\n switchport access vlan 40\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/6\n description TO-CAMLOBBY-FASTETHERNET0\n switchport mode access\n switchport access vlan 70\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/7\n description TO-PATIENTPC1-FASTETHERNET0\n switchport mode access\n switchport access vlan 30\n spanning-tree portfast\n no shutdown\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "device-access-wing-b-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ACCESS-WING-B",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "device-access-wing-b-vlans",
+          "name": "vlans",
+          "description": "VLANs required on this access switch.",
+          "commands": [
+            "vlan 20",
+            " name MEDICAL",
+            "exit",
+            "vlan 30",
+            " name PATIENT_WIFI",
+            "exit",
+            "vlan 40",
+            " name VOICE",
+            "exit",
+            "vlan 70",
+            " name SECURITY",
+            "exit",
+            "vlan 99",
+            " name MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-b-iface-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "802.1Q trunk uplink carrying VLANs 20,30,40,70,99.",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TO-CORE-SW1-TRUNK",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 20,30,40,70,99",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-b-iface-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port for MONITOR-ICU1 in VLAN 20.",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description TO-MONITORICU1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 20",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-b-iface-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port for INFUSION-ICU1 in VLAN 20.",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description TO-INFUSIONICU1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 20",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-b-iface-fa0-3",
+          "name": "interface-fastethernet0/3",
+          "description": "Access port for RAD-PC1 in VLAN 20.",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description TO-RADPC1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 20",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-b-iface-fa0-4",
+          "name": "interface-fastethernet0/4",
+          "description": "Access port for WAP-CLINIC in VLAN 20.",
+          "commands": [
+            "interface FastEthernet0/4",
+            " description TO-WAPCLINIC-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 20",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-b-iface-fa0-5",
+          "name": "interface-fastethernet0/5",
+          "description": "Access port for PHONE-ER1 in VLAN 40.",
+          "commands": [
+            "interface FastEthernet0/5",
+            " description TO-PHONEER1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 40",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-b-iface-fa0-6",
+          "name": "interface-fastethernet0/6",
+          "description": "Access port for CAM-LOBBY in VLAN 70.",
+          "commands": [
+            "interface FastEthernet0/6",
+            " description TO-CAMLOBBY-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 70",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-b-iface-fa0-7",
+          "name": "interface-fastethernet0/7",
+          "description": "Access port for PATIENT-PC1 in VLAN 30.",
+          "commands": [
+            "interface FastEthernet0/7",
+            " description TO-PATIENTPC1-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 30",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-wing-b-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLAN definitions and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify 802.1Q trunk allowed VLAN lists."
+        },
+        {
+          "command": "show interfaces status",
+          "purpose": "Check access port status and VLAN assignment."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the full running configuration."
+        }
+      ],
+      "notes": [
+        "Catalyst 2960-24TT uses 802.1Q trunking by default; 'switchport trunk encapsulation dot1q' is not used."
+      ]
+    },
+    {
+      "id": "cli-device-access-servers",
+      "deviceId": "device-access-servers",
+      "deviceName": "ACCESS-SERVERS",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "Catalyst 2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ACCESS-SERVERS\nno ip domain-lookup\n\nvlan 50\n name SERVERS\nexit\nvlan 70\n name SECURITY\nexit\nvlan 99\n name MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TO-CORE-SW1-TRUNK\n switchport mode trunk\n switchport trunk allowed vlan 50,70,99\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description TO-EHRAPP-FASTETHERNET0\n switchport mode access\n switchport access vlan 50\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description TO-SQLDB-FASTETHERNET0\n switchport mode access\n switchport access vlan 50\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/3\n description TO-PACSSRV-FASTETHERNET0\n switchport mode access\n switchport access vlan 50\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/4\n description TO-BACKUPSRV-FASTETHERNET0\n switchport mode access\n switchport access vlan 50\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/5\n description TO-NVRSEC-FASTETHERNET0\n switchport mode access\n switchport access vlan 70\n spanning-tree portfast\n no shutdown\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "device-access-servers-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ACCESS-SERVERS",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "device-access-servers-vlans",
+          "name": "vlans",
+          "description": "VLANs required on this access switch.",
+          "commands": [
+            "vlan 50",
+            " name SERVERS",
+            "exit",
+            "vlan 70",
+            " name SECURITY",
+            "exit",
+            "vlan 99",
+            " name MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-servers-iface-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "802.1Q trunk uplink carrying VLANs 50,70,99.",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TO-CORE-SW1-TRUNK",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 50,70,99",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-servers-iface-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port for EHR-APP in VLAN 50.",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description TO-EHRAPP-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 50",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-servers-iface-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port for SQL-DB in VLAN 50.",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description TO-SQLDB-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 50",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-servers-iface-fa0-3",
+          "name": "interface-fastethernet0/3",
+          "description": "Access port for PACS-SRV in VLAN 50.",
+          "commands": [
+            "interface FastEthernet0/3",
+            " description TO-PACSSRV-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 50",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-servers-iface-fa0-4",
+          "name": "interface-fastethernet0/4",
+          "description": "Access port for BACKUP-SRV in VLAN 50.",
+          "commands": [
+            "interface FastEthernet0/4",
+            " description TO-BACKUPSRV-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 50",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-servers-iface-fa0-5",
+          "name": "interface-fastethernet0/5",
+          "description": "Access port for NVR-SEC in VLAN 70.",
+          "commands": [
+            "interface FastEthernet0/5",
+            " description TO-NVRSEC-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 70",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-servers-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLAN definitions and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify 802.1Q trunk allowed VLAN lists."
+        },
+        {
+          "command": "show interfaces status",
+          "purpose": "Check access port status and VLAN assignment."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the full running configuration."
+        }
+      ],
+      "notes": [
+        "Catalyst 2960-24TT uses 802.1Q trunking by default; 'switchport trunk encapsulation dot1q' is not used."
+      ]
+    },
+    {
+      "id": "cli-device-access-dmz",
+      "deviceId": "device-access-dmz",
+      "deviceName": "ACCESS-DMZ",
+      "deviceType": "layer2-switch",
+      "vendor": "Cisco",
+      "hardwareModel": "Catalyst 2960-24TT",
+      "packetTracerModel": "2960-24TT",
+      "platform": "cisco-ios",
+      "configStyle": "cisco-ios",
+      "status": "generated",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "fullConfig": "enable\nconfigure terminal\nhostname ACCESS-DMZ\nno ip domain-lookup\n\nvlan 60\n name DMZ\nexit\nvlan 99\n name MGMT\nexit\n\ninterface GigabitEthernet0/1\n description TO-CORE-SW1-TRUNK\n switchport mode trunk\n switchport trunk allowed vlan 60,99\n no shutdown\nexit\n\ninterface FastEthernet0/1\n description TO-WEBDMZ-FASTETHERNET0\n switchport mode access\n switchport access vlan 60\n spanning-tree portfast\n no shutdown\nexit\n\ninterface FastEthernet0/2\n description TO-VPNDMZ-FASTETHERNET0\n switchport mode access\n switchport access vlan 60\n spanning-tree portfast\n no shutdown\nexit\n\nend\ncopy running-config startup-config",
+      "sections": [
+        {
+          "id": "device-access-dmz-base",
+          "name": "base",
+          "description": "Hostname and base settings.",
+          "commands": [
+            "enable",
+            "configure terminal",
+            "hostname ACCESS-DMZ",
+            "no ip domain-lookup"
+          ]
+        },
+        {
+          "id": "device-access-dmz-vlans",
+          "name": "vlans",
+          "description": "VLANs required on this access switch.",
+          "commands": [
+            "vlan 60",
+            " name DMZ",
+            "exit",
+            "vlan 99",
+            " name MGMT",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-dmz-iface-gi0-1",
+          "name": "interface-gigabitethernet0/1",
+          "description": "802.1Q trunk uplink carrying VLANs 60,99.",
+          "commands": [
+            "interface GigabitEthernet0/1",
+            " description TO-CORE-SW1-TRUNK",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 60,99",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-dmz-iface-fa0-1",
+          "name": "interface-fastethernet0/1",
+          "description": "Access port for WEB-DMZ in VLAN 60.",
+          "commands": [
+            "interface FastEthernet0/1",
+            " description TO-WEBDMZ-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 60",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-dmz-iface-fa0-2",
+          "name": "interface-fastethernet0/2",
+          "description": "Access port for VPN-DMZ in VLAN 60.",
+          "commands": [
+            "interface FastEthernet0/2",
+            " description TO-VPNDMZ-FASTETHERNET0",
+            " switchport mode access",
+            " switchport access vlan 60",
+            " spanning-tree portfast",
+            " no shutdown",
+            "exit"
+          ]
+        },
+        {
+          "id": "device-access-dmz-save",
+          "name": "save",
+          "description": "Persist configuration.",
+          "commands": [
+            "end",
+            "copy running-config startup-config"
+          ]
+        }
+      ],
+      "verificationCommands": [
+        {
+          "command": "show vlan brief",
+          "purpose": "Verify VLAN definitions and port membership."
+        },
+        {
+          "command": "show interfaces trunk",
+          "purpose": "Verify 802.1Q trunk allowed VLAN lists."
+        },
+        {
+          "command": "show interfaces status",
+          "purpose": "Check access port status and VLAN assignment."
+        },
+        {
+          "command": "show running-config",
+          "purpose": "Review the full running configuration."
+        }
+      ],
+      "notes": [
+        "Catalyst 2960-24TT uses 802.1Q trunking by default; 'switchport trunk encapsulation dot1q' is not used."
+      ]
+    }
+  ],
+  "endpointConfigs": [
+    {
+      "id": "epcfg-device-staff-pc1",
+      "deviceId": "device-staff-pc1",
+      "deviceName": "STAFF-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.10.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.10.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.50.10",
+          "purpose": "Test connectivity from STAFF-PC1 to 172.16.50.10 across the hospital network."
+        },
+        {
+          "command": "tracert 172.16.50.10",
+          "purpose": "Trace the path from STAFF-PC1 to 172.16.50.10 through inter-VLAN routing."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-A Fa0/1 in VLAN 10 (STAFF)."
+      ]
+    },
+    {
+      "id": "epcfg-device-nurse-pc1",
+      "deviceId": "device-nurse-pc1",
+      "deviceName": "NURSE-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.10.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.10.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.20.10",
+          "purpose": "Test connectivity from NURSE-PC1 to 172.16.20.10 across the hospital network."
+        },
+        {
+          "command": "tracert 172.16.20.10",
+          "purpose": "Trace the path from NURSE-PC1 to 172.16.20.10 through inter-VLAN routing."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-A Fa0/2 in VLAN 10 (STAFF)."
+      ]
+    },
+    {
+      "id": "epcfg-device-phone-ns1",
+      "deviceId": "device-phone-ns1",
+      "deviceName": "PHONE-NS1",
+      "deviceType": "voip-phone",
+      "vendor": "Cisco",
+      "hardwareModel": "7960",
+      "packetTracerModel": "7960",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.40.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.40.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.40.1",
+          "purpose": "Test connectivity from PHONE-NS1 to 172.16.40.1 across the hospital network."
+        }
+      ],
+      "notes": [
+        "7960 is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-A Fa0/3 in VLAN 40 (VOICE)."
+      ]
+    },
+    {
+      "id": "epcfg-device-wap-staff",
+      "deviceId": "device-wap-staff",
+      "deviceName": "WAP-STAFF",
+      "deviceType": "wireless-ap",
+      "vendor": "Generic",
+      "hardwareModel": "WAP-PT",
+      "packetTracerModel": "AccessPoint-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.10.20",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.10.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.10.1",
+          "purpose": "Test connectivity from WAP-STAFF to 172.16.10.1 across the hospital network."
+        }
+      ],
+      "notes": [
+        "WAP-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-A Fa0/4 in VLAN 10 (STAFF)."
+      ]
+    },
+    {
+      "id": "epcfg-device-admin-pc1",
+      "deviceId": "device-admin-pc1",
+      "deviceName": "ADMIN-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.10.12",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.10.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.50.11",
+          "purpose": "Test connectivity from ADMIN-PC1 to 172.16.50.11 across the hospital network."
+        },
+        {
+          "command": "tracert 172.16.50.11",
+          "purpose": "Trace the path from ADMIN-PC1 to 172.16.50.11 through inter-VLAN routing."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-A Fa0/5 in VLAN 10 (STAFF)."
+      ]
+    },
+    {
+      "id": "epcfg-device-wap-patient",
+      "deviceId": "device-wap-patient",
+      "deviceName": "WAP-PATIENT",
+      "deviceType": "wireless-ap",
+      "vendor": "Generic",
+      "hardwareModel": "WAP-PT",
+      "packetTracerModel": "AccessPoint-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.30.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.30.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.30.1",
+          "purpose": "Test connectivity from WAP-PATIENT to 172.16.30.1 across the hospital network."
+        }
+      ],
+      "notes": [
+        "WAP-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-A Fa0/6 in VLAN 30 (PATIENT_WIFI)."
+      ]
+    },
+    {
+      "id": "epcfg-device-mgmt-pc1",
+      "deviceId": "device-mgmt-pc1",
+      "deviceName": "MGMT-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.99.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.99.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.99.1",
+          "purpose": "Test connectivity from MGMT-PC1 to 172.16.99.1 across the hospital network."
+        },
+        {
+          "command": "tracert 172.16.10.1",
+          "purpose": "Trace the path from MGMT-PC1 to 172.16.10.1 through inter-VLAN routing."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-A Fa0/7 in VLAN 99 (MGMT)."
+      ]
+    },
+    {
+      "id": "epcfg-device-monitor-icu1",
+      "deviceId": "device-monitor-icu1",
+      "deviceName": "MONITOR-ICU1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.20.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.20.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.50.10",
+          "purpose": "Test connectivity from MONITOR-ICU1 to 172.16.50.10 across the hospital network."
+        },
+        {
+          "command": "tracert 172.16.50.10",
+          "purpose": "Trace the path from MONITOR-ICU1 to 172.16.50.10 through inter-VLAN routing."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-B Fa0/1 in VLAN 20 (MEDICAL)."
+      ]
+    },
+    {
+      "id": "epcfg-device-infusion-icu1",
+      "deviceId": "device-infusion-icu1",
+      "deviceName": "INFUSION-ICU1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.20.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.20.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.50.10",
+          "purpose": "Test connectivity from INFUSION-ICU1 to 172.16.50.10 across the hospital network."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-B Fa0/2 in VLAN 20 (MEDICAL)."
+      ]
+    },
+    {
+      "id": "epcfg-device-rad-pc1",
+      "deviceId": "device-rad-pc1",
+      "deviceName": "RAD-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.20.12",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.20.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.50.12",
+          "purpose": "Test connectivity from RAD-PC1 to 172.16.50.12 across the hospital network."
+        },
+        {
+          "command": "tracert 172.16.50.12",
+          "purpose": "Trace the path from RAD-PC1 to 172.16.50.12 through inter-VLAN routing."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-B Fa0/3 in VLAN 20 (MEDICAL)."
+      ]
+    },
+    {
+      "id": "epcfg-device-wap-clinic",
+      "deviceId": "device-wap-clinic",
+      "deviceName": "WAP-CLINIC",
+      "deviceType": "wireless-ap",
+      "vendor": "Generic",
+      "hardwareModel": "WAP-PT",
+      "packetTracerModel": "AccessPoint-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.20.20",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.20.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.20.1",
+          "purpose": "Test connectivity from WAP-CLINIC to 172.16.20.1 across the hospital network."
+        }
+      ],
+      "notes": [
+        "WAP-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-B Fa0/4 in VLAN 20 (MEDICAL)."
+      ]
+    },
+    {
+      "id": "epcfg-device-phone-er1",
+      "deviceId": "device-phone-er1",
+      "deviceName": "PHONE-ER1",
+      "deviceType": "voip-phone",
+      "vendor": "Cisco",
+      "hardwareModel": "7960",
+      "packetTracerModel": "7960",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.40.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.40.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.40.1",
+          "purpose": "Test connectivity from PHONE-ER1 to 172.16.40.1 across the hospital network."
+        }
+      ],
+      "notes": [
+        "7960 is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-B Fa0/5 in VLAN 40 (VOICE)."
+      ]
+    },
+    {
+      "id": "epcfg-device-cam-lobby",
+      "deviceId": "device-cam-lobby",
+      "deviceName": "CAM-LOBBY",
+      "deviceType": "security-camera",
+      "vendor": "Generic",
+      "hardwareModel": "Webcam-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.70.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.70.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.70.11",
+          "purpose": "Test connectivity from CAM-LOBBY to 172.16.70.11 across the hospital network."
+        }
+      ],
+      "notes": [
+        "Webcam-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-B Fa0/6 in VLAN 70 (SECURITY)."
+      ]
+    },
+    {
+      "id": "epcfg-device-patient-pc1",
+      "deviceId": "device-patient-pc1",
+      "deviceName": "PATIENT-PC1",
+      "deviceType": "pc",
+      "vendor": "Generic",
+      "hardwareModel": "PC-PT",
+      "packetTracerModel": "PC-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.30.20",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.30.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.30.1",
+          "purpose": "Test connectivity from PATIENT-PC1 to 172.16.30.1 across the hospital network."
+        }
+      ],
+      "notes": [
+        "PC-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-WING-B Fa0/7 in VLAN 30 (PATIENT_WIFI)."
+      ]
+    },
+    {
+      "id": "epcfg-device-ehr-app",
+      "deviceId": "device-ehr-app",
+      "deviceName": "EHR-APP",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.50.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.50.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.10.10",
+          "purpose": "Test connectivity from EHR-APP to 172.16.10.10 across the hospital network."
+        },
+        {
+          "command": "tracert 172.16.10.10",
+          "purpose": "Trace the path from EHR-APP to 172.16.10.10 through inter-VLAN routing."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-SERVERS Fa0/1 in VLAN 50 (SERVERS)."
+      ]
+    },
+    {
+      "id": "epcfg-device-sql-db",
+      "deviceId": "device-sql-db",
+      "deviceName": "SQL-DB",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.50.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.50.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.50.10",
+          "purpose": "Test connectivity from SQL-DB to 172.16.50.10 across the hospital network."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-SERVERS Fa0/2 in VLAN 50 (SERVERS)."
+      ]
+    },
+    {
+      "id": "epcfg-device-pacs-srv",
+      "deviceId": "device-pacs-srv",
+      "deviceName": "PACS-SRV",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.50.12",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.50.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.20.12",
+          "purpose": "Test connectivity from PACS-SRV to 172.16.20.12 across the hospital network."
+        },
+        {
+          "command": "tracert 172.16.20.12",
+          "purpose": "Trace the path from PACS-SRV to 172.16.20.12 through inter-VLAN routing."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-SERVERS Fa0/3 in VLAN 50 (SERVERS)."
+      ]
+    },
+    {
+      "id": "epcfg-device-backup-srv",
+      "deviceId": "device-backup-srv",
+      "deviceName": "BACKUP-SRV",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.50.13",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.50.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.50.10",
+          "purpose": "Test connectivity from BACKUP-SRV to 172.16.50.10 across the hospital network."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-SERVERS Fa0/4 in VLAN 50 (SERVERS)."
+      ]
+    },
+    {
+      "id": "epcfg-device-nvr-sec",
+      "deviceId": "device-nvr-sec",
+      "deviceName": "NVR-SEC",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.70.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.70.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.70.10",
+          "purpose": "Test connectivity from NVR-SEC to 172.16.70.10 across the hospital network."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-SERVERS Fa0/5 in VLAN 70 (SECURITY)."
+      ]
+    },
+    {
+      "id": "epcfg-device-web-dmz",
+      "deviceId": "device-web-dmz",
+      "deviceName": "WEB-DMZ",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.60.10",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.60.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.60.1",
+          "purpose": "Test connectivity from WEB-DMZ to 172.16.60.1 across the hospital network."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-DMZ Fa0/1 in VLAN 60 (DMZ)."
+      ]
+    },
+    {
+      "id": "epcfg-device-vpn-dmz",
+      "deviceId": "device-vpn-dmz",
+      "deviceName": "VPN-DMZ",
+      "deviceType": "server",
+      "vendor": "Generic",
+      "hardwareModel": "Server-PT",
+      "packetTracerModel": "Server-PT",
+      "platform": "packet-tracer-endpoint",
+      "configStyle": "desktop-ip-config",
+      "status": "defined",
+      "generatedAt": "2026-12-24T00:00:00Z",
+      "generatedBy": {
+        "kind": "system",
+        "name": "Agentic Packet Tracer CLI Generator"
+      },
+      "desktopConfig": {
+        "location": "Desktop > IP Configuration",
+        "mode": "static",
+        "interface": "FastEthernet0",
+        "ipAddress": "172.16.60.11",
+        "subnetMask": "255.255.255.0",
+        "defaultGateway": "172.16.60.1"
+      },
+      "commandPrompt": [
+        {
+          "command": "ipconfig",
+          "purpose": "Display the endpoint IP configuration."
+        },
+        {
+          "command": "ping 172.16.60.1",
+          "purpose": "Test connectivity from VPN-DMZ to 172.16.60.1 across the hospital network."
+        }
+      ],
+      "notes": [
+        "Server-PT is an endpoint device and does not run Cisco IOS.",
+        "Connected to ACCESS-DMZ Fa0/2 in VLAN 60 (DMZ)."
+      ]
+    }
+  ]
+}

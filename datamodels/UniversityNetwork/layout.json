@@ -1,0 +1,682 @@
+{
+  "schemaVersion": "1.1.0",
+  "projectId": "proj-university-campus-network-001",
+  "topologyRef": {
+    "file": "topology.json",
+    "revision": 1
+  },
+  "canvas": {
+    "unit": "px",
+    "width": 3000,
+    "height": 1140,
+    "viewport": {
+      "zoom": 1,
+      "panX": 0,
+      "panY": 0
+    },
+    "grid": {
+      "enabled": true,
+      "size": 20
+    }
+  },
+  "nodes": [
+    {
+      "deviceId": "device-isp-rtr",
+      "position": {
+        "x": 1300,
+        "y": 40
+      },
+      "label": "ISP-RTR",
+      "modelLabel": "2911",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-edge-r1",
+      "position": {
+        "x": 1300,
+        "y": 180
+      },
+      "label": "EDGE-R1",
+      "modelLabel": "2911",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-core-sw1",
+      "position": {
+        "x": 1000,
+        "y": 340
+      },
+      "label": "CORE-SW1",
+      "modelLabel": "3650-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-core-sw2",
+      "position": {
+        "x": 1600,
+        "y": 340
+      },
+      "label": "CORE-SW2",
+      "modelLabel": "3650-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-adm-dsw",
+      "position": {
+        "x": 200,
+        "y": 540
+      },
+      "label": "ADM-DSW",
+      "modelLabel": "3650-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-adm-asw1",
+      "position": {
+        "x": 90,
+        "y": 730
+      },
+      "label": "ADM-ASW1",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-adm-pc1",
+      "position": {
+        "x": 35,
+        "y": 900
+      },
+      "label": "ADM-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-adm-pc2",
+      "position": {
+        "x": 90,
+        "y": 960
+      },
+      "label": "ADM-PC2",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-adm-ap1",
+      "position": {
+        "x": 145,
+        "y": 1020
+      },
+      "label": "ADM-AP1",
+      "modelLabel": "AccessPoint-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-adm-asw2",
+      "position": {
+        "x": 310,
+        "y": 730
+      },
+      "label": "ADM-ASW2",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-adm-pc3",
+      "position": {
+        "x": 255,
+        "y": 900
+      },
+      "label": "ADM-PC3",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-adm-pc4",
+      "position": {
+        "x": 310,
+        "y": 960
+      },
+      "label": "ADM-PC4",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-adm-prn1",
+      "position": {
+        "x": 365,
+        "y": 1020
+      },
+      "label": "ADM-PRN1",
+      "modelLabel": "Printer-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-eng-dsw",
+      "position": {
+        "x": 700,
+        "y": 540
+      },
+      "label": "ENG-DSW",
+      "modelLabel": "3650-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-eng-asw1",
+      "position": {
+        "x": 590,
+        "y": 730
+      },
+      "label": "ENG-ASW1",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-eng-pc1",
+      "position": {
+        "x": 535,
+        "y": 900
+      },
+      "label": "ENG-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-eng-pc2",
+      "position": {
+        "x": 590,
+        "y": 960
+      },
+      "label": "ENG-PC2",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-eng-ap1",
+      "position": {
+        "x": 645,
+        "y": 1020
+      },
+      "label": "ENG-AP1",
+      "modelLabel": "AccessPoint-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-eng-asw2",
+      "position": {
+        "x": 810,
+        "y": 730
+      },
+      "label": "ENG-ASW2",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-eng-pc3",
+      "position": {
+        "x": 755,
+        "y": 900
+      },
+      "label": "ENG-PC3",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-eng-pc4",
+      "position": {
+        "x": 810,
+        "y": 960
+      },
+      "label": "ENG-PC4",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-sci-dsw",
+      "position": {
+        "x": 1200,
+        "y": 540
+      },
+      "label": "SCI-DSW",
+      "modelLabel": "3650-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-sci-asw1",
+      "position": {
+        "x": 1090,
+        "y": 730
+      },
+      "label": "SCI-ASW1",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-sci-pc1",
+      "position": {
+        "x": 1035,
+        "y": 900
+      },
+      "label": "SCI-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-sci-pc2",
+      "position": {
+        "x": 1090,
+        "y": 960
+      },
+      "label": "SCI-PC2",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-sci-ap1",
+      "position": {
+        "x": 1145,
+        "y": 1020
+      },
+      "label": "SCI-AP1",
+      "modelLabel": "AccessPoint-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-sci-asw2",
+      "position": {
+        "x": 1310,
+        "y": 730
+      },
+      "label": "SCI-ASW2",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-sci-pc3",
+      "position": {
+        "x": 1255,
+        "y": 900
+      },
+      "label": "SCI-PC3",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-sci-pc4",
+      "position": {
+        "x": 1310,
+        "y": 960
+      },
+      "label": "SCI-PC4",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-lib-dsw",
+      "position": {
+        "x": 1700,
+        "y": 540
+      },
+      "label": "LIB-DSW",
+      "modelLabel": "3650-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-lib-asw1",
+      "position": {
+        "x": 1590,
+        "y": 730
+      },
+      "label": "LIB-ASW1",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-lib-pc1",
+      "position": {
+        "x": 1535,
+        "y": 900
+      },
+      "label": "LIB-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-lib-pc2",
+      "position": {
+        "x": 1590,
+        "y": 960
+      },
+      "label": "LIB-PC2",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-lib-ap1",
+      "position": {
+        "x": 1645,
+        "y": 1020
+      },
+      "label": "LIB-AP1",
+      "modelLabel": "AccessPoint-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-lib-asw2",
+      "position": {
+        "x": 1810,
+        "y": 730
+      },
+      "label": "LIB-ASW2",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-lib-pc3",
+      "position": {
+        "x": 1755,
+        "y": 900
+      },
+      "label": "LIB-PC3",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-lib-pc4",
+      "position": {
+        "x": 1810,
+        "y": 960
+      },
+      "label": "LIB-PC4",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-lib-prn1",
+      "position": {
+        "x": 1865,
+        "y": 1020
+      },
+      "label": "LIB-PRN1",
+      "modelLabel": "Printer-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-dorm-dsw",
+      "position": {
+        "x": 2200,
+        "y": 540
+      },
+      "label": "DORM-DSW",
+      "modelLabel": "3650-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-dorm-asw1",
+      "position": {
+        "x": 2090,
+        "y": 730
+      },
+      "label": "DORM-ASW1",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-dorm-pc1",
+      "position": {
+        "x": 2035,
+        "y": 900
+      },
+      "label": "DORM-PC1",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-dorm-pc2",
+      "position": {
+        "x": 2090,
+        "y": 960
+      },
+      "label": "DORM-PC2",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-dorm-ap1",
+      "position": {
+        "x": 2145,
+        "y": 1020
+      },
+      "label": "DORM-AP1",
+      "modelLabel": "AccessPoint-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-dorm-asw2",
+      "position": {
+        "x": 2310,
+        "y": 730
+      },
+      "label": "DORM-ASW2",
+      "modelLabel": "2960-24TT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-dorm-pc3",
+      "position": {
+        "x": 2255,
+        "y": 900
+      },
+      "label": "DORM-PC3",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-dorm-pc4",
+      "position": {
+        "x": 2310,
+        "y": 960
+      },
+      "label": "DORM-PC4",
+      "modelLabel": "PC-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-dc-dsw",
+      "position": {
+        "x": 2700,
+        "y": 540
+      },
+      "label": "DC-DSW",
+      "modelLabel": "3650-24PS",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-dns-srv",
+      "position": {
+        "x": 2520,
+        "y": 730
+      },
+      "label": "DNS-SRV",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-web-srv",
+      "position": {
+        "x": 2610,
+        "y": 820
+      },
+      "label": "WEB-SRV",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-mail-srv",
+      "position": {
+        "x": 2700,
+        "y": 730
+      },
+      "label": "MAIL-SRV",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-file-srv",
+      "position": {
+        "x": 2790,
+        "y": 820
+      },
+      "label": "FILE-SRV",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    },
+    {
+      "deviceId": "device-log-srv",
+      "position": {
+        "x": 2880,
+        "y": 730
+      },
+      "label": "LOG-SRV",
+      "modelLabel": "Server-PT",
+      "labelPosition": "bottom",
+      "pinned": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "group-adm",
+      "label": "Administration",
+      "deviceIds": [
+        "device-adm-dsw",
+        "device-adm-asw1",
+        "device-adm-pc1",
+        "device-adm-pc2",
+        "device-adm-ap1",
+        "device-adm-asw2",
+        "device-adm-pc3",
+        "device-adm-pc4",
+        "device-adm-prn1"
+      ]
+    },
+    {
+      "id": "group-eng",
+      "label": "Engineering",
+      "deviceIds": [
+        "device-eng-dsw",
+        "device-eng-asw1",
+        "device-eng-pc1",
+        "device-eng-pc2",
+        "device-eng-ap1",
+        "device-eng-asw2",
+        "device-eng-pc3",
+        "device-eng-pc4"
+      ]
+    },
+    {
+      "id": "group-sci",
+      "label": "Science",
+      "deviceIds": [
+        "device-sci-dsw",
+        "device-sci-asw1",
+        "device-sci-pc1",
+        "device-sci-pc2",
+        "device-sci-ap1",
+        "device-sci-asw2",
+        "device-sci-pc3",
+        "device-sci-pc4"
+      ]
+    },
+    {
+      "id": "group-lib",
+      "label": "Library",
+      "deviceIds": [
+        "device-lib-dsw",
+        "device-lib-asw1",
+        "device-lib-pc1",
+        "device-lib-pc2",
+        "device-lib-ap1",
+        "device-lib-asw2",
+        "device-lib-pc3",
+        "device-lib-pc4",
+        "device-lib-prn1"
+      ]
+    },
+    {
+      "id": "group-dorm",
+      "label": "Student Dormitory",
+      "deviceIds": [
+        "device-dorm-dsw",
+        "device-dorm-asw1",
+        "device-dorm-pc1",
+        "device-dorm-pc2",
+        "device-dorm-ap1",
+        "device-dorm-asw2",
+        "device-dorm-pc3",
+        "device-dorm-pc4"
+      ]
+    },
+    {
+      "id": "group-dc",
+      "label": "Data Center",
+      "deviceIds": [
+        "device-dc-dsw",
+        "device-dns-srv",
+        "device-web-srv",
+        "device-mail-srv",
+        "device-file-srv",
+        "device-log-srv"
+      ]
+    }
+  ]
+}
